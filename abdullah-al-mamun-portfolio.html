@@ -1,0 +1,1976 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="description" content="Abdullah Al Mamun — Diploma in Electrical Technology, Rajshahi Polytechnic Institute. Electrical work for the power sector and industry: motor control, panel wiring, switchgear, maintenance, IPS and solar systems. Meherpur, Bangladesh." />
+<link rel="icon" href="data:," />
+<title>Abdullah Al Mamun — Electrical Technology | Power Sector &amp; Industry</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    color-scheme: light dark;
+    --bg:#eef2f5;
+    --bg-2:#e3ebf0;
+    --panel:#ffffff;
+    --panel-2:#f7fafc;
+    --ink:#0b1c28;
+    --ink-2:#3d5566;
+    --ink-3:#6b8496;
+    --line:#c9d6df;
+    --line-strong:#9fb6c6;
+    --accent:#b45309;          /* copper / amber, dark enough for text on light */
+    --accent-bright:#f59e0b;
+    --accent-ink:#ffffff;
+    --blue:#075985;
+    --blue-bright:#0284c7;
+    --hero-bg:#0b2233;
+    --hero-bg-2:#071826;
+    --hero-ink:#f2f7fa;
+    --hero-ink-2:#a9c3d4;
+    --hero-line:rgba(148,197,227,.28);
+    --grid:rgba(56,150,205,.14);
+    --shadow:0 18px 44px rgba(8,38,58,.14);
+    --radius:18px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#07131d;
+      --bg-2:#0a1b29;
+      --panel:#0d2133;
+      --panel-2:#0a1c2c;
+      --ink:#eaf3f8;
+      --ink-2:#b3c9d8;
+      --ink-3:#7e9aaf;
+      --line:#1d3a4f;
+      --line-strong:#2e526e;
+      --accent:#fbbf24;
+      --accent-bright:#f59e0b;
+      --accent-ink:#1a1205;
+      --blue:#7dd3fc;
+      --blue-bright:#38bdf8;
+      --hero-bg:#081c2c;
+      --hero-bg-2:#050f18;
+      --shadow:0 18px 44px rgba(0,0,0,.45);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{animation-duration:.001s !important;transition-duration:.001s !important}
+  }
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;
+    font-size:17px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  ::selection{background:var(--accent-bright);color:#14100a}
+  a{color:var(--blue)}
+  button{font:inherit;cursor:pointer}
+  .wrap{width:min(1160px,100% - 40px);margin-inline:auto}
+  .mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+
+  /* ---------- nav ---------- */
+  .nav{
+    position:sticky;top:0;z-index:50;
+    background:color-mix(in srgb,var(--hero-bg-2) 92%,transparent);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--hero-line);
+    color:var(--hero-ink);
+  }
+  .nav-in{display:flex;align-items:center;gap:18px;min-height:60px;padding-block:8px;flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--hero-ink);margin-right:auto;padding-block:4px}
+  .brand-mark{
+    width:38px;height:38px;flex:none;display:grid;place-items:center;
+    border:1.5px solid var(--accent-bright);border-radius:9px;
+    font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:14px;color:var(--accent-bright);
+    letter-spacing:.04em;
+  }
+  .brand b{display:block;font-size:15.5px;line-height:1.2;letter-spacing:.01em}
+  .brand .brand-text{display:block}
+  .brand .brand-text span{display:block;font-size:12px;color:var(--hero-ink-2);line-height:1.3}
+  .nav-links{display:flex;gap:2px;flex-wrap:wrap}
+  .nav-links a{
+    color:var(--hero-ink-2);text-decoration:none;font-size:14.5px;font-weight:500;
+    padding:9px 12px;border-radius:9px;min-height:38px;display:inline-flex;align-items:center;
+  }
+  .nav-links a:hover,.nav-links a:focus-visible{color:#fff;background:rgba(125,211,252,.13)}
+  .nav-cta{
+    background:var(--accent-bright);color:#1a1205 !important;font-weight:700 !important;
+  }
+  .nav-cta:hover{background:#fbbf24 !important;color:#1a1205 !important}
+  @media (max-width:640px){
+    .brand .brand-text{display:none}
+    .brand{margin-right:2px}
+    .nav-in{gap:6px;flex-wrap:nowrap}
+    .nav-links{flex-wrap:nowrap;gap:0}
+    .nav-links a{padding:8px 8px;font-size:13.5px;white-space:nowrap}
+  }
+  @media (max-width:400px){
+    .nav-links a[href="#background"]{display:none}
+  }
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative;overflow:hidden;color:var(--hero-ink);
+    background:
+      radial-gradient(720px 420px at 88% -10%,rgba(2,132,199,.35),transparent 62%),
+      radial-gradient(560px 380px at -8% 108%,rgba(245,158,11,.16),transparent 60%),
+      linear-gradient(160deg,var(--hero-bg),var(--hero-bg-2) 78%);
+  }
+  .hero::before{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background-image:
+      linear-gradient(var(--grid) 1px,transparent 1px),
+      linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+    background-size:44px 44px;
+    mask-image:linear-gradient(180deg,black 55%,transparent 100%);
+    -webkit-mask-image:linear-gradient(180deg,black 55%,transparent 100%);
+  }
+  .hero-in{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:52px;padding:64px 0 58px;align-items:center}
+  .hero-identity{display:flex;align-items:center;gap:22px}
+  .hero-photo{
+    width:128px;height:128px;flex:none;object-fit:cover;object-position:center 16%;
+    border-radius:22px;border:2px solid rgba(245,158,11,.75);
+    box-shadow:0 16px 38px rgba(0,0,0,.38),0 0 0 6px rgba(125,211,252,.08);
+    background:#69b7c4;
+  }
+  .hero-identity h1{margin-top:16px}
+  @media (max-width:640px){
+    .hero-identity{gap:16px;align-items:flex-start}
+    .hero-photo{width:92px;height:92px;border-radius:18px;margin-top:4px}
+  }
+  .hero-tag{
+    display:inline-flex;align-items:center;gap:9px;
+    font-family:"IBM Plex Mono",monospace;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;
+    color:var(--hero-ink-2);border:1px solid var(--hero-line);border-radius:999px;padding:7px 14px;
+  }
+  .hero-tag i{width:8px;height:8px;border-radius:50%;background:var(--accent-bright);flex:none;box-shadow:0 0 0 4px rgba(245,158,11,.18)}
+  h1{
+    margin:22px 0 0;font-size:clamp(42px,6.4vw,72px);line-height:1.02;font-weight:900;letter-spacing:-.022em;
+  }
+  h1 .thin{display:block;font-weight:500;color:var(--hero-ink-2);font-size:.52em;letter-spacing:-.01em;margin-top:12px;line-height:1.25}
+  h1 .thin strong{color:var(--accent-bright);font-weight:700}
+  .hero-lede{margin:22px 0 0;font-size:18.5px;line-height:1.65;color:var(--hero-ink-2);max-width:34em}
+  .hero-lede b{color:var(--hero-ink);font-weight:600}
+  .hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+  .btn{
+    display:inline-flex;align-items:center;gap:9px;min-height:48px;padding:12px 22px;
+    border-radius:12px;font-weight:700;font-size:15.5px;text-decoration:none;border:1.5px solid transparent;
+    transition:transform .15s ease,background .15s ease,border-color .15s ease;
+  }
+  .btn:hover{transform:translateY(-1px)}
+  .btn-primary{background:var(--accent-bright);color:#1a1205}
+  .btn-primary:hover{background:#fbbf24}
+  .btn-ghost{border-color:var(--hero-line);color:var(--hero-ink);background:rgba(125,211,252,.06)}
+  .btn-ghost:hover{border-color:rgba(148,197,227,.6)}
+  .hero-meta{display:flex;gap:26px;flex-wrap:wrap;margin-top:34px;padding-top:24px;border-top:1px solid var(--hero-line)}
+  .hero-meta div{min-width:96px}
+  .hero-meta dt{font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--hero-ink-2)}
+  .hero-meta dd{margin:3px 0 0;font-size:21px;font-weight:800;letter-spacing:-.01em}
+  .hero-meta dd small{font-size:13px;font-weight:500;color:var(--hero-ink-2)}
+
+  /* schematic panel */
+  .schematic{
+    background:rgba(6,24,38,.72);border:1px solid var(--hero-line);border-radius:var(--radius);
+    padding:20px 20px 16px;box-shadow:0 24px 60px rgba(0,0,0,.35);
+  }
+  .schematic-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:6px}
+  .schematic-head h2{margin:0;font-size:14px;font-weight:700;letter-spacing:.02em}
+  .schematic-head span{font-family:"IBM Plex Mono",monospace;font-size:11.5px;color:var(--hero-ink-2)}
+  .schematic svg{width:100%;height:auto;display:block}
+  .node{cursor:pointer}
+  .node rect,.node circle{transition:stroke .15s ease,fill .15s ease}
+  .node:hover rect,.node:hover circle{stroke:#fbbf24}
+  .node.active rect,.node.active circle{stroke:#f59e0b;fill:rgba(245,158,11,.16)}
+  .node text{pointer-events:none}
+  .flow{stroke-dasharray:5 6;animation:dash 1.1s linear infinite}
+  @keyframes dash{to{stroke-dashoffset:-11}}
+  .readout{
+    margin-top:12px;border-top:1px dashed var(--hero-line);padding-top:13px;min-height:74px;
+  }
+  .readout h3{margin:0;font-size:16px;color:var(--accent-bright)}
+  .readout h3 span{font-family:"IBM Plex Mono",monospace;font-size:11.5px;color:var(--hero-ink-2);font-weight:400;margin-left:8px;letter-spacing:.06em}
+  .readout p{margin:4px 0 0;font-size:14.5px;line-height:1.55;color:var(--hero-ink-2)}
+  .node-btns{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
+  .node-btns button{
+    min-height:38px;padding:8px 14px;border-radius:999px;border:1px solid var(--hero-line);
+    background:transparent;color:var(--hero-ink-2);font-family:"IBM Plex Mono",monospace;font-size:12.5px;font-weight:500;
+  }
+  .node-btns button:hover{color:#fff;border-color:rgba(148,197,227,.65)}
+  .node-btns button[aria-pressed="true"]{background:var(--accent-bright);border-color:var(--accent-bright);color:#1a1205;font-weight:600}
+
+  /* ---------- sections ---------- */
+  section.block{padding:72px 0 8px}
+  section.block,.contact{scroll-margin-top:64px}
+  .sec-head{display:flex;align-items:baseline;gap:16px;margin-bottom:30px;flex-wrap:wrap}
+  .sec-num{font-family:"IBM Plex Mono",monospace;font-size:13px;font-weight:600;color:var(--accent);border:1.5px solid currentColor;border-radius:8px;padding:3px 9px}
+  .sec-head h2{margin:0;font-size:clamp(28px,4vw,38px);font-weight:800;letter-spacing:-.02em;line-height:1.15}
+  .sec-head p{margin:0;color:var(--ink-2);max-width:38em;flex-basis:100%}
+  @media (min-width:760px){.sec-head p{flex-basis:auto;margin-left:auto;text-align:right}}
+
+  .about-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:26px;align-items:start}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:28px;box-shadow:var(--shadow)}
+  .card p{margin:0 0 14px;color:var(--ink-2)}
+  .card p:last-child{margin-bottom:0}
+  .card p b{color:var(--ink)}
+  .focus-list{list-style:none;margin:0;padding:0;display:grid;gap:0}
+  .focus-list li{
+    display:flex;gap:13px;align-items:flex-start;padding:13px 2px;border-bottom:1px solid var(--line);
+  }
+  .focus-list li:last-child{border-bottom:0;padding-bottom:2px}
+  .focus-list li:first-child{padding-top:2px}
+  .focus-list .dot{
+    flex:none;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;margin-top:1px;
+    background:color-mix(in srgb,var(--accent-bright) 18%,transparent);color:var(--accent);
+    font-family:"IBM Plex Mono",monospace;font-size:12px;font-weight:600;
+  }
+  .focus-list b{display:block;font-size:15.5px;line-height:1.35}
+  .focus-list span{font-size:14px;color:var(--ink-2);line-height:1.5}
+
+  /* skills */
+  .filters{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:24px}
+  .filters button{
+    min-height:42px;padding:9px 18px;border-radius:999px;border:1.5px solid var(--line-strong);
+    background:var(--panel);color:var(--ink-2);font-weight:600;font-size:14.5px;
+  }
+  .filters button:hover{border-color:var(--accent);color:var(--ink)}
+  .filters button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+  .skill-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .skill{
+    background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:24px;
+    transition:border-color .15s ease,transform .15s ease;
+  }
+  .skill:hover{border-color:var(--line-strong);transform:translateY(-2px)}
+  .skill[hidden]{display:none}
+  .skill .icon{
+    width:46px;height:46px;border-radius:12px;display:grid;place-items:center;margin-bottom:16px;
+    background:linear-gradient(145deg,color-mix(in srgb,var(--blue-bright) 16%,transparent),color-mix(in srgb,var(--accent-bright) 16%,transparent));
+    color:var(--blue);
+  }
+  .skill h3{margin:0 0 7px;font-size:18px;font-weight:750;letter-spacing:-.01em}
+  .skill p{margin:0;font-size:14.5px;line-height:1.6;color:var(--ink-2)}
+  .skill .cat{
+    display:inline-block;margin-top:15px;font-family:"IBM Plex Mono",monospace;font-size:11px;
+    letter-spacing:.08em;text-transform:uppercase;color:var(--accent);
+  }
+
+  /* projects */
+  .project-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .project{
+    background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
+    display:flex;flex-direction:column;box-shadow:var(--shadow);
+  }
+  .project-visual{
+    background:linear-gradient(150deg,var(--hero-bg),var(--hero-bg-2));
+    padding:22px 24px 14px;position:relative;overflow:hidden;
+  }
+  .project-visual::before{
+    content:"";position:absolute;inset:0;
+    background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+    background-size:30px 30px;
+  }
+  .project-visual svg{position:relative;width:100%;height:auto;display:block;max-height:150px}
+  .project-body{padding:24px 26px 26px;display:flex;flex-direction:column;flex:1}
+  .project-body h3{margin:0 0 8px;font-size:20px;font-weight:800;letter-spacing:-.015em}
+  .project-body p{margin:0;color:var(--ink-2);font-size:15px;line-height:1.65}
+  .tags{display:flex;gap:7px;flex-wrap:wrap;margin-top:auto;padding-top:18px}
+  .tags span{
+    font-family:"IBM Plex Mono",monospace;font-size:11.5px;padding:5px 11px;border-radius:999px;
+    border:1px solid var(--line-strong);color:var(--ink-2);
+  }
+
+  .project.featured{grid-column:1/-1}
+  @media (min-width:641px){
+    .project.featured{display:grid;grid-template-columns:1.05fr .95fr}
+    .project.featured .project-visual{display:flex;align-items:center}
+    .project.featured .project-visual svg{max-height:190px}
+  }
+  .profile-links{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+  .profile-links a{
+    display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 18px;border-radius:999px;
+    border:1px solid var(--hero-line);color:var(--hero-ink);text-decoration:none;font-weight:600;font-size:14.5px;
+    background:rgba(125,211,252,.06);
+  }
+  .profile-links a:hover{border-color:rgba(148,197,227,.65);color:#fff}
+
+  /* interactive project diagrams */
+  .diagrams-head{margin:56px 0 24px}
+  .diagrams-head h3{margin:0 0 6px;font-size:clamp(23px,3.4vw,30px);font-weight:800;letter-spacing:-.02em}
+  .diagrams-head p{margin:0;color:var(--ink-2);max-width:44em}
+  .diagram-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .diagram-card{
+    background:linear-gradient(155deg,var(--hero-bg),var(--hero-bg-2) 82%);
+    border:1px solid var(--hero-line);border-radius:var(--radius);
+    padding:20px 20px 16px;color:var(--hero-ink);box-shadow:var(--shadow);
+    position:relative;overflow:hidden;display:flex;flex-direction:column;
+  }
+  .diagram-card::before{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+    background-size:36px 36px;
+    mask-image:linear-gradient(180deg,black 45%,transparent 92%);
+    -webkit-mask-image:linear-gradient(180deg,black 45%,transparent 92%);
+  }
+  .diagram-card>*{position:relative}
+  .diagram-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:4px}
+  .diagram-head h4{margin:0;font-size:18px;font-weight:800;letter-spacing:-.01em;line-height:1.3}
+  .diagram-head span{font-family:"IBM Plex Mono",monospace;font-size:11.5px;color:var(--hero-ink-2);white-space:nowrap}
+  .diagram-card svg{width:100%;height:auto;display:block}
+  .d-node{cursor:pointer}
+  .d-node rect,.d-node circle{transition:stroke .15s ease,fill .15s ease}
+  .d-node:hover rect,.d-node:hover circle{stroke:#fbbf24}
+  .d-node.active rect,.d-node.active circle{stroke:#f59e0b;fill:rgba(245,158,11,.16)}
+  .d-node:focus-visible{outline:2px solid #f59e0b;outline-offset:3px}
+  .d-node text{pointer-events:none}
+  .d-readout{margin-top:auto;border-top:1px dashed var(--hero-line);padding-top:13px;min-height:96px}
+  .d-readout h5{margin:0;font-size:16px;color:var(--accent-bright)}
+  .d-readout h5 span{font-family:"IBM Plex Mono",monospace;font-size:11px;color:var(--hero-ink-2);font-weight:400;margin-left:8px;letter-spacing:.06em}
+  .d-readout p{margin:4px 0 0;font-size:14.5px;line-height:1.55;color:var(--hero-ink-2)}
+  .d-btns{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
+  .d-btns button{
+    min-height:38px;padding:8px 13px;border-radius:999px;border:1px solid var(--hero-line);
+    background:transparent;color:var(--hero-ink-2);font-family:"IBM Plex Mono",monospace;font-size:12.5px;font-weight:500;
+  }
+  .d-btns button:hover{color:#fff;border-color:rgba(148,197,227,.65)}
+  .d-btns button[aria-pressed="true"]{background:var(--accent-bright);border-color:var(--accent-bright);color:#1a1205;font-weight:600}
+  @media (max-width:900px){.diagram-grid{grid-template-columns:1fr}}
+  @media (max-width:640px){.diagram-card{padding:16px 14px 14px}.d-readout{min-height:0}}
+
+  /* featured generation-to-home diagram */
+  .diagram-card.featured-diagram{grid-column:1/-1;padding:26px 28px 22px}
+  .featured-diagram .diagram-head h4{font-size:clamp(20px,3vw,26px)}
+  .diagram-intro{margin:6px 0 14px;color:var(--hero-ink-2);font-size:15px;line-height:1.65;max-width:62em}
+  .diagram-intro b{color:var(--hero-ink)}
+  .featured-diagram .d-readout{min-height:118px}
+  .featured-diagram .d-readout p{font-size:15.5px;line-height:1.65;max-width:62em}
+  .ladder-title{
+    margin:22px 0 10px;font-family:"IBM Plex Mono",monospace;font-size:12px;font-weight:600;
+    letter-spacing:.09em;text-transform:uppercase;color:var(--accent-bright);
+  }
+  .voltage-ladder{list-style:none;margin:0;padding:0;border:1px solid var(--hero-line);border-radius:12px;overflow:hidden}
+  .voltage-ladder li{
+    display:grid;grid-template-columns:1.05fr .95fr 1.5fr;gap:6px 16px;align-items:baseline;
+    padding:10px 16px;background:rgba(125,211,252,.04);font-size:14px;
+  }
+  .voltage-ladder li:nth-child(even){background:rgba(125,211,252,.09)}
+  .voltage-ladder .stage{font-weight:700;color:var(--hero-ink)}
+  .voltage-ladder .vol{font-family:"IBM Plex Mono",monospace;font-weight:600;color:var(--accent-bright);white-space:nowrap}
+  .voltage-ladder .note{color:var(--hero-ink-2)}
+  .why-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+  .why-box{border:1px solid var(--hero-line);border-radius:12px;padding:16px 18px;background:rgba(6,24,38,.45)}
+  .why-box h5{margin:0 0 6px;font-size:15px;color:var(--hero-ink)}
+  .why-box h5 span{font-family:"IBM Plex Mono",monospace;font-size:11px;color:var(--accent-bright);font-weight:500;margin-left:7px;letter-spacing:.05em}
+  .why-box p{margin:0;font-size:14px;line-height:1.6;color:var(--hero-ink-2)}
+  .why-box .formula{font-family:"IBM Plex Mono",monospace;color:var(--blue-bright)}
+  @media (max-width:640px){
+    .diagram-card.featured-diagram{padding:18px 14px 16px}
+    .featured-diagram .d-readout{min-height:0}
+    .voltage-ladder li{grid-template-columns:1fr auto;padding:10px 13px}
+    .voltage-ladder .note{grid-column:1/-1}
+    .why-grid{grid-template-columns:1fr}
+  }
+
+  /* timeline */
+  .timeline{position:relative;margin:0;padding:0;list-style:none}
+  .timeline::before{content:"";position:absolute;left:11px;top:10px;bottom:10px;width:2px;background:var(--line-strong);opacity:.55}
+  .timeline li{position:relative;padding:0 0 30px 46px}
+  .timeline li:last-child{padding-bottom:4px}
+  .timeline .pin{
+    position:absolute;left:0;top:2px;width:24px;height:24px;border-radius:50%;
+    background:var(--panel);border:2.5px solid var(--accent-bright);display:grid;place-items:center;
+  }
+  .timeline .pin::after{content:"";width:7px;height:7px;border-radius:50%;background:var(--accent-bright)}
+  .timeline .when{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--accent);font-weight:600}
+  .timeline h3{margin:4px 0 3px;font-size:19px;font-weight:800;letter-spacing:-.01em}
+  .timeline .where{font-weight:600;color:var(--ink-2);font-size:15.5px}
+  .timeline p{margin:6px 0 0;color:var(--ink-2);font-size:15px;max-width:44em}
+  .result{
+    display:inline-flex;align-items:center;gap:8px;margin-top:11px;padding:7px 14px;border-radius:10px;
+    background:color-mix(in srgb,var(--accent-bright) 15%,transparent);
+    font-family:"IBM Plex Mono",monospace;font-size:13px;font-weight:600;color:var(--accent);
+  }
+  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:start}
+  .panel-title{margin:0 0 22px;font-size:15px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-3)}
+
+  /* contact */
+  .contact{
+    margin:76px 0 0;color:var(--hero-ink);position:relative;overflow:hidden;
+    background:
+      radial-gradient(640px 360px at 92% 0%,rgba(245,158,11,.2),transparent 60%),
+      radial-gradient(640px 420px at 0% 110%,rgba(2,132,199,.32),transparent 62%),
+      linear-gradient(155deg,var(--hero-bg),var(--hero-bg-2) 80%);
+  }
+  .contact::before{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+    background-size:44px 44px;
+    mask-image:linear-gradient(0deg,black 40%,transparent 100%);
+    -webkit-mask-image:linear-gradient(0deg,black 40%,transparent 100%);
+  }
+  .contact-in{position:relative;padding:66px 0 30px}
+  .contact h2{margin:0;font-size:clamp(30px,4.6vw,46px);font-weight:900;letter-spacing:-.02em;line-height:1.12;max-width:16em}
+  .contact h2 em{font-style:normal;color:var(--accent-bright)}
+  .contact .sub{margin:16px 0 0;color:var(--hero-ink-2);max-width:36em;font-size:16.5px}
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:36px;max-width:820px}
+  .contact-card{
+    border:1px solid var(--hero-line);border-radius:var(--radius);padding:22px 24px;
+    background:rgba(6,24,38,.55);
+  }
+  .contact-card .label{font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--hero-ink-2)}
+  .contact-card a.big{
+    display:block;margin-top:7px;color:#fff;text-decoration:none;font-weight:750;
+    font-size:clamp(17px,2.4vw,21px);letter-spacing:-.01em;word-break:break-all;padding-block:4px;
+  }
+  .contact-card a.big:hover{color:var(--accent-bright)}
+  .contact-card .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+  .mini-btn{
+    min-height:50px;padding:12px 20px;border-radius:12px;border:1.5px solid var(--hero-line);
+    background:rgba(125,211,252,.08);color:var(--hero-ink);font-weight:700;font-size:15.5px;text-decoration:none;
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;flex:1 1 140px;
+    -webkit-tap-highlight-color:transparent;touch-action:manipulation;
+  }
+  .mini-btn:active{transform:scale(.98)}
+  .contact-card a.big{min-height:48px;display:flex;align-items:center}
+
+  /* sticky mobile contact bar */
+  .mobile-contact{display:none}
+  @media (max-width:640px){
+    body{padding-bottom:calc(76px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+    .mobile-contact{
+      display:flex;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:60;
+      padding:10px 14px calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+      background:color-mix(in srgb,var(--hero-bg-2) 94%,transparent);
+      backdrop-filter:blur(10px);border-top:1px solid var(--hero-line);
+    }
+    .mobile-contact a{
+      flex:1;min-height:52px;display:inline-flex;align-items:center;justify-content:center;gap:8px;
+      border-radius:12px;font-weight:800;font-size:15px;text-decoration:none;white-space:nowrap;padding-inline:6px;
+      -webkit-tap-highlight-color:transparent;touch-action:manipulation;
+    }
+    .mobile-contact a:active{transform:scale(.98)}
+    .mobile-contact .mc-call{background:var(--accent-bright);color:#1a1205}
+    .mobile-contact .mc-mail{border:1.5px solid var(--hero-line);color:var(--hero-ink);background:rgba(125,211,252,.08)}
+  }
+  @media print{.mobile-contact{display:none !important}}
+  .mini-btn:hover{border-color:rgba(148,197,227,.65)}
+  .mini-btn.solid{background:var(--accent-bright);border-color:var(--accent-bright);color:#1a1205}
+  .mini-btn.solid:hover{background:#fbbf24}
+  .copied{font-size:13px;color:#6ee7b7;align-self:center;font-weight:600}
+  footer{
+    position:relative;border-top:1px solid var(--hero-line);margin-top:52px;padding:22px 0 30px;
+    display:flex;gap:14px;flex-wrap:wrap;justify-content:space-between;align-items:center;
+    color:var(--hero-ink-2);font-size:13.5px;
+  }
+  footer .mono{font-size:12px}
+
+  /* Content is always visible — no scroll-gated reveal that could hide sections. */
+  .reveal{opacity:1;transform:none}
+
+  @media (max-width:960px){
+    .hero-in{grid-template-columns:1fr;gap:40px;padding:48px 0 50px}
+    .skill-grid{grid-template-columns:1fr 1fr}
+    .about-grid,.two-col{grid-template-columns:1fr}
+  }
+  @media (max-width:640px){
+    body{font-size:16px}
+    .wrap{width:calc(100% - 32px)}
+    section.block{padding-top:54px}
+    .skill-grid,.project-grid,.contact-grid{grid-template-columns:1fr}
+    .card{padding:22px}
+    .hero-meta{gap:18px}
+    .hero-meta div{min-width:82px}
+    .btn{flex:1 1 140px;justify-content:center;white-space:nowrap;padding-inline:14px}
+    .schematic{padding:16px 14px 14px}
+  }
+  @media print{
+    .nav,.filters,.node-btns,.hero-actions,.contact-card .row{display:none !important}
+    .hero,.contact,.project-visual{background:#fff !important;color:#000}
+    .reveal{opacity:1;transform:none}
+    section.block{padding-top:34px}
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top" aria-label="Abdullah Al Mamun — back to top">
+      <span class="brand-mark" aria-hidden="true">AM</span>
+      <span class="brand-text"><b>Abdullah Al Mamun</b><span>Electrical — Power Sector &amp; Industry</span></span>
+    </a>
+    <nav class="nav-links" aria-label="Portfolio sections">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#background">Background</a>
+      <a class="nav-cta" href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ================= HERO ================= -->
+  <div class="hero">
+    <div class="wrap hero-in">
+      <div>
+        <div class="hero-identity">
+          <img class="hero-photo" src="data:image/jpeg;base64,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" alt="Portrait of Abdullah Al Mamun" width="300" height="300" />
+          <div>
+            <span class="hero-tag"><i aria-hidden="true"></i> Meherpur, Bangladesh</span>
+            <h1>Abdullah Al Mamun
+              <span class="thin">Electrical Technology — <strong>Power Sector &amp; Industry</strong></span>
+            </h1>
+          </div>
+        </div>
+        <p class="hero-lede">
+          Diploma in Electrical Technology from Rajshahi Polytechnic Institute, focused on
+          <b>power sector and industrial electrical work</b> — motor control, panel wiring, switchgear,
+          maintenance and troubleshooting, with practical <b>IPS and solar</b> system experience.
+          Interested in electrical roles in the power sector and industry.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#projects">View projects
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a class="btn btn-ghost" href="mailto:mamun01eee@gmail.com">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M3 7l9 6.5L21 7"/></svg>
+            Email me</a>
+          <a class="btn btn-ghost" href="tel:+8801319943707">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a12 12 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg>
+            Call 01319-943707</a>
+        </div>
+        <dl class="hero-meta">
+          <div><dt>Diploma CGPA</dt><dd>3.82 <small>/ 4.00</small></dd></div>
+          <div><dt>SSC Vocational</dt><dd>GPA 5.00</dd></div>
+          <div><dt>Graduated</dt><dd>2023</dd></div>
+        </dl>
+      </div>
+
+      <div class="schematic" aria-label="Interactive power flow diagram">
+        <div class="schematic-head">
+          <h2>How power reaches the load</h2>
+          <span>FIG. 01 — TAP A BLOCK</span>
+        </div>
+        <svg viewBox="0 0 520 300" role="img" aria-label="Diagram: supply passes through switchgear and a control panel to a motor, with IPS and solar backup feeding in through a changeover">
+          <defs>
+            <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+              <path d="M0 0L10 5L0 10z" fill="#7dd3fc"/>
+            </marker>
+            <marker id="arrA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+              <path d="M0 0L10 5L0 10z" fill="#f59e0b"/>
+            </marker>
+          </defs>
+
+          <!-- wires -->
+          <path class="flow" d="M118 74 H196" stroke="#7dd3fc" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+          <path class="flow" d="M322 74 H392" stroke="#7dd3fc" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+          <path class="flow" d="M451 112 V168" stroke="#f59e0b" stroke-width="2" fill="none" marker-end="url(#arrA)"/>
+          <path d="M260 172 V116" stroke="#f59e0b" stroke-width="2" stroke-dasharray="3 5" fill="none" marker-end="url(#arrA)"/>
+          <text x="268" y="148" fill="#a9c3d4" font-family="IBM Plex Mono,monospace" font-size="10.5">changeover</text>
+          <path d="M65 112 V238 H196" stroke="rgba(148,197,227,.5)" stroke-width="1.6" stroke-dasharray="3 5" fill="none" marker-end="url(#arr)"/>
+          <text x="122" y="232" fill="#a9c3d4" font-family="IBM Plex Mono,monospace" font-size="10.5">charging</text>
+
+          <!-- supply -->
+          <g class="node" data-node="supply" tabindex="0" role="button" aria-label="Supply">
+            <rect x="12" y="36" width="106" height="76" rx="10" fill="rgba(125,211,252,.07)" stroke="rgba(148,197,227,.65)" stroke-width="1.6"/>
+            <path d="M70 46 L52 72 h11 l-4 20 19 -27 H66 l6 -19z" fill="#f59e0b"/>
+            <text x="65" y="102" text-anchor="middle" fill="#f2f7fa" font-size="14.5" font-weight="700" font-family="Archivo,sans-serif">Supply</text>
+          </g>
+          <!-- switchgear -->
+          <g class="node" data-node="switchgear" tabindex="0" role="button" aria-label="Switchgear">
+            <rect x="198" y="36" width="124" height="76" rx="10" fill="rgba(125,211,252,.07)" stroke="rgba(148,197,227,.65)" stroke-width="1.6"/>
+            <path d="M228 84 V62 M260 84 V62 M292 84 V62" stroke="rgba(125,211,252,.6)" stroke-width="2"/>
+            <path d="M228 62 l16 -14 M292 62 l16 -14" stroke="#f59e0b" stroke-width="2.6" stroke-linecap="round"/>
+            <path d="M260 62 v-14" stroke="#38bdf8" stroke-width="2.6" stroke-linecap="round"/>
+            <g fill="#f2f7fa"><circle cx="228" cy="88" r="3.4"/><circle cx="260" cy="88" r="3.4"/><circle cx="292" cy="88" r="3.4"/></g>
+            <text x="260" y="104" text-anchor="middle" fill="#f2f7fa" font-size="15.5" font-weight="800" font-family="Archivo,sans-serif">Switchgear</text>
+          </g>
+          <!-- control panel -->
+          <g class="node" data-node="panel" tabindex="0" role="button" aria-label="Control panel">
+            <rect x="394" y="36" width="114" height="76" rx="10" fill="rgba(245,158,11,.06)" stroke="rgba(245,158,11,.6)" stroke-width="1.6"/>
+            <rect x="414" y="48" width="20" height="26" rx="3" fill="none" stroke="#f59e0b" stroke-width="2"/>
+            <rect x="442" y="48" width="20" height="26" rx="3" fill="none" stroke="#38bdf8" stroke-width="2"/>
+            <rect x="470" y="48" width="20" height="26" rx="3" fill="none" stroke="#f59e0b" stroke-width="2"/>
+            <path d="M414 86 h76" stroke="rgba(245,158,11,.7)" stroke-width="2"/>
+            <text x="451" y="104" text-anchor="middle" fill="#f2f7fa" font-size="15.5" font-weight="800" font-family="Archivo,sans-serif">Panel</text>
+          </g>
+          <!-- motor -->
+          <g class="node" data-node="motor" tabindex="0" role="button" aria-label="Motor and load">
+            <circle cx="451" cy="212" r="42" fill="rgba(245,158,11,.06)" stroke="rgba(245,158,11,.6)" stroke-width="1.6"/>
+            <text x="451" y="222" text-anchor="middle" fill="#f2f7fa" font-size="26" font-weight="800" font-family="Archivo,sans-serif">M</text>
+            <text x="451" y="276" text-anchor="middle" fill="#a9c3d4" font-size="12.5" font-family="IBM Plex Mono,monospace">MOTOR / LOAD</text>
+          </g>
+          <!-- IPS / solar backup -->
+          <g class="node" data-node="backup" tabindex="0" role="button" aria-label="IPS and solar backup">
+            <rect x="198" y="172" width="124" height="84" rx="10" fill="rgba(125,211,252,.07)" stroke="rgba(148,197,227,.65)" stroke-width="1.6"/>
+            <rect x="226" y="188" width="58" height="30" rx="5" fill="none" stroke="#38bdf8" stroke-width="2"/>
+            <path d="M284 196 v14 M234 203 h42" stroke="#38bdf8" stroke-width="2"/>
+            <path d="M259 193 l-7 11 h6 l-3 10 9 -12 h-6 l4 -9z" fill="#f59e0b"/>
+            <text x="260" y="244" text-anchor="middle" fill="#f2f7fa" font-size="15.5" font-weight="800" font-family="Archivo,sans-serif">IPS / Solar</text>
+          </g>
+        </svg>
+
+        <div class="readout" aria-live="polite">
+          <h3 id="readout-title">Switchgear <span>PROTECTION &amp; ISOLATION</span></h3>
+          <p id="readout-text">Breakers, contactors and protective devices that isolate faults and keep people and equipment safe — the first thing to understand in any industrial installation.</p>
+        </div>
+        <div class="node-btns" role="group" aria-label="Choose a component">
+          <button type="button" data-node="supply" aria-pressed="false">Supply</button>
+          <button type="button" data-node="switchgear" aria-pressed="true">Switchgear</button>
+          <button type="button" data-node="panel" aria-pressed="false">Panel</button>
+          <button type="button" data-node="motor" aria-pressed="false">Motor / Load</button>
+          <button type="button" data-node="backup" aria-pressed="false">IPS / Solar</button>
+        </div>
+      </div>
+        </div>
+  </div>
+
+  <!-- ================= ABOUT ================= -->
+  <section class="block" id="about">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="sec-num">01</span><h2>About</h2>
+        <p>Electrical fundamentals first — power, motors, panels and maintenance.</p>
+      </div>
+      <div class="about-grid">
+        <div class="card reveal">
+          <p>
+            I am <b>Abdullah Al Mamun</b>, a diploma engineer in <b>Electrical Technology</b> from
+            Rajshahi Polytechnic Institute (2023, CGPA 3.82), based in Meherpur, Bangladesh.
+            My main interest is <b>electrical work in the power sector and industry</b> —
+            the installations, machines and panels that keep a plant running.
+          </p>
+          <p>
+            My hands-on ground is <b>motor control, panel wiring, switchgear and protection</b>,
+            electrical installation, and methodical fault finding. Training at <b>BM Engineering</b>
+            added industrial control systems to that base, and work as a
+            <b>Technical Specialist at Mr Arduino</b> kept me close to practical electronics:
+            diagnosing faults, testing circuits, and getting hardware to behave.
+          </p>
+          <p>
+            Outside formal training I build and wire real systems: IPS and solar backup setups,
+            switchgear experiments, motor control circuits, and smaller Arduino/ESP32 and drone
+            projects. The electrical side always comes first — control and electronics support it.
+          </p>
+        </div>
+        <div class="card reveal">
+          <ul class="focus-list">
+            <li>
+              <span class="dot" aria-hidden="true">A</span>
+              <div><b>Power sector &amp; industrial electrical</b><span>Supply, distribution, switchgear and protection — how power is delivered safely to the load.</span></div>
+            </li>
+            <li>
+              <span class="dot" aria-hidden="true">B</span>
+              <div><b>Motors, panels &amp; maintenance</b><span>Motor control circuits, panel wiring, electrical installation, and step-by-step troubleshooting.</span></div>
+            </li>
+            <li>
+              <span class="dot" aria-hidden="true">C</span>
+              <div><b>IPS &amp; solar backup power</b><span>Inverter, battery, charging and changeover — keeping essential loads alive when the grid drops.</span></div>
+            </li>
+            <li>
+              <span class="dot" aria-hidden="true">D</span>
+              <div><b>Automation &amp; electronics (supporting)</b><span>Industrial control training and Arduino/ESP32 builds that support the electrical work.</span></div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SKILLS ================= -->
+  <section class="block" id="skills">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="sec-num">02</span><h2>Skills</h2>
+        <p>Core electrical skills first; automation and electronics as supporting skills.</p>
+      </div>
+      <div class="filters reveal" role="group" aria-label="Filter skills by area">
+        <button type="button" data-filter="all" aria-pressed="true">All skills</button>
+        <button type="button" data-filter="power" aria-pressed="false">Power sector &amp; industry</button>
+        <button type="button" data-filter="maintenance" aria-pressed="false">Maintenance &amp; panels</button>
+        <button type="button" data-filter="support" aria-pressed="false">Automation &amp; electronics</button>
+      </div>
+      <div class="skill-grid" id="skill-grid">
+
+        <article class="skill reveal" data-cat="power maintenance">
+          <div class="icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 6L3 18l3 3 5.7-5.7a4.5 4.5 0 0 0 6-6L14 13l-3-3 3.7-3.7z"/></svg></div>
+          <h3>Electrical Maintenance &amp; Troubleshooting</h3>
+          <p>Step-by-step fault finding in installations, panels and machines — isolate, measure, confirm, repair, then test before re-energising.</p>
+          <span class="cat">Power sector · Maintenance</span>
+        </article>
+
+        <article class="skill reveal" data-cat="power maintenance">
+          <div class="icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M8.5 15.5v-7l3.5 4 3.5-4v7"/></svg></div>
+          <h3>Motor Control</h3>
+          <p>Starter circuits, contactors, overload protection and control wiring for single and three-phase motors — the workhorse of industrial electrical work.</p>
+          <span class="cat">Power sector · Maintenance</span>
+        </article>
+
+        <article class="skill reveal" data-cat="power maintenance">
+          <div class="icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7v4M12 7v4M16 7v4M8 15h8"/></svg></div>
+          <h3>Panel Wiring</h3>
+          <p>Building and wiring control and distribution panels neatly and safely — layout, terminals, labelling and continuity checks before power-up.</p>
+          <span class="cat">Power sector · Maintenance</span>
+        </article>
+
+        <article class="skill reveal" data-cat="power">
+          <div class="icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M5 21V11M12 21V11M19 21V11M5 11l5-6M19 11l-5-6M12 11V5"/><circle cx="5" cy="21" r="1" fill="currentColor"/><circle cx="12" cy="21" r="1" fill="currentColor"/><circle cx="19" cy="21" r="1" fill="currentColor"/></svg></div>
+          <h3>Switchgear &amp; Protection</h3>
+          <p>Breakers, contactors and protective devices — how they behave under switching and fault conditions, and how protection is coordinated in a panel.</p>
+          <span class="cat">Power sector &amp; industry</span>
+        </article>
+
+        <article class="skill reveal" data-cat="power maintenance">
+          <div class="icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z"/></svg></div>
+          <h3>Electrical Wiring &amp; Installation</h3>
+          <p>Wiring, terminations and load connections done neatly, labelled and tested — distribution from the supply point to the final load.</p>
+          <span class="cat">Power sector · Maintenance</span>
+        </article>
+
+        <article class="skill reveal" data-cat="power">
+          <div class="icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.5 4.5l2 2M17.5 17.5l2 2M19.5 4.5l-2 2M6.5 17.5l-2 2"/></svg></div>
+          <h3>IPS &amp; Solar Systems</h3>
+          <p>Instant power supply and solar setups — inverter, battery, charging, changeover and load wiring for dependable backup power.</p>
+          <span class="cat">Power sector &amp; industry</span>
+        </article>
+
+        <article class="skill reveal" data-cat="maintenance">
+          <div class="icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="6" y="3" width="12" height="18" rx="2.5"/><rect x="9" y="6.5" width="6" height="4" rx="1"/><circle cx="12" cy="15.5" r="2.6"/><path d="M12 15.5l1.6-1.6"/></svg></div>
+          <h3>Testing &amp; Measurement</h3>
+          <p>Multimeter-based checking of voltage, continuity and circuit behaviour — verifying a circuit is right before it is trusted with power.</p>
+          <span class="cat">Maintenance</span>
+        </article>
+
+        <article class="skill reveal" data-cat="support">
+          <div class="icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 9h2M11 9h2M15 9h2M7 13h2M11 13h2M15 13h2M7 19v2M12 19v2M17 19v2"/></svg></div>
+          <h3>Industrial Automation</h3>
+          <p>Supporting training from BM Engineering in PLC, VFD and HMI systems — useful where a plant's control side meets the electrical side.</p>
+          <span class="cat">Supporting skill</span>
+        </article>
+
+        <article class="skill reveal" data-cat="support">
+          <div class="icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M10 7V3M14 7V3M10 21v-4M14 21v-4M7 10H3M7 14H3M21 10h-4M21 14h-4"/></svg></div>
+          <h3>Arduino &amp; ESP32</h3>
+          <p>Microcontroller builds with sensors, relays and displays — practical electronics that sharpen testing and fault-finding instincts.</p>
+          <span class="cat">Supporting skill</span>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PROJECTS ================= -->
+  <section class="block" id="projects">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="sec-num">03</span><h2>Projects &amp; hands-on work</h2>
+        <p>Electrical work first — things wired, built and tested by hand.</p>
+      </div>
+      <div class="project-grid">
+
+        <article class="project featured reveal">
+          <div class="project-visual" aria-hidden="true">
+            <svg viewBox="0 0 480 190" fill="none">
+              <rect x="60" y="24" width="230" height="142" rx="10" stroke="#38bdf8" stroke-width="2" fill="rgba(56,189,248,.07)"/>
+              <rect x="84" y="46" width="52" height="66" rx="6" stroke="#f59e0b" stroke-width="2" fill="rgba(245,158,11,.1)"/>
+              <rect x="152" y="46" width="52" height="66" rx="6" stroke="#38bdf8" stroke-width="2" fill="rgba(56,189,248,.1)"/>
+              <rect x="220" y="46" width="46" height="66" rx="6" stroke="#f59e0b" stroke-width="2" fill="rgba(245,158,11,.1)"/>
+              <path d="M84 132 h182 M96 46 v-12 M178 46 v-12 M243 46 v-12" stroke="rgba(125,211,252,.6)" stroke-width="2"/>
+              <g fill="#f2f7fa"><circle cx="110" cy="66" r="4"/><circle cx="178" cy="66" r="4"/><circle cx="243" cy="66" r="4"/></g>
+              <path d="M290 95 H348" stroke="#f59e0b" stroke-width="2.4"/>
+              <circle cx="396" cy="95" r="46" stroke="#f59e0b" stroke-width="2" fill="rgba(245,158,11,.08)"/>
+              <text x="396" y="108" text-anchor="middle" fill="#f2f7fa" font-size="30" font-weight="800" font-family="Archivo,sans-serif">M</text>
+              <text x="396" y="166" text-anchor="middle" fill="#a9c3d4" font-size="12.5" font-family="IBM Plex Mono,monospace">MOTOR</text>
+            </svg>
+          </div>
+          <div class="project-body">
+            <h3>Motor Control &amp; Panel Wiring</h3>
+            <p>The core of my hands-on work: starter circuits, contactors and overload protection wired into panels, checked for continuity, and tested before power-up. This is the everyday electrical work of factories and plants — done neatly, labelled, and safe to maintain.</p>
+            <div class="tags"><span>Motor starters</span><span>Contactors</span><span>Overload protection</span><span>Panel wiring</span></div>
+          </div>
+        </article>
+
+        <article class="project reveal">
+          <div class="project-visual" aria-hidden="true">
+            <svg viewBox="0 0 480 150" fill="none">
+              <rect x="120" y="26" width="240" height="100" rx="10" stroke="#38bdf8" stroke-width="2" fill="rgba(56,189,248,.07)"/>
+              <path d="M158 52 v48 M206 52 v48 M254 52 v48 M302 52 v48" stroke="rgba(125,211,252,.55)" stroke-width="2"/>
+              <g fill="#f59e0b"><circle cx="158" cy="46" r="5"/><circle cx="206" cy="46" r="5"/><circle cx="254" cy="46" r="5"/><circle cx="302" cy="46" r="5"/></g>
+              <path d="M158 100 l20 -30 M254 100 l20 -30" stroke="#f59e0b" stroke-width="2.6" stroke-linecap="round"/>
+              <path d="M206 100 v-30 M302 100 v-30" stroke="#38bdf8" stroke-width="2.6" stroke-linecap="round"/>
+              <path d="M140 118 h200" stroke="rgba(125,211,252,.55)" stroke-width="2"/>
+            </svg>
+          </div>
+          <div class="project-body">
+            <h3>Switchgear Experiment</h3>
+            <p>Experimental work with switchgear — how breakers, contactors and protective devices behave under switching and fault conditions, and how protection is coordinated in a panel.</p>
+            <div class="tags"><span>Switchgear</span><span>Protection</span><span>Contactors</span></div>
+          </div>
+        </article>
+
+        <article class="project reveal">
+          <div class="project-visual" aria-hidden="true">
+            <svg viewBox="0 0 480 150" fill="none">
+              <circle cx="88" cy="46" r="21" stroke="#f59e0b" stroke-width="2.4" fill="rgba(245,158,11,.14)"/>
+              <path d="M88 12v9M88 71v9M54 46h9M113 46h9M64 22l6 6M106 64l6 6M112 22l-6 6M70 64l-6 6" stroke="#f59e0b" stroke-width="2.4" stroke-linecap="round"/>
+              <path d="M150 92 L196 46 H292 L246 92 Z" stroke="#38bdf8" stroke-width="2" fill="rgba(56,189,248,.12)"/>
+              <path d="M182 92 L228 46 M214 92 L260 46 M164 69 H270" stroke="rgba(125,211,252,.6)" stroke-width="1.6"/>
+              <path d="M292 69 H340" stroke="#7dd3fc" stroke-width="2"/>
+              <rect x="342" y="44" width="86" height="52" rx="8" stroke="#f59e0b" stroke-width="2" fill="rgba(245,158,11,.1)"/>
+              <path d="M390 54 l-13 17 h9 l-4 15 15 -18 h-9 l5 -14z" fill="#f59e0b"/>
+              <path d="M221 92 v22 M180 126 h82" stroke="#7dd3fc" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="project-body">
+            <h3>IPS &amp; Solar Power Systems</h3>
+            <p>Backup-power work covering the full chain: solar panel and battery on the input side, inverter in the middle, and household loads on the output — wired, protected and tested as one system.</p>
+            <div class="tags"><span>Solar</span><span>IPS / Inverter</span><span>Battery</span><span>Load wiring</span></div>
+          </div>
+        </article>
+
+        <article class="project reveal">
+          <div class="project-visual" aria-hidden="true">
+            <svg viewBox="0 0 480 150" fill="none">
+              <rect x="150" y="34" width="180" height="84" rx="10" fill="rgba(56,189,248,.1)" stroke="#38bdf8" stroke-width="2"/>
+              <rect x="196" y="56" width="88" height="40" rx="6" fill="none" stroke="#7dd3fc" stroke-width="2"/>
+              <text x="240" y="82" text-anchor="middle" fill="#f2f7fa" font-size="15" font-weight="700" font-family="IBM Plex Mono,monospace">ESP32</text>
+              <path d="M150 56 H84 M150 96 H84 M330 56 H396 M330 96 H396" stroke="#7dd3fc" stroke-width="2"/>
+              <circle cx="66" cy="56" r="17" stroke="#f59e0b" stroke-width="2" fill="rgba(245,158,11,.1)"/><circle cx="66" cy="56" r="4" fill="#f59e0b"/>
+              <rect x="46" y="80" width="40" height="32" rx="6" stroke="#f59e0b" stroke-width="2" fill="rgba(245,158,11,.1)"/>
+              <rect x="398" y="40" width="42" height="32" rx="6" stroke="#38bdf8" stroke-width="2" fill="rgba(56,189,248,.1)"/>
+              <circle cx="419" cy="96" r="16" stroke="#38bdf8" stroke-width="2" fill="rgba(56,189,248,.1)"/>
+              <text x="419" y="102" text-anchor="middle" fill="#f2f7fa" font-size="14" font-weight="700" font-family="Archivo,sans-serif">M</text>
+            </svg>
+          </div>
+          <div class="project-body">
+            <h3>Arduino &amp; ESP32 Control Builds</h3>
+            <p>Microcontroller projects that sense, decide and switch: reading sensors, driving relays and motors, and showing status on displays. Each build goes from wiring diagram and code to a tested, working prototype.</p>
+            <div class="tags"><span>Arduino</span><span>ESP32</span><span>Sensors</span><span>Relays</span></div>
+          </div>
+        </article>
+
+        <article class="project reveal">
+          <div class="project-visual" aria-hidden="true">
+            <svg viewBox="0 0 480 150" fill="none">
+              <path d="M240 75 L128 38 M240 75 L352 38 M240 75 L128 114 M240 75 L352 114" stroke="rgba(125,211,252,.75)" stroke-width="3" stroke-linecap="round"/>
+              <rect x="208" y="53" width="64" height="44" rx="10" stroke="#38bdf8" stroke-width="2" fill="rgba(56,189,248,.14)"/>
+              <circle cx="240" cy="75" r="7" fill="#38bdf8"/>
+              <g stroke="#f59e0b" stroke-width="2.4" stroke-linecap="round">
+                <path d="M92 30 h72 M128 22 v16"/><path d="M316 30 h72 M352 22 v16"/>
+                <path d="M92 122 h72 M128 114 v16"/><path d="M316 122 h72 M352 114 v16"/>
+              </g>
+              <g fill="#f2f7fa"><circle cx="128" cy="38" r="5"/><circle cx="352" cy="38" r="5"/><circle cx="128" cy="114" r="5"/><circle cx="352" cy="114" r="5"/></g>
+            </svg>
+          </div>
+          <div class="project-body">
+            <h3>Drone Build</h3>
+            <p>A quadcopter assembled and wired by hand — frame, brushless motors and ESCs, flight controller, receiver and power distribution — then configured and checked before flight.</p>
+            <div class="tags"><span>Brushless motors</span><span>ESC</span><span>Flight controller</span></div>
+          </div>
+        </article>
+
+      </div>
+
+      <div class="diagrams-head reveal">
+        <h3>Power Sector &amp; industrial project diagrams</h3>
+        <p>Power Sector projects first — starting with the full journey from generation to home, then substation, transformer protection, power factor improvement, ATS, distribution and earthing — then motor control and other department systems. Tap any block to see what it does.</p>
+      </div>
+      <div class="diagram-grid">
+
+        <!-- FIG. 02 From generation to home — Bangladesh power system -->
+        <article class="diagram-card featured-diagram reveal" data-diagram="generation" aria-label="Interactive diagram: electricity from generation to home in Bangladesh">
+          <div class="diagram-head"><h4>From Generation to Home — Bangladesh Power System</h4><span>FIG. 02 — TAP A BLOCK</span></div>
+          <p class="diagram-intro">
+            The textbook single-line journey of electricity: <b>generation → primary transmission →
+            secondary transmission → primary distribution → secondary distribution → the home</b>.
+            Voltage is stepped <b>up</b> for the long journey and stepped <b>down</b> in stages until it is
+            safe to use at 230&nbsp;V. Tap each stage for the equipment and the engineering behind it.
+          </p>
+          <svg viewBox="0 0 520 396" role="img" aria-label="Diagram: generator at 11 to 15.75 kilovolts, step-up transformer to 400, 230 or 132 kilovolt primary transmission, grid substation down to 33 kilovolts, distribution substation to 11 kilovolts, distribution transformer to 415 volts, secondary distribution at 400 volts three-phase and 230 volts single-phase through the energy meter and main switch to home loads">
+            <defs><marker id="arrG" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#7dd3fc"/></marker>
+            <marker id="arrGa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#f59e0b"/></marker></defs>
+            <path class="flow" d="M150 70 H186" stroke="#7dd3fc" stroke-width="2.2" fill="none" marker-end="url(#arrG)"/>
+            <path class="flow" d="M330 70 H366" stroke="#7dd3fc" stroke-width="2.2" fill="none" marker-end="url(#arrG)"/>
+            <path class="flow" d="M440 116 V154" stroke="#7dd3fc" stroke-width="2.2" fill="none" marker-end="url(#arrG)"/>
+            <path class="flow" d="M366 204 H334" stroke="#7dd3fc" stroke-width="2.2" fill="none" marker-end="url(#arrG)"/>
+            <path class="flow" d="M186 204 H154" stroke="#f59e0b" stroke-width="2.2" fill="none" marker-end="url(#arrGa)"/>
+            <path class="flow" d="M80 250 V288" stroke="#f59e0b" stroke-width="2.2" fill="none" marker-end="url(#arrGa)"/>
+            <path class="flow" d="M150 338 H186" stroke="#f59e0b" stroke-width="2.2" fill="none" marker-end="url(#arrGa)"/>
+            <path class="flow" d="M330 338 H366" stroke="#f59e0b" stroke-width="2.2" fill="none" marker-end="url(#arrGa)"/>
+            <!-- 1 generation -->
+            <g class="d-node" data-key="generation" tabindex="0" role="button" aria-label="Generation, alternator at 11 to 15.75 kilovolts, 50 hertz">
+              <rect x="10" y="24" width="140" height="92" rx="10" fill="rgba(245,158,11,.06)" stroke="rgba(245,158,11,.6)" stroke-width="1.6"/>
+              <circle cx="80" cy="48" r="15" fill="none" stroke="#f59e0b" stroke-width="2.2"/>
+              <text x="80" y="55" text-anchor="middle" fill="#f2f7fa" font-size="16" font-weight="800" font-family="Archivo,sans-serif">G</text>
+              <text x="80" y="88" text-anchor="middle" fill="#f2f7fa" font-size="15" font-weight="800" font-family="Archivo,sans-serif">Generation</text>
+              <text x="80" y="106" text-anchor="middle" fill="#fbbf24" font-size="10.5" font-family="IBM Plex Mono,monospace">11–15.75 kV · 50 Hz</text>
+            </g>
+            <!-- 2 step-up transformer -->
+            <g class="d-node" data-key="stepup" tabindex="0" role="button" aria-label="Step-up transformer at the generating station">
+              <rect x="190" y="24" width="140" height="92" rx="10" fill="rgba(125,211,252,.07)" stroke="rgba(148,197,227,.65)" stroke-width="1.6"/>
+              <circle cx="247" cy="48" r="14" fill="none" stroke="#f59e0b" stroke-width="2.2"/>
+              <circle cx="273" cy="48" r="14" fill="none" stroke="#38bdf8" stroke-width="2.2"/>
+              <text x="260" y="80" text-anchor="middle" fill="#f2f7fa" font-size="14.5" font-weight="800" font-family="Archivo,sans-serif">Step-Up</text>
+              <text x="260" y="96" text-anchor="middle" fill="#f2f7fa" font-size="14.5" font-weight="800" font-family="Archivo,sans-serif">Transformer</text>
+              <text x="260" y="111" text-anchor="middle" fill="#fbbf24" font-size="10.5" font-family="IBM Plex Mono,monospace">to 400/230/132 kV</text>
+            </g>
+            <!-- 3 primary transmission -->
+            <g class="d-node" data-key="transmission" tabindex="0" role="button" aria-label="Primary transmission, PGCB national grid at 400, 230 and 132 kilovolts">
+              <rect x="370" y="24" width="140" height="92" rx="10" fill="rgba(125,211,252,.07)" stroke="rgba(148,197,227,.65)" stroke-width="1.6"/>
+              <path d="M440 34 L424 62 M440 34 L456 62 M430 50 h20 M414 40 h52" stroke="#38bdf8" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+              <text x="440" y="80" text-anchor="middle" fill="#f2f7fa" font-size="14.5" font-weight="800" font-family="Archivo,sans-serif">Primary</text>
+              <text x="440" y="96" text-anchor="middle" fill="#f2f7fa" font-size="14.5" font-weight="800" font-family="Archivo,sans-serif">Transmission</text>
+              <text x="440" y="111" text-anchor="middle" fill="#fbbf24" font-size="10.5" font-family="IBM Plex Mono,monospace">400 · 230 · 132 kV</text>
+            </g>
+            <!-- 4 grid substation -->
+            <g class="d-node" data-key="gridsub" tabindex="0" role="button" aria-label="Grid substation stepping down to 33 kilovolts, secondary transmission">
+              <rect x="370" y="158" width="140" height="92" rx="10" fill="rgba(125,211,252,.07)" stroke="rgba(148,197,227,.65)" stroke-width="1.6"/>
+              <path d="M412 196 V178 M440 196 V178 M468 196 V178 M412 178 l13 -10 M468 178 l13 -10 M440 178 V168" stroke="#f59e0b" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+              <text x="440" y="222" text-anchor="middle" fill="#f2f7fa" font-size="14.5" font-weight="800" font-family="Archivo,sans-serif">Grid Substation</text>
+              <text x="440" y="240" text-anchor="middle" fill="#fbbf24" font-size="10.5" font-family="IBM Plex Mono,monospace">230/132 → 33 kV</text>
+            </g>
+            <!-- 5 distribution substation -->
+            <g class="d-node" data-key="distsub" tabindex="0" role="button" aria-label="Distribution substation 33 to 11 kilovolts, primary distribution feeder">
+              <rect x="190" y="158" width="140" height="92" rx="10" fill="rgba(125,211,252,.07)" stroke="rgba(148,197,227,.65)" stroke-width="1.6"/>
+              <path d="M260 168 v14 M228 182 h64 M236 182 v12 M260 182 v12 M284 182 v12" stroke="#38bdf8" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+              <text x="260" y="214" text-anchor="middle" fill="#f2f7fa" font-size="14.5" font-weight="800" font-family="Archivo,sans-serif">Distribution</text>
+              <text x="260" y="230" text-anchor="middle" fill="#f2f7fa" font-size="14.5" font-weight="800" font-family="Archivo,sans-serif">Substation</text>
+              <text x="260" y="245" text-anchor="middle" fill="#fbbf24" font-size="10.5" font-family="IBM Plex Mono,monospace">33 → 11 kV feeder</text>
+            </g>
+            <!-- 6 distribution transformer -->
+            <g class="d-node" data-key="disttx" tabindex="0" role="button" aria-label="Distribution transformer 11 kilovolts to 415 volts">
+              <rect x="10" y="158" width="140" height="92" rx="10" fill="rgba(245,158,11,.06)" stroke="rgba(245,158,11,.6)" stroke-width="1.6"/>
+              <circle cx="68" cy="182" r="13" fill="none" stroke="#f59e0b" stroke-width="2.2"/>
+              <circle cx="92" cy="182" r="13" fill="none" stroke="#38bdf8" stroke-width="2.2"/>
+              <text x="80" y="214" text-anchor="middle" fill="#f2f7fa" font-size="14.5" font-weight="800" font-family="Archivo,sans-serif">Distribution</text>
+              <text x="80" y="230" text-anchor="middle" fill="#f2f7fa" font-size="14.5" font-weight="800" font-family="Archivo,sans-serif">Transformer</text>
+              <text x="80" y="245" text-anchor="middle" fill="#fbbf24" font-size="10.5" font-family="IBM Plex Mono,monospace">11 kV → 415 V</text>
+            </g>
+            <!-- 7 secondary distribution -->
+            <g class="d-node" data-key="secondary" tabindex="0" role="button" aria-label="Secondary distribution, 400 volts three-phase four-wire and 230 volts single-phase">
+              <rect x="10" y="292" width="140" height="92" rx="10" fill="rgba(125,211,252,.07)" stroke="rgba(148,197,227,.65)" stroke-width="1.6"/>
+              <path d="M80 302 v26 M54 310 h52 M62 310 v7 M80 310 v7 M98 310 v7" stroke="#38bdf8" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+              <text x="80" y="348" text-anchor="middle" fill="#f2f7fa" font-size="14.5" font-weight="800" font-family="Archivo,sans-serif">Secondary</text>
+              <text x="80" y="364" text-anchor="middle" fill="#f2f7fa" font-size="14.5" font-weight="800" font-family="Archivo,sans-serif">Distribution</text>
+              <text x="80" y="379" text-anchor="middle" fill="#fbbf24" font-size="10.5" font-family="IBM Plex Mono,monospace">400 V 3φ · 230 V 1φ</text>
+            </g>
+            <!-- 8 meter & main switch -->
+            <g class="d-node" data-key="meter" tabindex="0" role="button" aria-label="Service line, energy meter, main switch and house distribution board">
+              <rect x="190" y="292" width="140" height="92" rx="10" fill="rgba(125,211,252,.07)" stroke="rgba(148,197,227,.65)" stroke-width="1.6"/>
+              <rect x="240" y="302" width="40" height="30" rx="5" fill="none" stroke="#f59e0b" stroke-width="2.2"/>
+              <circle cx="260" cy="317" r="8" fill="none" stroke="#38bdf8" stroke-width="2"/>
+              <text x="260" y="348" text-anchor="middle" fill="#f2f7fa" font-size="14.5" font-weight="800" font-family="Archivo,sans-serif">Energy Meter</text>
+              <text x="260" y="364" text-anchor="middle" fill="#f2f7fa" font-size="14.5" font-weight="800" font-family="Archivo,sans-serif">&amp; Main Switch</text>
+              <text x="260" y="379" text-anchor="middle" fill="#fbbf24" font-size="10.5" font-family="IBM Plex Mono,monospace">service line · MCB</text>
+            </g>
+            <!-- 9 home loads -->
+            <g class="d-node" data-key="home" tabindex="0" role="button" aria-label="Home loads at 230 volts single-phase">
+              <rect x="370" y="292" width="140" height="92" rx="10" fill="rgba(245,158,11,.06)" stroke="rgba(245,158,11,.6)" stroke-width="1.6"/>
+              <path d="M414 322 L440 302 L466 322 M422 318 v14 h36 v-14" stroke="#f59e0b" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M443 314 l-6 9 h5 l-2 8 7 -10 h-5 l3 -7z" fill="#f59e0b"/>
+              <text x="440" y="356" text-anchor="middle" fill="#f2f7fa" font-size="15" font-weight="800" font-family="Archivo,sans-serif">Home Loads</text>
+              <text x="440" y="374" text-anchor="middle" fill="#fbbf24" font-size="10.5" font-family="IBM Plex Mono,monospace">230 V single-phase</text>
+            </g>
+          </svg>
+          <div class="d-readout" aria-live="polite"><h5 class="d-title"></h5><p class="d-text"></p></div>
+          <div class="d-btns" role="group" aria-label="Choose a stage from generation to home">
+            <button type="button" data-key="generation">1 · Generation</button>
+            <button type="button" data-key="stepup">2 · Step-Up Transformer</button>
+            <button type="button" data-key="transmission">3 · Primary Transmission</button>
+            <button type="button" data-key="gridsub">4 · Grid Substation</button>
+            <button type="button" data-key="distsub">5 · Distribution Substation</button>
+            <button type="button" data-key="disttx">6 · Distribution Transformer</button>
+            <button type="button" data-key="secondary">7 · Secondary Distribution</button>
+            <button type="button" data-key="meter">8 · Meter &amp; Main Switch</button>
+            <button type="button" data-key="home">9 · Home Loads</button>
+          </div>
+          <p class="ladder-title">Voltage-level ladder — Bangladesh</p>
+          <ul class="voltage-ladder">
+            <li><span class="stage">Generation</span><span class="vol">11–15.75 kV · 50 Hz</span><span class="note">Alternator terminal voltage at the power station</span></li>
+            <li><span class="stage">Primary transmission</span><span class="vol">400 / 230 / 132 kV</span><span class="note">PGCB national grid — bulk power over long distances</span></li>
+            <li><span class="stage">Secondary transmission</span><span class="vol">33 kV</span><span class="note">Grid substation output to load centres (sub-transmission)</span></li>
+            <li><span class="stage">Primary distribution</span><span class="vol">11 kV</span><span class="note">Distribution substation feeders to neighbourhoods</span></li>
+            <li><span class="stage">Secondary distribution</span><span class="vol">400 V, 3-phase 4-wire</span><span class="note">Distribution transformer output, 11 kV / 415 V</span></li>
+            <li><span class="stage">House supply</span><span class="vol">230 V single-phase</span><span class="note">Phase-to-neutral, through meter and main switch</span></li>
+          </ul>
+          <div class="why-grid">
+            <div class="why-box">
+              <h5>Why step voltage up?<span>I²R LOSS</span></h5>
+              <p>For the same power, <span class="formula">P = √3 · V · I · cos φ</span> — raising the voltage lowers the current in proportion. Line loss is <span class="formula">I²R</span>, so doubling the voltage halves the current and cuts the loss to one-quarter. That is why bulk power travels at 132–400 kV instead of at generator voltage.</p>
+            </div>
+            <div class="why-box">
+              <h5>Why step it down again?<span>SAFETY &amp; USE</span></h5>
+              <p>High voltage needs heavy insulation, large clearances and specialist switchgear — unsafe and uneconomical inside a town or a house. Transformers therefore bring it down in stages, 33 kV → 11 kV → 400/230 V, close to where it is used, so homes get a safe 230 V supply.</p>
+            </div>
+          </div>
+        </article>
+        <!-- FIG. 03 Substation single-line -->
+        <article class="diagram-card reveal" data-diagram="substation" aria-label="Interactive substation single-line diagram">
+          <div class="diagram-head"><h4>Substation Single-Line Flow</h4><span>FIG. 03 — TAP A BLOCK</span></div>
+          <svg viewBox="0 0 520 318" role="img" aria-label="Diagram: 11 kilovolt supply through transformer and HT LT switchgear to a distribution board and load">
+            <defs><marker id="arr6" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#7dd3fc"/></marker>
+            <marker id="arr6a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#f59e0b"/></marker></defs>
+            <path class="flow" d="M150 66 H186" stroke="#7dd3fc" stroke-width="2" fill="none" marker-end="url(#arr6)"/>
+            <path class="flow" d="M330 66 H366" stroke="#7dd3fc" stroke-width="2" fill="none" marker-end="url(#arr6)"/>
+            <path class="flow" d="M440 104 V156" stroke="#f59e0b" stroke-width="2" fill="none" marker-end="url(#arr6a)"/>
+            <path class="flow" d="M366 198 H296" stroke="#f59e0b" stroke-width="2" fill="none" marker-end="url(#arr6a)"/>
+            <text x="156" y="56" fill="#a9c3d4" font-family="IBM Plex Mono,monospace" font-size="10.5">11kV</text>
+            <text x="336" y="56" fill="#a9c3d4" font-family="IBM Plex Mono,monospace" font-size="10.5">400V</text>
+            <g class="d-node" data-key="supply" tabindex="0" role="button" aria-label="11 kilovolt supply">
+              <rect x="10" y="28" width="140" height="76" rx="10" fill="rgba(125,211,252,.07)" stroke="rgba(148,197,227,.65)" stroke-width="1.6"/>
+              <path d="M86 36 L66 62 h12 l-4 20 21 -28 H82 l7 -18z" fill="#f59e0b"/>
+              <text x="80" y="94" text-anchor="middle" fill="#f2f7fa" font-size="15.5" font-weight="800" font-family="Archivo,sans-serif">11kV Supply</text>
+            </g>
+            <g class="d-node" data-key="transformer" tabindex="0" role="button" aria-label="Transformer">
+              <rect x="190" y="28" width="140" height="76" rx="10" fill="rgba(245,158,11,.06)" stroke="rgba(245,158,11,.6)" stroke-width="1.6"/>
+              <circle cx="244" cy="56" r="16" fill="none" stroke="#f59e0b" stroke-width="2.2"/>
+              <circle cx="276" cy="56" r="16" fill="none" stroke="#38bdf8" stroke-width="2.2"/>
+              <text x="260" y="94" text-anchor="middle" fill="#f2f7fa" font-size="15.5" font-weight="800" font-family="Archivo,sans-serif">Transformer</text>
+            </g>
+            <g class="d-node" data-key="switchgear" tabindex="0" role="button" aria-label="HT LT switchgear">
+              <rect x="370" y="28" width="140" height="76" rx="10" fill="rgba(125,211,252,.07)" stroke="rgba(148,197,227,.65)" stroke-width="1.6"/>
+              <path d="M408 66 V48 M440 66 V48 M472 66 V48 M408 48 l14 -11 M472 48 l14 -11 M440 48 V37" stroke="#f59e0b" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+              <text x="440" y="86" text-anchor="middle" fill="#f2f7fa" font-size="14.5" font-weight="800" font-family="Archivo,sans-serif">HT / LT</text>
+              <text x="440" y="102" text-anchor="middle" fill="#f2f7fa" font-size="14.5" font-weight="800" font-family="Archivo,sans-serif">Switchgear</text>
+            </g>
+            <g class="d-node" data-key="db" tabindex="0" role="button" aria-label="Distribution board">
+              <rect x="370" y="160" width="140" height="76" rx="10" fill="rgba(125,211,252,.07)" stroke="rgba(148,197,227,.65)" stroke-width="1.6"/>
+              <rect x="396" y="174" width="20" height="26" rx="3" fill="none" stroke="#f59e0b" stroke-width="2"/>
+              <rect x="424" y="174" width="20" height="26" rx="3" fill="none" stroke="#38bdf8" stroke-width="2"/>
+              <rect x="452" y="174" width="20" height="26" rx="3" fill="none" stroke="#f59e0b" stroke-width="2"/>
+              <text x="440" y="218" text-anchor="middle" fill="#f2f7fa" font-size="13.5" font-weight="800" font-family="Archivo,sans-serif">Distribution Board</text>
+            </g>
+            <g class="d-node" data-key="load" tabindex="0" role="button" aria-label="Load">
+              <circle cx="250" cy="198" r="42" fill="rgba(245,158,11,.06)" stroke="rgba(245,158,11,.6)" stroke-width="1.6"/>
+              <text x="250" y="208" text-anchor="middle" fill="#f2f7fa" font-size="22" font-weight="800" font-family="Archivo,sans-serif">Load</text>
+              <text x="250" y="260" text-anchor="middle" fill="#a9c3d4" font-size="12" font-family="IBM Plex Mono,monospace">PLANT / BUILDING</text>
+            </g>
+            <path d="M150 198 H204" stroke="rgba(245,158,11,.7)" stroke-width="1.8" stroke-dasharray="3 5" fill="none"/>
+            <g class="d-node" data-key="pfi" tabindex="0" role="button" aria-label="PFI plant">
+              <rect x="10" y="160" width="140" height="76" rx="10" fill="rgba(125,211,252,.07)" stroke="rgba(148,197,227,.65)" stroke-width="1.6"/>
+              <path d="M44 176 v26 M58 176 v26 M80 176 v26 M94 176 v26 M116 176 v26" stroke="#38bdf8" stroke-width="2.4" stroke-linecap="round"/>
+              <text x="80" y="224" text-anchor="middle" fill="#f2f7fa" font-size="15" font-weight="800" font-family="Archivo,sans-serif">PFI Plant</text>
+            </g>
+          </svg>
+          <div class="d-readout" aria-live="polite"><h5 class="d-title"></h5><p class="d-text"></p></div>
+          <div class="d-btns" role="group" aria-label="Choose a substation component">
+            <button type="button" data-key="supply">11kV Supply</button>
+            <button type="button" data-key="transformer">Transformer</button>
+            <button type="button" data-key="switchgear">HT / LT Switchgear</button>
+            <button type="button" data-key="pfi">PFI Plant</button>
+            <button type="button" data-key="db">Distribution Board</button>
+            <button type="button" data-key="load">Load</button>
+          </div>
+        </article>
+        <!-- Transformer protection & maintenance -->
+        <article class="diagram-card reveal" data-diagram="transformer" aria-label="Interactive transformer protection and maintenance diagram">
+          <div class="diagram-head"><h4>Transformer Protection &amp; Maintenance</h4><span>FIG. 04 — TAP A BLOCK</span></div>
+          <svg viewBox="0 0 520 318" role="img" aria-label="Diagram: transformer tank with Buchholz relay, oil temperature indicator, silica gel breather and earthing">
+            <defs><marker id="arr12" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#7dd3fc"/></marker>
+            <marker id="arr12a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#f59e0b"/></marker></defs>
+            <path d="M120 110 V66 H186" stroke="rgba(245,158,11,.7)" stroke-width="1.8" stroke-dasharray="3 5" fill="none" marker-end="url(#arr12a)"/>
+            <path d="M330 66 H366" stroke="rgba(125,211,252,.65)" stroke-width="1.8" stroke-dasharray="3 5" fill="none" marker-end="url(#arr12)"/>
+            <path d="M440 104 V186" stroke="rgba(125,211,252,.65)" stroke-width="1.8" stroke-dasharray="3 5" fill="none" marker-end="url(#arr12)"/>
+            <path d="M160 210 H186" stroke="rgba(245,158,11,.7)" stroke-width="1.8" stroke-dasharray="3 5" fill="none" marker-end="url(#arr12a)"/>
+            <g class="d-node" data-key="tank" tabindex="0" role="button" aria-label="Transformer tank and oil">
+              <rect x="10" y="110" width="150" height="110" rx="10" fill="rgba(245,158,11,.06)" stroke="rgba(245,158,11,.6)" stroke-width="1.6"/>
+              <circle cx="66" cy="152" r="17" fill="none" stroke="#f59e0b" stroke-width="2.2"/>
+              <circle cx="98" cy="152" r="17" fill="none" stroke="#38bdf8" stroke-width="2.2"/>
+              <path d="M28 186 q14 -9 28 0 q14 9 28 0 q14 -9 28 0 q14 9 30 0" stroke="rgba(56,189,248,.7)" stroke-width="2" fill="none"/>
+              <text x="85" y="210" text-anchor="middle" fill="#f2f7fa" font-size="14.5" font-weight="800" font-family="Archivo,sans-serif">Transformer Tank</text>
+            </g>
+            <g class="d-node" data-key="buchholz" tabindex="0" role="button" aria-label="Buchholz relay">
+              <rect x="190" y="28" width="140" height="76" rx="10" fill="rgba(125,211,252,.07)" stroke="rgba(148,197,227,.65)" stroke-width="1.6"/>
+              <circle cx="244" cy="54" r="11" fill="none" stroke="#f59e0b" stroke-width="2.2"/>
+              <circle cx="278" cy="54" r="11" fill="none" stroke="#38bdf8" stroke-width="2.2"/>
+              <text x="260" y="94" text-anchor="middle" fill="#f2f7fa" font-size="15" font-weight="800" font-family="Archivo,sans-serif">Buchholz Relay</text>
+            </g>
+            <g class="d-node" data-key="oiltemp" tabindex="0" role="button" aria-label="Oil temperature indicator">
+              <rect x="370" y="28" width="140" height="76" rx="10" fill="rgba(125,211,252,.07)" stroke="rgba(148,197,227,.65)" stroke-width="1.6"/>
+              <path d="M440 40 v24" stroke="#f59e0b" stroke-width="3" stroke-linecap="round"/>
+              <circle cx="440" cy="70" r="8" fill="none" stroke="#f59e0b" stroke-width="2.2"/>
+              <text x="440" y="94" text-anchor="middle" fill="#f2f7fa" font-size="14" font-weight="800" font-family="Archivo,sans-serif">Oil Temperature</text>
+            </g>
+            <g class="d-node" data-key="breather" tabindex="0" role="button" aria-label="Silica gel breather">
+              <rect x="370" y="190" width="140" height="76" rx="10" fill="rgba(125,211,252,.07)" stroke="rgba(148,197,227,.65)" stroke-width="1.6"/>
+              <path d="M424 204 h32 l-6 30 h-20 z" fill="rgba(56,189,248,.14)" stroke="#38bdf8" stroke-width="2" stroke-linejoin="round"/>
+              <g fill="#f59e0b"><circle cx="434" cy="220" r="3"/><circle cx="446" cy="226" r="3"/><circle cx="440" cy="214" r="3"/></g>
+              <text x="440" y="256" text-anchor="middle" fill="#f2f7fa" font-size="13.5" font-weight="800" font-family="Archivo,sans-serif">Silica Gel Breather</text>
+            </g>
+            <g class="d-node" data-key="earthing" tabindex="0" role="button" aria-label="Transformer earthing">
+              <rect x="190" y="190" width="140" height="76" rx="10" fill="rgba(125,211,252,.07)" stroke="rgba(148,197,227,.65)" stroke-width="1.6"/>
+              <path d="M260 204 v16 M236 220 h48 M244 228 h32 M252 236 h16" stroke="#38bdf8" stroke-width="2.4" stroke-linecap="round"/>
+              <text x="260" y="256" text-anchor="middle" fill="#f2f7fa" font-size="15.5" font-weight="800" font-family="Archivo,sans-serif">Earthing</text>
+            </g>
+          </svg>
+          <div class="d-readout" aria-live="polite"><h5 class="d-title"></h5><p class="d-text"></p></div>
+          <div class="d-btns" role="group" aria-label="Choose a transformer protection component">
+            <button type="button" data-key="tank">Transformer Tank</button>
+            <button type="button" data-key="buchholz">Buchholz Relay</button>
+            <button type="button" data-key="oiltemp">Oil Temperature</button>
+            <button type="button" data-key="breather">Silica Gel Breather</button>
+            <button type="button" data-key="earthing">Earthing</button>
+          </div>
+        </article>
+        <!-- FIG. 05 Power factor improvement -->
+        <article class="diagram-card reveal" data-diagram="pf" aria-label="Interactive power factor improvement capacitor bank diagram">
+          <div class="diagram-head"><h4>Power Factor Improvement (Capacitor Bank)</h4><span>FIG. 05 — TAP A BLOCK</span></div>
+          <svg viewBox="0 0 520 318" role="img" aria-label="Diagram: supply feeding an industrial motor load, with current sensing, power factor controller and capacitor bank correcting the power factor">
+            <defs><marker id="arr10" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#7dd3fc"/></marker>
+            <marker id="arr10a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#f59e0b"/></marker></defs>
+            <path class="flow" d="M150 66 H366" stroke="#7dd3fc" stroke-width="2.2" fill="none" marker-end="url(#arr10)"/>
+            <path d="M80 104 V186" stroke="rgba(125,211,252,.65)" stroke-width="1.8" stroke-dasharray="3 5" fill="none" marker-end="url(#arr10)"/>
+            <path class="flow" d="M150 240 H186" stroke="#7dd3fc" stroke-width="2" fill="none" marker-end="url(#arr10)"/>
+            <path class="flow" d="M330 240 H366" stroke="#f59e0b" stroke-width="2" fill="none" marker-end="url(#arr10a)"/>
+            <path d="M440 202 V108" stroke="rgba(245,158,11,.7)" stroke-width="2" stroke-dasharray="4 5" fill="none" marker-end="url(#arr10a)"/>
+            <text x="252" y="56" text-anchor="middle" fill="#a9c3d4" font-family="IBM Plex Mono,monospace" font-size="10.5">main bus</text>
+            <text x="448" y="158" fill="#a9c3d4" font-family="IBM Plex Mono,monospace" font-size="10.5">kVAr</text>
+            <g class="d-node" data-key="supply" tabindex="0" role="button" aria-label="Supply">
+              <rect x="10" y="28" width="140" height="76" rx="10" fill="rgba(125,211,252,.07)" stroke="rgba(148,197,227,.65)" stroke-width="1.6"/>
+              <path d="M86 36 L66 62 h12 l-4 20 21 -28 H82 l7 -18z" fill="#f59e0b"/>
+              <text x="80" y="94" text-anchor="middle" fill="#f2f7fa" font-size="15.5" font-weight="800" font-family="Archivo,sans-serif">Supply</text>
+            </g>
+            <g class="d-node" data-key="load" tabindex="0" role="button" aria-label="Industrial motor load">
+              <rect x="370" y="28" width="140" height="76" rx="10" fill="rgba(245,158,11,.06)" stroke="rgba(245,158,11,.6)" stroke-width="1.6"/>
+              <circle cx="440" cy="54" r="17" fill="none" stroke="#f59e0b" stroke-width="2.2"/>
+              <text x="440" y="62" text-anchor="middle" fill="#f2f7fa" font-size="17" font-weight="800" font-family="Archivo,sans-serif">M</text>
+              <text x="440" y="94" text-anchor="middle" fill="#f2f7fa" font-size="14" font-weight="800" font-family="Archivo,sans-serif">Industrial Load</text>
+            </g>
+            <g class="d-node" data-key="ct" tabindex="0" role="button" aria-label="CT sensing">
+              <rect x="10" y="202" width="140" height="76" rx="10" fill="rgba(125,211,252,.07)" stroke="rgba(148,197,227,.65)" stroke-width="1.6"/>
+              <circle cx="80" cy="232" r="16" fill="none" stroke="#38bdf8" stroke-width="2.4"/>
+              <path d="M80 210 v44" stroke="#38bdf8" stroke-width="2"/>
+              <text x="80" y="268" text-anchor="middle" fill="#f2f7fa" font-size="15" font-weight="800" font-family="Archivo,sans-serif">CT Sensing</text>
+            </g>
+            <g class="d-node" data-key="controller" tabindex="0" role="button" aria-label="Power factor controller">
+              <rect x="190" y="202" width="140" height="76" rx="10" fill="rgba(125,211,252,.07)" stroke="rgba(148,197,227,.65)" stroke-width="1.6"/>
+              <rect x="232" y="216" width="56" height="30" rx="5" fill="none" stroke="#38bdf8" stroke-width="2"/>
+              <text x="260" y="237" text-anchor="middle" fill="#f2f7fa" font-size="14" font-weight="700" font-family="IBM Plex Mono,monospace">0.98</text>
+              <text x="260" y="268" text-anchor="middle" fill="#f2f7fa" font-size="14" font-weight="800" font-family="Archivo,sans-serif">APFC Relay</text>
+            </g>
+            <g class="d-node" data-key="capacitor" tabindex="0" role="button" aria-label="Capacitor bank">
+              <rect x="370" y="202" width="140" height="76" rx="10" fill="rgba(245,158,11,.06)" stroke="rgba(245,158,11,.6)" stroke-width="1.6"/>
+              <path d="M404 218 v28 M418 218 v28 M440 218 v28 M454 218 v28 M476 218 v28" stroke="#f59e0b" stroke-width="2.4" stroke-linecap="round"/>
+              <text x="440" y="268" text-anchor="middle" fill="#f2f7fa" font-size="14.5" font-weight="800" font-family="Archivo,sans-serif">Capacitor Bank</text>
+            </g>
+          </svg>
+          <div class="d-readout" aria-live="polite"><h5 class="d-title"></h5><p class="d-text"></p></div>
+          <div class="d-btns" role="group" aria-label="Choose a power factor component">
+            <button type="button" data-key="supply">Supply</button>
+            <button type="button" data-key="load">Industrial Load</button>
+            <button type="button" data-key="ct">CT Sensing</button>
+            <button type="button" data-key="controller">APFC Relay</button>
+            <button type="button" data-key="capacitor">Capacitor Bank</button>
+          </div>
+        </article>
+        <!-- FIG. 06 ATS / changeover -->
+        <article class="diagram-card reveal" data-diagram="ats" aria-label="Interactive ATS changeover diagram">
+          <div class="diagram-head"><h4>ATS / Changeover System</h4><span>FIG. 06 — TAP A BLOCK</span></div>
+          <svg viewBox="0 0 520 318" role="img" aria-label="Diagram: grid and generator feeding an automatic transfer switch that supplies the load">
+            <defs><marker id="arr4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#7dd3fc"/></marker>
+            <marker id="arr4a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#f59e0b"/></marker></defs>
+            <path class="flow" d="M160 72 H206" stroke="#7dd3fc" stroke-width="2" fill="none" marker-end="url(#arr4)"/>
+            <path class="flow" d="M160 246 H206" stroke="#f59e0b" stroke-width="2" fill="none" marker-end="url(#arr4a)"/>
+            <path class="flow" d="M350 159 H396" stroke="#f59e0b" stroke-width="2.2" fill="none" marker-end="url(#arr4a)"/>
+            <text x="168" y="62" fill="#a9c3d4" font-family="IBM Plex Mono,monospace" font-size="10.5">normal</text>
+            <text x="162" y="236" fill="#a9c3d4" font-family="IBM Plex Mono,monospace" font-size="10.5">backup</text>
+            <g class="d-node" data-key="grid" tabindex="0" role="button" aria-label="Grid supply">
+              <rect x="10" y="30" width="150" height="84" rx="10" fill="rgba(125,211,252,.07)" stroke="rgba(148,197,227,.65)" stroke-width="1.6"/>
+              <path d="M92 38 L72 64 h12 l-4 20 21 -28 H88 l7 -18z" fill="#f59e0b"/>
+              <text x="85" y="104" text-anchor="middle" fill="#f2f7fa" font-size="16" font-weight="800" font-family="Archivo,sans-serif">Grid</text>
+            </g>
+            <g class="d-node" data-key="generator" tabindex="0" role="button" aria-label="Generator">
+              <rect x="10" y="204" width="150" height="84" rx="10" fill="rgba(125,211,252,.07)" stroke="rgba(148,197,227,.65)" stroke-width="1.6"/>
+              <circle cx="85" cy="238" r="19" fill="none" stroke="#38bdf8" stroke-width="2.2"/>
+              <path d="M71 238 q7 -10 14 0 q7 10 14 0" stroke="#38bdf8" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+              <text x="85" y="278" text-anchor="middle" fill="#f2f7fa" font-size="16" font-weight="800" font-family="Archivo,sans-serif">Generator</text>
+            </g>
+            <g class="d-node" data-key="ats" tabindex="0" role="button" aria-label="ATS automatic transfer switch">
+              <rect x="210" y="112" width="140" height="94" rx="10" fill="rgba(245,158,11,.06)" stroke="rgba(245,158,11,.6)" stroke-width="1.6"/>
+              <path d="M248 168 V140 M312 168 V140 M248 140 l22 -16 M312 140 v-16" stroke="#f59e0b" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+              <g fill="#f2f7fa"><circle cx="248" cy="172" r="3.6"/><circle cx="312" cy="172" r="3.6"/></g>
+              <text x="280" y="196" text-anchor="middle" fill="#f2f7fa" font-size="17" font-weight="800" font-family="Archivo,sans-serif">ATS</text>
+            </g>
+            <g class="d-node" data-key="load" tabindex="0" role="button" aria-label="Load">
+              <rect x="400" y="112" width="110" height="94" rx="10" fill="rgba(245,158,11,.06)" stroke="rgba(245,158,11,.6)" stroke-width="1.6"/>
+              <path d="M455 128 l-16 24 h11 l-4 20 18 -25 h-11 l6 -19z" fill="#f59e0b"/>
+              <text x="455" y="196" text-anchor="middle" fill="#f2f7fa" font-size="16" font-weight="800" font-family="Archivo,sans-serif">Load</text>
+            </g>
+          </svg>
+          <div class="d-readout" aria-live="polite"><h5 class="d-title"></h5><p class="d-text"></p></div>
+          <div class="d-btns" role="group" aria-label="Choose an ATS component">
+            <button type="button" data-key="grid">Grid</button>
+            <button type="button" data-key="generator">Generator</button>
+            <button type="button" data-key="ats">ATS</button>
+            <button type="button" data-key="load">Load</button>
+          </div>
+        </article>
+        <!-- Distribution board & load management -->
+        <article class="diagram-card reveal" data-diagram="db" aria-label="Interactive distribution board and load management diagram">
+          <div class="diagram-head"><h4>Distribution Board &amp; Load Management</h4><span>FIG. 07 — TAP A BLOCK</span></div>
+          <svg viewBox="0 0 520 318" role="img" aria-label="Diagram: main incomer feeding a busbar and feeder MCBs supplying essential and general loads">
+            <defs><marker id="arr13" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#7dd3fc"/></marker>
+            <marker id="arr13a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#f59e0b"/></marker></defs>
+            <path class="flow" d="M150 66 H186" stroke="#7dd3fc" stroke-width="2.2" fill="none" marker-end="url(#arr13)"/>
+            <path class="flow" d="M330 66 H366" stroke="#7dd3fc" stroke-width="2.2" fill="none" marker-end="url(#arr13)"/>
+            <path class="flow" d="M440 104 V156" stroke="#f59e0b" stroke-width="2" fill="none" marker-end="url(#arr13a)"/>
+            <path class="flow" d="M366 198 H330" stroke="#f59e0b" stroke-width="2" fill="none" marker-end="url(#arr13a)"/>
+            <g class="d-node" data-key="incomer" tabindex="0" role="button" aria-label="Main incomer MCCB">
+              <rect x="10" y="28" width="140" height="76" rx="10" fill="rgba(125,211,252,.07)" stroke="rgba(148,197,227,.65)" stroke-width="1.6"/>
+              <path d="M52 66 V48 M80 66 V48 M108 66 V48 M52 48 l14 -11 M108 48 l14 -11 M80 48 V37" stroke="#f59e0b" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+              <text x="80" y="88" text-anchor="middle" fill="#f2f7fa" font-size="14.5" font-weight="800" font-family="Archivo,sans-serif">Main Incomer</text>
+              <text x="80" y="103" text-anchor="middle" fill="#a9c3d4" font-size="11" font-family="IBM Plex Mono,monospace">MCCB</text>
+            </g>
+            <g class="d-node" data-key="busbar" tabindex="0" role="button" aria-label="Busbar">
+              <rect x="190" y="28" width="140" height="76" rx="10" fill="rgba(245,158,11,.06)" stroke="rgba(245,158,11,.6)" stroke-width="1.6"/>
+              <path d="M214 48 h92 M214 60 h92 M214 72 h92" stroke="#f59e0b" stroke-width="3" stroke-linecap="round"/>
+              <text x="260" y="94" text-anchor="middle" fill="#f2f7fa" font-size="15.5" font-weight="800" font-family="Archivo,sans-serif">Busbar</text>
+            </g>
+            <g class="d-node" data-key="feeders" tabindex="0" role="button" aria-label="Feeder MCBs">
+              <rect x="370" y="28" width="140" height="76" rx="10" fill="rgba(125,211,252,.07)" stroke="rgba(148,197,227,.65)" stroke-width="1.6"/>
+              <rect x="396" y="40" width="20" height="28" rx="3" fill="none" stroke="#f59e0b" stroke-width="2"/>
+              <rect x="424" y="40" width="20" height="28" rx="3" fill="none" stroke="#38bdf8" stroke-width="2"/>
+              <rect x="452" y="40" width="20" height="28" rx="3" fill="none" stroke="#f59e0b" stroke-width="2"/>
+              <text x="440" y="94" text-anchor="middle" fill="#f2f7fa" font-size="15" font-weight="800" font-family="Archivo,sans-serif">Feeder MCBs</text>
+            </g>
+            <g class="d-node" data-key="essential" tabindex="0" role="button" aria-label="Essential loads">
+              <rect x="370" y="160" width="140" height="76" rx="10" fill="rgba(245,158,11,.06)" stroke="rgba(245,158,11,.6)" stroke-width="1.6"/>
+              <path d="M440 172 l-14 22 h10 l-4 18 16 -23 h-10 l5 -17z" fill="#f59e0b"/>
+              <text x="440" y="226" text-anchor="middle" fill="#f2f7fa" font-size="14.5" font-weight="800" font-family="Archivo,sans-serif">Essential Loads</text>
+            </g>
+            <g class="d-node" data-key="general" tabindex="0" role="button" aria-label="General loads and load management">
+              <rect x="190" y="160" width="140" height="76" rx="10" fill="rgba(125,211,252,.07)" stroke="rgba(148,197,227,.65)" stroke-width="1.6"/>
+              <circle cx="260" cy="188" r="16" fill="none" stroke="#38bdf8" stroke-width="2.2"/>
+              <path d="M260 188 V178 M260 188 l8 5" stroke="#38bdf8" stroke-width="2.2" stroke-linecap="round"/>
+              <text x="260" y="226" text-anchor="middle" fill="#f2f7fa" font-size="14.5" font-weight="800" font-family="Archivo,sans-serif">General Loads</text>
+            </g>
+            <text x="80" y="198" text-anchor="middle" fill="#a9c3d4" font-family="IBM Plex Mono,monospace" font-size="11">balance phases,</text>
+            <text x="80" y="218" text-anchor="middle" fill="#a9c3d4" font-family="IBM Plex Mono,monospace" font-size="11">shed non-essential</text>
+          </svg>
+          <div class="d-readout" aria-live="polite"><h5 class="d-title"></h5><p class="d-text"></p></div>
+          <div class="d-btns" role="group" aria-label="Choose a distribution board component">
+            <button type="button" data-key="incomer">Main Incomer</button>
+            <button type="button" data-key="busbar">Busbar</button>
+            <button type="button" data-key="feeders">Feeder MCBs</button>
+            <button type="button" data-key="essential">Essential Loads</button>
+            <button type="button" data-key="general">General Loads</button>
+          </div>
+        </article>
+        <!-- FIG. 08 Earthing & lightning protection -->
+        <article class="diagram-card reveal" data-diagram="earthing" aria-label="Interactive earthing and lightning protection diagram">
+          <div class="diagram-head"><h4>Earthing &amp; Lightning Protection</h4><span>FIG. 08 — TAP A BLOCK</span></div>
+          <svg viewBox="0 0 520 318" role="img" aria-label="Diagram: lightning arrester down through a down conductor to an earth pit, with equipment earthing bonded to the same earth">
+            <defs><marker id="arr7" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#7dd3fc"/></marker>
+            <marker id="arr7a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#f59e0b"/></marker></defs>
+            <path class="flow" d="M210 86 V116" stroke="#f59e0b" stroke-width="2.2" fill="none" marker-end="url(#arr7a)"/>
+            <path class="flow" d="M210 192 V222" stroke="#f59e0b" stroke-width="2.2" fill="none" marker-end="url(#arr7a)"/>
+            <path d="M356 154 H296" stroke="rgba(125,211,252,.65)" stroke-width="1.8" stroke-dasharray="3 5" fill="none" marker-end="url(#arr7)"/>
+            <text x="298" y="144" fill="#a9c3d4" font-family="IBM Plex Mono,monospace" font-size="10.5">bonding</text>
+            <path d="M40 286 h110 M58 296 h74 M76 306 h38" stroke="rgba(148,197,227,.55)" stroke-width="2" stroke-linecap="round"/>
+            <g class="d-node" data-key="arrester" tabindex="0" role="button" aria-label="Lightning arrester">
+              <rect x="130" y="14" width="160" height="72" rx="10" fill="rgba(245,158,11,.06)" stroke="rgba(245,158,11,.6)" stroke-width="1.6"/>
+              <path d="M210 22 v22 M198 34 l12 -12 12 12" stroke="#f59e0b" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+              <text x="210" y="64" text-anchor="middle" fill="#f2f7fa" font-size="14.5" font-weight="800" font-family="Archivo,sans-serif">Lightning</text>
+              <text x="210" y="80" text-anchor="middle" fill="#f2f7fa" font-size="14.5" font-weight="800" font-family="Archivo,sans-serif">Arrester</text>
+            </g>
+            <g class="d-node" data-key="conductor" tabindex="0" role="button" aria-label="Down conductor">
+              <rect x="130" y="120" width="160" height="72" rx="10" fill="rgba(125,211,252,.07)" stroke="rgba(148,197,227,.65)" stroke-width="1.6"/>
+              <path d="M210 130 v30 M202 150 l8 10 8 -10" stroke="#38bdf8" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+              <text x="210" y="180" text-anchor="middle" fill="#f2f7fa" font-size="15" font-weight="800" font-family="Archivo,sans-serif">Down Conductor</text>
+            </g>
+            <g class="d-node" data-key="earthpit" tabindex="0" role="button" aria-label="Earth pit">
+              <rect x="130" y="226" width="160" height="72" rx="10" fill="rgba(125,211,252,.07)" stroke="rgba(148,197,227,.65)" stroke-width="1.6"/>
+              <path d="M210 236 v14 M186 250 h48 M194 258 h32 M202 266 h16" stroke="#38bdf8" stroke-width="2.4" stroke-linecap="round"/>
+              <text x="210" y="290" text-anchor="middle" fill="#f2f7fa" font-size="15.5" font-weight="800" font-family="Archivo,sans-serif">Earth Pit</text>
+            </g>
+            <g class="d-node" data-key="equipment" tabindex="0" role="button" aria-label="Equipment earthing">
+              <rect x="360" y="116" width="150" height="80" rx="10" fill="rgba(125,211,252,.07)" stroke="rgba(148,197,227,.65)" stroke-width="1.6"/>
+              <rect x="412" y="130" width="46" height="34" rx="5" fill="none" stroke="#f59e0b" stroke-width="2"/>
+              <path d="M435 164 v8 M424 172 h22 M428 178 h14" stroke="#38bdf8" stroke-width="2.2" stroke-linecap="round"/>
+              <text x="435" y="190" text-anchor="middle" fill="#f2f7fa" font-size="13.5" font-weight="800" font-family="Archivo,sans-serif">Equipment Earthing</text>
+            </g>
+          </svg>
+          <div class="d-readout" aria-live="polite"><h5 class="d-title"></h5><p class="d-text"></p></div>
+          <div class="d-btns" role="group" aria-label="Choose an earthing component">
+            <button type="button" data-key="arrester">Lightning Arrester</button>
+            <button type="button" data-key="conductor">Down Conductor</button>
+            <button type="button" data-key="earthpit">Earth Pit</button>
+            <button type="button" data-key="equipment">Equipment Earthing</button>
+          </div>
+        </article>
+        <!-- FIG. 09 DOL starter -->
+        <article class="diagram-card reveal" data-diagram="dol" aria-label="Interactive DOL motor starter diagram">
+          <div class="diagram-head"><h4>DOL Motor Starter</h4><span>FIG. 09 — TAP A BLOCK</span></div>
+          <svg viewBox="0 0 520 318" role="img" aria-label="Diagram: supply through MCCB and contactor, then overload relay to the motor, with start and stop push buttons in the control circuit">
+            <defs><marker id="arr2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#7dd3fc"/></marker>
+            <marker id="arr2a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#f59e0b"/></marker></defs>
+            <path class="flow" d="M150 63 H186" stroke="#7dd3fc" stroke-width="2" fill="none" marker-end="url(#arr2)"/>
+            <path class="flow" d="M330 63 H366" stroke="#7dd3fc" stroke-width="2" fill="none" marker-end="url(#arr2)"/>
+            <path class="flow" d="M440 98 V136" stroke="#f59e0b" stroke-width="2" fill="none" marker-end="url(#arr2a)"/>
+            <path class="flow" d="M366 176 H296" stroke="#f59e0b" stroke-width="2" fill="none" marker-end="url(#arr2a)"/>
+            <path d="M150 272 H440 V216" stroke="rgba(245,158,11,.65)" stroke-width="1.8" stroke-dasharray="3 5" fill="none" marker-end="url(#arr2a)"/>
+            <text x="252" y="264" fill="#a9c3d4" font-family="IBM Plex Mono,monospace" font-size="10.5">control circuit</text>
+            <g class="d-node" data-key="supply" tabindex="0" role="button" aria-label="Supply">
+              <rect x="10" y="28" width="140" height="70" rx="10" fill="rgba(125,211,252,.07)" stroke="rgba(148,197,227,.65)" stroke-width="1.6"/>
+              <path d="M86 36 L68 58 h11 l-4 18 19 -25 H82 l6 -15z" fill="#f59e0b"/>
+              <text x="80" y="90" text-anchor="middle" fill="#f2f7fa" font-size="15.5" font-weight="800" font-family="Archivo,sans-serif">Supply</text>
+            </g>
+            <g class="d-node" data-key="mccb" tabindex="0" role="button" aria-label="MCCB">
+              <rect x="190" y="28" width="140" height="70" rx="10" fill="rgba(125,211,252,.07)" stroke="rgba(148,197,227,.65)" stroke-width="1.6"/>
+              <path d="M232 68 V48 M260 68 V48 M288 68 V48 M232 48 l14 -11 M288 48 l14 -11 M260 48 V37" stroke="#f59e0b" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+              <text x="260" y="90" text-anchor="middle" fill="#f2f7fa" font-size="15.5" font-weight="800" font-family="Archivo,sans-serif">MCCB</text>
+            </g>
+            <g class="d-node" data-key="contactor" tabindex="0" role="button" aria-label="Contactor">
+              <rect x="370" y="28" width="140" height="70" rx="10" fill="rgba(245,158,11,.06)" stroke="rgba(245,158,11,.6)" stroke-width="1.6"/>
+              <rect x="416" y="40" width="48" height="26" rx="4" fill="none" stroke="#f59e0b" stroke-width="2"/>
+              <path d="M416 53 h48 M440 40 v26" stroke="rgba(245,158,11,.6)" stroke-width="1.6"/>
+              <text x="440" y="90" text-anchor="middle" fill="#f2f7fa" font-size="15.5" font-weight="800" font-family="Archivo,sans-serif">Contactor</text>
+            </g>
+            <g class="d-node" data-key="overload" tabindex="0" role="button" aria-label="Overload relay">
+              <rect x="370" y="140" width="140" height="72" rx="10" fill="rgba(125,211,252,.07)" stroke="rgba(148,197,227,.65)" stroke-width="1.6"/>
+              <path d="M404 168 l9 -10 9 10 9 -10 9 10 9 -10" stroke="#38bdf8" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+              <text x="440" y="198" text-anchor="middle" fill="#f2f7fa" font-size="15.5" font-weight="800" font-family="Archivo,sans-serif">Overload Relay</text>
+            </g>
+            <g class="d-node" data-key="motor" tabindex="0" role="button" aria-label="Motor">
+              <circle cx="250" cy="176" r="42" fill="rgba(245,158,11,.06)" stroke="rgba(245,158,11,.6)" stroke-width="1.6"/>
+              <text x="250" y="186" text-anchor="middle" fill="#f2f7fa" font-size="26" font-weight="800" font-family="Archivo,sans-serif">M</text>
+              <text x="250" y="236" text-anchor="middle" fill="#a9c3d4" font-size="12" font-family="IBM Plex Mono,monospace">MOTOR</text>
+            </g>
+            <g class="d-node" data-key="buttons" tabindex="0" role="button" aria-label="Start and stop push buttons">
+              <rect x="10" y="246" width="140" height="54" rx="10" fill="rgba(125,211,252,.07)" stroke="rgba(148,197,227,.65)" stroke-width="1.6"/>
+              <circle cx="48" cy="266" r="9" fill="none" stroke="#4ade80" stroke-width="2.4"/>
+              <circle cx="80" cy="266" r="9" fill="none" stroke="#f87171" stroke-width="2.4"/>
+              <text x="118" y="262" text-anchor="middle" fill="#f2f7fa" font-size="13.5" font-weight="800" font-family="Archivo,sans-serif">Start</text>
+              <text x="118" y="280" text-anchor="middle" fill="#f2f7fa" font-size="13.5" font-weight="800" font-family="Archivo,sans-serif">/ Stop</text>
+            </g>
+          </svg>
+          <div class="d-readout" aria-live="polite"><h5 class="d-title"></h5><p class="d-text"></p></div>
+          <div class="d-btns" role="group" aria-label="Choose a DOL starter component">
+            <button type="button" data-key="supply">Supply</button>
+            <button type="button" data-key="mccb">MCCB</button>
+            <button type="button" data-key="contactor">Contactor</button>
+            <button type="button" data-key="overload">Overload Relay</button>
+            <button type="button" data-key="motor">Motor</button>
+            <button type="button" data-key="buttons">Start / Stop</button>
+          </div>
+        </article>
+        <!-- FIG. 10 Star-Delta starter -->
+        <article class="diagram-card reveal" data-diagram="stardelta" aria-label="Interactive star-delta starter diagram">
+          <div class="diagram-head"><h4>Star–Delta Starter</h4><span>FIG. 10 — TAP A BLOCK</span></div>
+          <svg viewBox="0 0 520 318" role="img" aria-label="Diagram: main contactor feeding star and delta contactors switched by a timer, driving the motor">
+            <defs><marker id="arr3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#7dd3fc"/></marker>
+            <marker id="arr3a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#f59e0b"/></marker></defs>
+            <path class="flow" d="M150 63 H366" stroke="#7dd3fc" stroke-width="2" fill="none" marker-end="url(#arr3)"/>
+            <path class="flow" d="M80 98 V150 H186" stroke="#7dd3fc" stroke-width="2" fill="none" marker-end="url(#arr3)"/>
+            <path class="flow" d="M330 176 H392" stroke="#f59e0b" stroke-width="2" fill="none" marker-end="url(#arr3a)"/>
+            <path class="flow" d="M440 98 V128" stroke="#f59e0b" stroke-width="2" fill="none" marker-end="url(#arr3a)"/>
+            <path d="M150 258 H260 V216" stroke="rgba(245,158,11,.65)" stroke-width="1.8" stroke-dasharray="3 5" fill="none" marker-end="url(#arr3a)"/>
+            <text x="168" y="250" fill="#a9c3d4" font-family="IBM Plex Mono,monospace" font-size="10.5">changeover timing</text>
+            <text x="252" y="52" text-anchor="middle" fill="#a9c3d4" font-family="IBM Plex Mono,monospace" font-size="10.5">run</text>
+            <text x="104" y="142" fill="#a9c3d4" font-family="IBM Plex Mono,monospace" font-size="10.5">start</text>
+            <g class="d-node" data-key="main" tabindex="0" role="button" aria-label="Main contactor">
+              <rect x="10" y="28" width="140" height="70" rx="10" fill="rgba(245,158,11,.06)" stroke="rgba(245,158,11,.6)" stroke-width="1.6"/>
+              <rect x="56" y="40" width="48" height="26" rx="4" fill="none" stroke="#f59e0b" stroke-width="2"/>
+              <path d="M56 53 h48 M80 40 v26" stroke="rgba(245,158,11,.6)" stroke-width="1.6"/>
+              <text x="80" y="90" text-anchor="middle" fill="#f2f7fa" font-size="15" font-weight="800" font-family="Archivo,sans-serif">Main Contactor</text>
+            </g>
+            <g class="d-node" data-key="delta" tabindex="0" role="button" aria-label="Delta contactor">
+              <rect x="370" y="28" width="140" height="70" rx="10" fill="rgba(125,211,252,.07)" stroke="rgba(148,197,227,.65)" stroke-width="1.6"/>
+              <path d="M440 38 L462 66 H418 Z" fill="none" stroke="#38bdf8" stroke-width="2.2" stroke-linejoin="round"/>
+              <text x="440" y="90" text-anchor="middle" fill="#f2f7fa" font-size="15" font-weight="800" font-family="Archivo,sans-serif">Delta Contactor</text>
+            </g>
+            <g class="d-node" data-key="star" tabindex="0" role="button" aria-label="Star contactor">
+              <rect x="190" y="140" width="140" height="72" rx="10" fill="rgba(125,211,252,.07)" stroke="rgba(148,197,227,.65)" stroke-width="1.6"/>
+              <path d="M260 150 v26 M260 163 L240 178 M260 163 L280 178" stroke="#38bdf8" stroke-width="2.2" stroke-linecap="round"/>
+              <text x="260" y="198" text-anchor="middle" fill="#f2f7fa" font-size="15" font-weight="800" font-family="Archivo,sans-serif">Star Contactor</text>
+            </g>
+            <g class="d-node" data-key="timer" tabindex="0" role="button" aria-label="Timer">
+              <rect x="10" y="232" width="140" height="54" rx="10" fill="rgba(125,211,252,.07)" stroke="rgba(148,197,227,.65)" stroke-width="1.6"/>
+              <circle cx="44" cy="259" r="14" fill="none" stroke="#f59e0b" stroke-width="2.2"/>
+              <path d="M44 259 V249 M44 259 l7 4" stroke="#f59e0b" stroke-width="2.2" stroke-linecap="round"/>
+              <text x="102" y="266" text-anchor="middle" fill="#f2f7fa" font-size="15.5" font-weight="800" font-family="Archivo,sans-serif">Timer</text>
+            </g>
+            <g class="d-node" data-key="motor" tabindex="0" role="button" aria-label="Motor">
+              <circle cx="440" cy="176" r="42" fill="rgba(245,158,11,.06)" stroke="rgba(245,158,11,.6)" stroke-width="1.6"/>
+              <text x="440" y="186" text-anchor="middle" fill="#f2f7fa" font-size="26" font-weight="800" font-family="Archivo,sans-serif">M</text>
+              <text x="440" y="236" text-anchor="middle" fill="#a9c3d4" font-size="12" font-family="IBM Plex Mono,monospace">MOTOR</text>
+            </g>
+          </svg>
+          <div class="d-readout" aria-live="polite"><h5 class="d-title"></h5><p class="d-text"></p></div>
+          <div class="d-btns" role="group" aria-label="Choose a star-delta component">
+            <button type="button" data-key="main">Main</button>
+            <button type="button" data-key="star">Star</button>
+            <button type="button" data-key="delta">Delta</button>
+            <button type="button" data-key="timer">Timer</button>
+            <button type="button" data-key="motor">Motor</button>
+          </div>
+        </article>
+        <!-- FIG. 11 Hybrid solar IPS -->
+        <article class="diagram-card reveal" data-diagram="solar" aria-label="Interactive hybrid solar IPS diagram">
+          <div class="diagram-head"><h4>Hybrid Solar IPS System</h4><span>FIG. 11 — TAP A BLOCK</span></div>
+          <svg viewBox="0 0 520 318" role="img" aria-label="Diagram: solar panel and grid charging through a charge controller and inverter with battery storage, supplying the load">
+            <defs><marker id="arr5" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#7dd3fc"/></marker>
+            <marker id="arr5a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#f59e0b"/></marker></defs>
+            <path class="flow" d="M150 66 H186" stroke="#7dd3fc" stroke-width="2" fill="none" marker-end="url(#arr5)"/>
+            <path class="flow" d="M350 100 H396" stroke="#f59e0b" stroke-width="2.2" fill="none" marker-end="url(#arr5a)"/>
+            <path d="M268 104 V196" stroke="#38bdf8" stroke-width="2" stroke-dasharray="4 5" fill="none" marker-end="url(#arr5)"/>
+            <path d="M150 252 H186" stroke="rgba(148,197,227,.6)" stroke-width="1.8" stroke-dasharray="3 5" fill="none" marker-end="url(#arr5)"/>
+            <text x="276" y="156" fill="#a9c3d4" font-family="IBM Plex Mono,monospace" font-size="10.5">charge / discharge</text>
+            <text x="152" y="242" fill="#a9c3d4" font-family="IBM Plex Mono,monospace" font-size="10.5">grid charging</text>
+            <g class="d-node" data-key="panel" tabindex="0" role="button" aria-label="Solar panel">
+              <rect x="10" y="28" width="140" height="76" rx="10" fill="rgba(125,211,252,.07)" stroke="rgba(148,197,227,.65)" stroke-width="1.6"/>
+              <path d="M44 72 L62 42 H116 L98 72 Z" fill="rgba(56,189,248,.14)" stroke="#38bdf8" stroke-width="2" stroke-linejoin="round"/>
+              <path d="M68 72 L86 42 M86 72 L104 42 M53 57 H107" stroke="rgba(125,211,252,.6)" stroke-width="1.5"/>
+              <text x="80" y="94" text-anchor="middle" fill="#f2f7fa" font-size="15" font-weight="800" font-family="Archivo,sans-serif">Solar Panel</text>
+            </g>
+            <g class="d-node" data-key="inverter" tabindex="0" role="button" aria-label="Charge controller and inverter">
+              <rect x="190" y="28" width="160" height="76" rx="10" fill="rgba(245,158,11,.06)" stroke="rgba(245,158,11,.6)" stroke-width="1.6"/>
+              <rect x="238" y="40" width="64" height="30" rx="5" fill="none" stroke="#f59e0b" stroke-width="2"/>
+              <path d="M270 45 l-8 12 h7 l-3 10 10 -13 h-7 l4 -9z" fill="#f59e0b"/>
+              <text x="270" y="88" text-anchor="middle" fill="#f2f7fa" font-size="13.5" font-weight="800" font-family="Archivo,sans-serif">Controller / Inverter</text>
+            </g>
+            <g class="d-node" data-key="load" tabindex="0" role="button" aria-label="Load">
+              <rect x="400" y="62" width="110" height="76" rx="10" fill="rgba(245,158,11,.06)" stroke="rgba(245,158,11,.6)" stroke-width="1.6"/>
+              <circle cx="455" cy="90" r="15" fill="none" stroke="#f59e0b" stroke-width="2.2"/>
+              <path d="M448 118 h14 M451 124 h8" stroke="#f59e0b" stroke-width="2.2" stroke-linecap="round"/>
+              <text x="455" y="132" text-anchor="middle" fill="#f2f7fa" font-size="15.5" font-weight="800" font-family="Archivo,sans-serif">Load</text>
+            </g>
+            <g class="d-node" data-key="battery" tabindex="0" role="button" aria-label="Battery">
+              <rect x="190" y="200" width="160" height="76" rx="10" fill="rgba(125,211,252,.07)" stroke="rgba(148,197,227,.65)" stroke-width="1.6"/>
+              <rect x="232" y="218" width="68" height="32" rx="5" fill="none" stroke="#38bdf8" stroke-width="2"/>
+              <path d="M300 226 v16 M242 234 h48" stroke="#38bdf8" stroke-width="2"/>
+              <path d="M269 223 l-7 11 h6 l-3 10 9 -12 h-6 l4 -9z" fill="#f59e0b"/>
+              <text x="270" y="266" text-anchor="middle" fill="#f2f7fa" font-size="15.5" font-weight="800" font-family="Archivo,sans-serif">Battery</text>
+            </g>
+            <g class="d-node" data-key="grid" tabindex="0" role="button" aria-label="Grid charging">
+              <rect x="10" y="214" width="140" height="62" rx="10" fill="rgba(125,211,252,.07)" stroke="rgba(148,197,227,.65)" stroke-width="1.6"/>
+              <path d="M86 222 L70 242 h10 l-3 14 16 -19 h-10 l5 -15z" fill="#f59e0b"/>
+              <text x="80" y="268" text-anchor="middle" fill="#f2f7fa" font-size="15" font-weight="800" font-family="Archivo,sans-serif">Grid</text>
+            </g>
+          </svg>
+          <div class="d-readout" aria-live="polite"><h5 class="d-title"></h5><p class="d-text"></p></div>
+          <div class="d-btns" role="group" aria-label="Choose a hybrid solar component">
+            <button type="button" data-key="panel">Solar Panel</button>
+            <button type="button" data-key="inverter">Controller / Inverter</button>
+            <button type="button" data-key="battery">Battery</button>
+            <button type="button" data-key="load">Load</button>
+            <button type="button" data-key="grid">Grid Charging</button>
+          </div>
+        </article>
+        <!-- FIG. 12 Automatic water level / pump controller -->
+        <article class="diagram-card reveal" data-diagram="pump" aria-label="Interactive automatic water level and pump controller diagram">
+          <div class="diagram-head"><h4>Automatic Water Level / Pump Controller</h4><span>FIG. 12 — TAP A BLOCK</span></div>
+          <svg viewBox="0 0 520 318" role="img" aria-label="Diagram: level sensors in an overhead tank feeding a controller and contactor that run the pump motor">
+            <defs><marker id="arr8" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#7dd3fc"/></marker>
+            <marker id="arr8a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#f59e0b"/></marker></defs>
+            <path d="M150 66 H186" stroke="rgba(125,211,252,.65)" stroke-width="1.8" stroke-dasharray="3 5" fill="none" marker-end="url(#arr8)"/>
+            <path class="flow" d="M330 66 H366" stroke="#7dd3fc" stroke-width="2" fill="none" marker-end="url(#arr8)"/>
+            <path class="flow" d="M440 104 V156" stroke="#f59e0b" stroke-width="2" fill="none" marker-end="url(#arr8a)"/>
+            <path class="flow" d="M366 198 H296" stroke="#f59e0b" stroke-width="2" fill="none" marker-end="url(#arr8a)"/>
+            <path d="M208 176 H80 V108" stroke="#38bdf8" stroke-width="2" stroke-dasharray="4 5" fill="none" marker-end="url(#arr8)"/>
+            <text x="92" y="168" fill="#a9c3d4" font-family="IBM Plex Mono,monospace" font-size="10.5">water</text>
+            <g class="d-node" data-key="tank" tabindex="0" role="button" aria-label="Overhead tank">
+              <rect x="10" y="28" width="140" height="76" rx="10" fill="rgba(125,211,252,.07)" stroke="rgba(148,197,227,.65)" stroke-width="1.6"/>
+              <path d="M52 40 h56 v26 h-56 z M52 54 q9 -7 18 0 q9 7 19 0 q9 -7 19 0" fill="rgba(56,189,248,.14)" stroke="#38bdf8" stroke-width="2" stroke-linejoin="round"/>
+              <text x="80" y="94" text-anchor="middle" fill="#f2f7fa" font-size="15" font-weight="800" font-family="Archivo,sans-serif">Overhead Tank</text>
+            </g>
+            <g class="d-node" data-key="sensor" tabindex="0" role="button" aria-label="Level sensors">
+              <rect x="190" y="28" width="140" height="76" rx="10" fill="rgba(125,211,252,.07)" stroke="rgba(148,197,227,.65)" stroke-width="1.6"/>
+              <path d="M236 40 v30 M284 40 v18" stroke="#38bdf8" stroke-width="2.2" stroke-linecap="round"/>
+              <circle cx="236" cy="74" r="5" fill="#f59e0b"/><circle cx="284" cy="62" r="5" fill="#38bdf8"/>
+              <text x="260" y="94" text-anchor="middle" fill="#f2f7fa" font-size="15" font-weight="800" font-family="Archivo,sans-serif">Level Sensors</text>
+            </g>
+            <g class="d-node" data-key="controller" tabindex="0" role="button" aria-label="Controller">
+              <rect x="370" y="28" width="140" height="76" rx="10" fill="rgba(245,158,11,.06)" stroke="rgba(245,158,11,.6)" stroke-width="1.6"/>
+              <rect x="414" y="40" width="52" height="32" rx="5" fill="none" stroke="#f59e0b" stroke-width="2"/>
+              <path d="M414 56 h52 M440 40 v32" stroke="rgba(245,158,11,.55)" stroke-width="1.6"/>
+              <text x="440" y="94" text-anchor="middle" fill="#f2f7fa" font-size="15.5" font-weight="800" font-family="Archivo,sans-serif">Controller</text>
+            </g>
+            <g class="d-node" data-key="contactor" tabindex="0" role="button" aria-label="Contactor">
+              <rect x="370" y="160" width="140" height="76" rx="10" fill="rgba(125,211,252,.07)" stroke="rgba(148,197,227,.65)" stroke-width="1.6"/>
+              <rect x="416" y="174" width="48" height="28" rx="4" fill="none" stroke="#f59e0b" stroke-width="2"/>
+              <path d="M416 188 h48 M440 174 v28" stroke="rgba(245,158,11,.6)" stroke-width="1.6"/>
+              <text x="440" y="224" text-anchor="middle" fill="#f2f7fa" font-size="15.5" font-weight="800" font-family="Archivo,sans-serif">Contactor</text>
+            </g>
+            <g class="d-node" data-key="pump" tabindex="0" role="button" aria-label="Pump motor">
+              <circle cx="250" cy="198" r="42" fill="rgba(245,158,11,.06)" stroke="rgba(245,158,11,.6)" stroke-width="1.6"/>
+              <text x="250" y="208" text-anchor="middle" fill="#f2f7fa" font-size="26" font-weight="800" font-family="Archivo,sans-serif">M</text>
+              <text x="250" y="260" text-anchor="middle" fill="#a9c3d4" font-size="12" font-family="IBM Plex Mono,monospace">PUMP MOTOR</text>
+            </g>
+          </svg>
+          <div class="d-readout" aria-live="polite"><h5 class="d-title"></h5><p class="d-text"></p></div>
+          <div class="d-btns" role="group" aria-label="Choose a pump controller component">
+            <button type="button" data-key="tank">Overhead Tank</button>
+            <button type="button" data-key="sensor">Level Sensors</button>
+            <button type="button" data-key="controller">Controller</button>
+            <button type="button" data-key="contactor">Contactor</button>
+            <button type="button" data-key="pump">Pump Motor</button>
+          </div>
+        </article>
+        <!-- FIG. 13 Voltage stabilizer & protection -->
+        <article class="diagram-card reveal" data-diagram="stabilizer" aria-label="Interactive voltage stabilizer and over under voltage protection diagram">
+          <div class="diagram-head"><h4>Voltage Stabilizer &amp; Over/Under Voltage Protection</h4><span>FIG. 13 — TAP A BLOCK</span></div>
+          <svg viewBox="0 0 520 318" role="img" aria-label="Diagram: supply monitored by a sensing circuit, corrected by a tap-changing stabilizer, guarded by over and under voltage trip before the load">
+            <defs><marker id="arr9" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#7dd3fc"/></marker>
+            <marker id="arr9a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#f59e0b"/></marker></defs>
+            <path class="flow" d="M150 66 H186" stroke="#7dd3fc" stroke-width="2" fill="none" marker-end="url(#arr9)"/>
+            <path class="flow" d="M330 66 H366" stroke="#7dd3fc" stroke-width="2" fill="none" marker-end="url(#arr9)"/>
+            <path class="flow" d="M440 104 V156" stroke="#f59e0b" stroke-width="2" fill="none" marker-end="url(#arr9a)"/>
+            <path class="flow" d="M366 198 H296" stroke="#f59e0b" stroke-width="2" fill="none" marker-end="url(#arr9a)"/>
+            <g class="d-node" data-key="supply" tabindex="0" role="button" aria-label="Input supply">
+              <rect x="10" y="28" width="140" height="76" rx="10" fill="rgba(125,211,252,.07)" stroke="rgba(148,197,227,.65)" stroke-width="1.6"/>
+              <path d="M86 36 L66 62 h12 l-4 20 21 -28 H82 l7 -18z" fill="#f59e0b"/>
+              <text x="80" y="94" text-anchor="middle" fill="#f2f7fa" font-size="15" font-weight="800" font-family="Archivo,sans-serif">Input Supply</text>
+            </g>
+            <g class="d-node" data-key="sensing" tabindex="0" role="button" aria-label="Sensing circuit">
+              <rect x="190" y="28" width="140" height="76" rx="10" fill="rgba(125,211,252,.07)" stroke="rgba(148,197,227,.65)" stroke-width="1.6"/>
+              <path d="M222 62 q12 -20 25 0 q12 20 25 0 q12 -20 26 0" stroke="#38bdf8" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+              <text x="260" y="94" text-anchor="middle" fill="#f2f7fa" font-size="15" font-weight="800" font-family="Archivo,sans-serif">Sensing Circuit</text>
+            </g>
+            <g class="d-node" data-key="stabilizer" tabindex="0" role="button" aria-label="Tap-changing stabilizer">
+              <rect x="370" y="28" width="140" height="76" rx="10" fill="rgba(245,158,11,.06)" stroke="rgba(245,158,11,.6)" stroke-width="1.6"/>
+              <circle cx="422" cy="54" r="15" fill="none" stroke="#f59e0b" stroke-width="2.2"/>
+              <circle cx="452" cy="54" r="15" fill="none" stroke="#38bdf8" stroke-width="2.2"/>
+              <text x="440" y="88" text-anchor="middle" fill="#f2f7fa" font-size="13.5" font-weight="800" font-family="Archivo,sans-serif">Tap-Changing</text>
+              <text x="440" y="103" text-anchor="middle" fill="#f2f7fa" font-size="13.5" font-weight="800" font-family="Archivo,sans-serif">Stabilizer</text>
+            </g>
+            <g class="d-node" data-key="trip" tabindex="0" role="button" aria-label="Over and under voltage trip">
+              <rect x="370" y="160" width="140" height="76" rx="10" fill="rgba(125,211,252,.07)" stroke="rgba(148,197,227,.65)" stroke-width="1.6"/>
+              <path d="M440 196 V176 M440 176 l18 -13" stroke="#f59e0b" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+              <circle cx="440" cy="200" r="3.6" fill="#f2f7fa"/>
+              <text x="440" y="218" text-anchor="middle" fill="#f2f7fa" font-size="13.5" font-weight="800" font-family="Archivo,sans-serif">Over / Under Trip</text>
+            </g>
+            <g class="d-node" data-key="load" tabindex="0" role="button" aria-label="Protected load">
+              <circle cx="250" cy="198" r="42" fill="rgba(245,158,11,.06)" stroke="rgba(245,158,11,.6)" stroke-width="1.6"/>
+              <text x="250" y="208" text-anchor="middle" fill="#f2f7fa" font-size="20" font-weight="800" font-family="Archivo,sans-serif">Load</text>
+              <text x="250" y="260" text-anchor="middle" fill="#a9c3d4" font-size="12" font-family="IBM Plex Mono,monospace">PROTECTED OUTPUT</text>
+            </g>
+          </svg>
+          <div class="d-readout" aria-live="polite"><h5 class="d-title"></h5><p class="d-text"></p></div>
+          <div class="d-btns" role="group" aria-label="Choose a stabilizer component">
+            <button type="button" data-key="supply">Input Supply</button>
+            <button type="button" data-key="sensing">Sensing Circuit</button>
+            <button type="button" data-key="stabilizer">Stabilizer</button>
+            <button type="button" data-key="trip">Over / Under Trip</button>
+            <button type="button" data-key="load">Load</button>
+          </div>
+        </article>
+        <!-- FIG. 14 Motor rewinding & testing -->
+        <article class="diagram-card reveal" data-diagram="rewinding" aria-label="Interactive motor rewinding and testing diagram">
+          <div class="diagram-head"><h4>Motor Rewinding &amp; Testing</h4><span>FIG. 14 — TAP A BLOCK</span></div>
+          <svg viewBox="0 0 520 318" role="img" aria-label="Diagram: faulty motor stripped and cleaned, rewound with new copper, insulated and varnished, then tested before return to service">
+            <defs><marker id="arr11" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#7dd3fc"/></marker>
+            <marker id="arr11a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#f59e0b"/></marker></defs>
+            <path class="flow" d="M150 66 H186" stroke="#7dd3fc" stroke-width="2" fill="none" marker-end="url(#arr11)"/>
+            <path class="flow" d="M330 66 H366" stroke="#7dd3fc" stroke-width="2" fill="none" marker-end="url(#arr11)"/>
+            <path class="flow" d="M440 104 V156" stroke="#f59e0b" stroke-width="2" fill="none" marker-end="url(#arr11a)"/>
+            <path class="flow" d="M366 198 H330" stroke="#f59e0b" stroke-width="2" fill="none" marker-end="url(#arr11a)"/>
+            <g class="d-node" data-key="faulty" tabindex="0" role="button" aria-label="Faulty motor">
+              <rect x="10" y="28" width="140" height="76" rx="10" fill="rgba(125,211,252,.07)" stroke="rgba(148,197,227,.65)" stroke-width="1.6"/>
+              <circle cx="80" cy="54" r="17" fill="none" stroke="#f87171" stroke-width="2.2"/>
+              <text x="80" y="62" text-anchor="middle" fill="#f2f7fa" font-size="17" font-weight="800" font-family="Archivo,sans-serif">M</text>
+              <text x="80" y="94" text-anchor="middle" fill="#f2f7fa" font-size="15" font-weight="800" font-family="Archivo,sans-serif">Faulty Motor</text>
+            </g>
+            <g class="d-node" data-key="strip" tabindex="0" role="button" aria-label="Strip and clean slots">
+              <rect x="190" y="28" width="140" height="76" rx="10" fill="rgba(125,211,252,.07)" stroke="rgba(148,197,227,.65)" stroke-width="1.6"/>
+              <circle cx="260" cy="54" r="17" fill="none" stroke="#38bdf8" stroke-width="2.2"/>
+              <path d="M260 37 v8 M243 54 h8 M277 54 h-8 M260 71 v-8 M248 42 l6 6 M272 42 l-6 6" stroke="#38bdf8" stroke-width="2"/>
+              <text x="260" y="88" text-anchor="middle" fill="#f2f7fa" font-size="13.5" font-weight="800" font-family="Archivo,sans-serif">Strip &amp; Clean</text>
+              <text x="260" y="103" text-anchor="middle" fill="#f2f7fa" font-size="13.5" font-weight="800" font-family="Archivo,sans-serif">the Slots</text>
+            </g>
+            <g class="d-node" data-key="winding" tabindex="0" role="button" aria-label="New copper winding">
+              <rect x="370" y="28" width="140" height="76" rx="10" fill="rgba(245,158,11,.06)" stroke="rgba(245,158,11,.6)" stroke-width="1.6"/>
+              <path d="M402 62 q9 -18 19 0 q9 18 19 0 q9 -18 19 0 q9 18 19 0" stroke="#f59e0b" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+              <text x="440" y="94" text-anchor="middle" fill="#f2f7fa" font-size="14" font-weight="800" font-family="Archivo,sans-serif">New Copper Winding</text>
+            </g>
+            <g class="d-node" data-key="insulation" tabindex="0" role="button" aria-label="Insulation and varnish">
+              <rect x="370" y="160" width="140" height="76" rx="10" fill="rgba(125,211,252,.07)" stroke="rgba(148,197,227,.65)" stroke-width="1.6"/>
+              <path d="M408 176 h64 M408 188 h64 M408 200 h64" stroke="#38bdf8" stroke-width="2.4" stroke-linecap="round"/>
+              <text x="440" y="224" text-anchor="middle" fill="#f2f7fa" font-size="13.5" font-weight="800" font-family="Archivo,sans-serif">Insulation &amp; Varnish</text>
+            </g>
+            <g class="d-node" data-key="testing" tabindex="0" role="button" aria-label="Testing">
+              <rect x="190" y="160" width="140" height="76" rx="10" fill="rgba(245,158,11,.06)" stroke="rgba(245,158,11,.6)" stroke-width="1.6"/>
+              <rect x="238" y="172" width="44" height="36" rx="6" fill="none" stroke="#f59e0b" stroke-width="2"/>
+              <path d="M260 196 l10 -12" stroke="#f59e0b" stroke-width="2.4" stroke-linecap="round"/>
+              <circle cx="260" cy="196" r="3" fill="#f2f7fa"/>
+              <text x="260" y="226" text-anchor="middle" fill="#f2f7fa" font-size="15.5" font-weight="800" font-family="Archivo,sans-serif">Testing</text>
+            </g>
+            <text x="80" y="198" text-anchor="middle" fill="#a9c3d4" font-family="IBM Plex Mono,monospace" font-size="11">back to</text>
+            <text x="80" y="218" text-anchor="middle" fill="#a9c3d4" font-family="IBM Plex Mono,monospace" font-size="11">service ✓</text>
+          </svg>
+          <div class="d-readout" aria-live="polite"><h5 class="d-title"></h5><p class="d-text"></p></div>
+          <div class="d-btns" role="group" aria-label="Choose a rewinding stage">
+            <button type="button" data-key="faulty">Faulty Motor</button>
+            <button type="button" data-key="strip">Strip &amp; Clean</button>
+            <button type="button" data-key="winding">New Winding</button>
+            <button type="button" data-key="insulation">Insulation &amp; Varnish</button>
+            <button type="button" data-key="testing">Testing</button>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= BACKGROUND ================= -->
+  <section class="block" id="background">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="sec-num">04</span><h2>Education, training &amp; experience</h2>
+      </div>
+      <div class="two-col">
+        <div class="card reveal">
+          <h3 class="panel-title">Education</h3>
+          <ol class="timeline">
+            <li>
+              <span class="pin" aria-hidden="true"></span>
+              <span class="when">2023</span>
+              <h3>Diploma in Electrical Technology</h3>
+              <div class="where">Rajshahi Polytechnic Institute</div>
+              <span class="result">CGPA 3.82 / 4.00</span>
+            </li>
+            <li>
+              <span class="pin" aria-hidden="true"></span>
+              <span class="when">2019</span>
+              <h3>SSC — Vocational (Electrical)</h3>
+              <div class="where">Technical School and College, Meherpur</div>
+              <span class="result">GPA 5.00 / 5.00</span>
+            </li>
+          </ol>
+        </div>
+        <div class="card reveal">
+          <h3 class="panel-title">Training &amp; experience</h3>
+          <ol class="timeline">
+            <li>
+              <span class="pin" aria-hidden="true"></span>
+              <span class="when">Training</span>
+              <h3>Industrial Automation</h3>
+              <div class="where">BM Engineering</div>
+              <p>Hands-on industrial training: motor control, panel wiring and troubleshooting, with PLC, VFD and HMI control systems as the automation side.</p>
+            </li>
+            <li>
+              <span class="pin" aria-hidden="true"></span>
+              <span class="when">Experience</span>
+              <h3>Technical Specialist</h3>
+              <div class="where">Mr Arduino</div>
+              <p>Practical electronics work — testing, diagnosing faults and supporting Arduino-based hardware and components.</p>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CONTACT ================= -->
+  <div class="contact" id="contact">
+    <div class="wrap contact-in">
+      <h2>Let&rsquo;s talk about <em>electrical</em> work in the power sector &amp; industry.</h2>
+      <p class="sub">
+        For electrical roles in the power sector or industry, project work, or questions
+        about anything on this page — email is the fastest way to reach me.
+      </p>
+      <div class="contact-grid">
+        <div class="contact-card">
+          <span class="label">Email</span>
+          <a class="big" href="mailto:mamun01eee@gmail.com">mamun01eee@gmail.com</a>
+          <div class="row">
+            <a class="mini-btn solid" href="mailto:mamun01eee@gmail.com?subject=Hello%20Abdullah%20Al%20Mamun">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M3 7l9 6.5L21 7"/></svg>
+              Send email</a>
+            <a class="mini-btn" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=mamun01eee@gmail.com&amp;su=Hello%20Abdullah%20Al%20Mamun" target="_blank" rel="noopener">Open in Gmail</a>
+            <button class="mini-btn" type="button" id="copy-email">Copy address</button>
+            <span class="copied" id="copied-note" hidden>Copied ✓</span>
+          </div>
+        </div>
+        <div class="contact-card">
+          <span class="label">Phone · Meherpur, Bangladesh</span>
+          <a class="big" href="tel:+8801319943707">01319-943707</a>
+          <div class="row">
+            <a class="mini-btn solid" href="tel:+8801319943707">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a12 12 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg>
+              Call now</a>
+            <a class="mini-btn" href="https://wa.me/8801319943707?text=Hello%20Abdullah%20Al%20Mamun" target="_blank" rel="noopener">WhatsApp</a>
+            <a class="mini-btn" href="sms:+8801319943707">Send SMS</a>
+            <button class="mini-btn" type="button" id="copy-phone">Copy number</button>
+            <span class="copied" id="copied-phone-note" hidden>Copied ✓</span>
+          </div>
+        </div>
+      </div>
+      <div class="profile-links">
+        <a href="https://github.com/mamun01eee" target="_blank" rel="noopener">
+          GitHub profile</a>
+        <a href="https://github.com/mamun01eee/electrical-projects" target="_blank" rel="noopener">Electrical projects on GitHub
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+      </div>
+      <footer>
+        <span><b>Abdullah Al Mamun</b> — Electrical Technology · Power Sector &amp; Industry</span>
+        <span class="mono">MEHERPUR · BANGLADESH</span>
+      </footer>
+    </div>
+  </div>
+
+</main>
+
+<nav class="mobile-contact" aria-label="Quick contact">
+  <a class="mc-call" href="tel:+8801319943707">
+    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a12 12 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg>
+    Call</a>
+  <a class="mc-mail" href="https://wa.me/8801319943707?text=Hello%20Abdullah%20Al%20Mamun" target="_blank" rel="noopener">WhatsApp</a>
+  <a class="mc-mail" href="mailto:mamun01eee@gmail.com">
+    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M3 7l9 6.5L21 7"/></svg>
+    Send email</a>
+</nav>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---- interactive schematic ---- */
+  var INFO = {
+    supply:{title:"Supply", sub:"GRID / SOURCE",
+      text:"Where it starts: the incoming supply. Checking voltage, phases and earthing here decides whether everything downstream runs safely."},
+    switchgear:{title:"Switchgear", sub:"PROTECTION & ISOLATION",
+      text:"Breakers, contactors and protective devices that isolate faults and keep people and equipment safe — the first thing to understand in any industrial installation."},
+    panel:{title:"Control Panel", sub:"DISTRIBUTION & CONTROL",
+      text:"Where power is distributed and controlled: starters, protection and terminals wired neatly, labelled, and tested before power-up."},
+    motor:{title:"Motor / Load", sub:"THE MACHINE",
+      text:"The machine doing the work. Motor control covers starter circuits, overload protection and safe isolation before any maintenance."},
+    backup:{title:"IPS / Solar", sub:"BACKUP POWER",
+      text:"When the grid drops, inverter and battery take over through the changeover — keeping essential loads alive. Solar charging extends that backup."}
+  };
+  var titleEl = document.getElementById("readout-title");
+  var textEl  = document.getElementById("readout-text");
+  var nodes   = Array.prototype.slice.call(document.querySelectorAll(".node[data-node]"));
+  var btns    = Array.prototype.slice.call(document.querySelectorAll(".node-btns button[data-node]"));
+
+  function select(key){
+    var info = INFO[key];
+    if(!info) return;
+    titleEl.innerHTML = "";
+    titleEl.appendChild(document.createTextNode(info.title + " "));
+    var span = document.createElement("span");
+    span.textContent = info.sub;
+    titleEl.appendChild(span);
+    textEl.textContent = info.text;
+    nodes.forEach(function(n){ n.classList.toggle("active", n.getAttribute("data-node") === key); });
+    btns.forEach(function(b){ b.setAttribute("aria-pressed", b.getAttribute("data-node") === key ? "true" : "false"); });
+  }
+  nodes.forEach(function(n){
+    n.addEventListener("click", function(){ select(n.getAttribute("data-node")); });
+    n.addEventListener("keydown", function(e){
+      if(e.key === "Enter" || e.key === " "){ e.preventDefault(); select(n.getAttribute("data-node")); }
+    });
+  });
+  btns.forEach(function(b){
+    b.addEventListener("click", function(){ select(b.getAttribute("data-node")); });
+  });
+  select("switchgear");
+
+  /* ---- interactive project diagrams (FIG. 02–14) ---- */
+  var DIAGRAMS = {
+    generation:{start:"generation", items:{
+      generation:["1 · Generation","ALTERNATOR · 11–15.75 kV · 50 Hz","A prime mover — steam, gas or water turbine — drives a synchronous alternator, converting mechanical energy into three-phase electrical energy at 50 Hz. Generators produce at 11–15.75 kV because higher voltage would need insulation too thick for the stator slots. The governor holds speed (frequency) steady, the excitation system (AVR) controls terminal voltage, and the machine is synchronised before it is paralleled with the grid."],
+      stepup:["2 · Step-Up Transformer","GENERATING STATION SWITCHYARD","At the power station a generator transformer steps the alternator voltage up to transmission level — 400, 230 or 132 kV. Around it sits the switchyard: busbars collecting power from the units, circuit breakers and isolators for switching, CTs and PTs feeding metering and relay protection, and lightning arresters guarding against surges. Stepping up here is what makes long-distance transmission economical."],
+      transmission:["3 · Primary Transmission","PGCB GRID · 400 / 230 / 132 kV","Bulk power travels across the country on the PGCB national grid at 400, 230 and 132 kV. Steel lattice towers carry ACSR conductors on strings of disc insulators, with an earth (shield) wire on top for lightning protection. Because P = √3·V·I·cos φ, high voltage means low current for the same power — and since line loss is I²R, losses fall sharply, so thinner conductors can carry power over hundreds of kilometres."],
+      gridsub:["4 · Grid Substation","SECONDARY TRANSMISSION · 33 kV","At a grid substation, power transformers step 230/132 kV down to 33 kV for secondary transmission (sub-transmission) to load centres. The substation busbar distributes power to outgoing feeders through circuit breakers, while CTs, PTs and protective relays detect faults and trip breakers in milliseconds. Surge arresters, an earthing grid and capacitor banks for voltage support complete the installation."],
+      distsub:["5 · Distribution Substation","PRIMARY DISTRIBUTION · 11 kV FEEDER","The distribution substation steps 33 kV down to 11 kV. From its 11 kV switchgear, primary distribution feeders — overhead lines or underground cables — carry power into towns, industries and neighbourhoods. Each feeder has its own breaker with overcurrent and earth-fault protection, so a fault on one feeder does not black out the whole area; a PFI capacitor plant here also corrects power factor."],
+      disttx:["6 · Distribution Transformer","11 kV → 415 V · POLE-MOUNTED","Close to the consumers, a pole- or platform-mounted distribution transformer steps 11 kV down to 415 V (400 V under load). Its star-connected secondary has an earthed neutral, giving both 400 V three-phase and 230 V single-phase. Drop-out fuses and lightning arresters protect the high-voltage side. Placing this transformer near the load keeps the low-voltage lines short, limiting voltage drop."],
+      secondary:["7 · Secondary Distribution","400 V 3-PHASE 4-WIRE · 230 V 1-PHASE","From the distribution transformer, low-tension lines on poles run along the streets as a 400 V three-phase, four-wire system — three phases plus neutral. Single-phase houses take one phase and neutral for 230 V; larger loads take all three phases. Loads are balanced across the phases so the neutral carries little current and voltage stays even for every consumer."],
+      meter:["8 · Meter & Main Switch","SERVICE LINE · PROTECTION AT ENTRY","A service line drops from the pole to the house, through the energy meter that records consumption in kWh, then the main switch or MCB that can isolate the whole house. Inside, a distribution board splits the supply into circuits, each with its own MCB against overload and short circuit, and an RCCB guards against earth leakage. Proper house earthing makes this protection actually work."],
+      home:["9 · Home Loads","230 V SINGLE-PHASE UTILISATION","Finally the power does its work at a safe utilisation voltage: lights, fans, fridge, water pump, television and air conditioner, all designed for 230 V single-phase (larger homes or workshops may take a 400 V three-phase supply). The whole chain — generation, transmission and distribution — exists to deliver this voltage steadily, safely and with as little loss as possible along the way."]
+    }},
+    dol:{start:"contactor", items:{
+      supply:["Supply","INCOMING POWER","The incoming three-phase supply to the starter. Voltage, phase sequence and earthing are checked here before anything is switched on."],
+      mccb:["MCCB","SHORT-CIRCUIT PROTECTION","The moulded-case breaker protects the starter and cable against short circuits and gives a safe point to isolate the motor for maintenance."],
+      contactor:["Contactor","THE SWITCHING HEART","The contactor makes and breaks the motor circuit. Its coil is energised by the start button and held in by its own auxiliary contact until stop is pressed."],
+      overload:["Overload Relay","MOTOR PROTECTION","If the motor draws too much current for too long, the overload relay trips the control circuit and drops the contactor — protecting the motor windings from burning."],
+      motor:["Motor","DIRECT-ON-LINE START","In a DOL starter the motor gets full voltage at once. Simple and reliable for small motors, but starting current is high — which is why bigger motors use star–delta."],
+      buttons:["Start / Stop Push Buttons","CONTROL CIRCUIT","Start energises the contactor coil; stop breaks it. The control circuit is wired so the motor cannot restart by itself after a power failure."]
+    }},
+    stardelta:{start:"star", items:{
+      main:["Main Contactor","STAYS ON THROUGHOUT","The main contactor connects the supply to the motor windings and stays energised from start to run, while star and delta contactors change the winding connection."],
+      star:["Star Contactor","REDUCED-VOLTAGE START","At start the windings are connected in star, so each winding sees reduced voltage and starting current drops to about one-third of direct-on-line."],
+      delta:["Delta Contactor","FULL-VOLTAGE RUN","After a few seconds the star contactor drops out and the delta contactor pulls in, giving the motor full voltage and full torque for normal running."],
+      timer:["Timer","CHANGEOVER TIMING","The timer decides when to change from star to delta — long enough for the motor to pick up speed, short enough to avoid overheating in star."],
+      motor:["Motor","SIX-TERMINAL MOTOR","Star–delta needs a motor with all six winding ends brought out to the terminal box, wired correctly so star and delta connections are both right."]
+    }},
+    ats:{start:"ats", items:{
+      grid:["Grid","NORMAL SOURCE","The utility supply is the normal source. The ATS continuously senses its voltage; as long as the grid is healthy, the load runs on it."],
+      generator:["Generator","BACKUP SOURCE","When the grid fails, the generator starts and builds up voltage. Only when its output is stable does the ATS transfer the load onto it."],
+      ats:["ATS","AUTOMATIC TRANSFER SWITCH","The ATS moves the load between grid and generator automatically — and mechanically interlocked, so both sources can never be connected together."],
+      load:["Load","KEPT ALIVE","The building or plant load sees only a short interruption during transfer, and returns to grid power automatically when supply is restored."]
+    }},
+    solar:{start:"inverter", items:{
+      panel:["Solar Panel","DC GENERATION","Panels convert sunlight to DC power. Series and parallel connections are chosen to match the system voltage and charging current."],
+      inverter:["Charge Controller / Inverter","THE BRAIN OF THE SYSTEM","It charges the battery safely from solar (and grid when needed), then inverts battery DC to AC for the load — deciding which source powers the house at any moment."],
+      battery:["Battery","ENERGY STORAGE","The battery stores daytime solar energy for night and load-shedding. Correct sizing and charge settings decide how long backup lasts and how long the battery lives."],
+      load:["Load","ESSENTIAL LOADS","Lights, fans and other essential loads are wired to the IPS output, kept within the inverter rating so the system is never overloaded."],
+      grid:["Grid Charging","HYBRID BACKUP","When solar is not enough, the grid tops up the battery. Hybrid working means solar first, battery second, grid last — cutting the electricity bill."]
+    }},
+    substation:{start:"transformer", items:{
+      supply:["11kV Supply","HIGH-TENSION INCOMING","Power arrives at 11,000 volts from the distribution network — high voltage keeps current and losses low over distance."],
+      transformer:["Transformer","11kV → 400V STEP-DOWN","The transformer steps 11kV down to 400V three-phase for the plant or building. Oil level, temperature and earthing are part of its routine checks."],
+      switchgear:["HT / LT Switchgear","PROTECTION BOTH SIDES","Breakers and protective relays guard the high-tension incoming and the low-tension outgoing — isolating faults before they damage the transformer or the plant."],
+      db:["Distribution Board","FEEDERS TO THE PLANT","From the main board, individual feeders with their own breakers supply each section — so one fault trips one feeder, not the whole installation."],
+      pfi:["PFI Plant","POWER FACTOR IMPROVEMENT","The capacitor bank plant connected at the LT bus corrects the plant power factor, reducing current, losses and the utility penalty — an essential part of any industrial substation."],
+      load:["Load","PLANT / BUILDING","Motors, machines, lighting and services — the reason the whole chain exists, and the load the substation must be sized and protected for."]
+    }},
+    earthing:{start:"arrester", items:{
+      arrester:["Lightning Arrester","FIRST POINT OF STRIKE","The air terminal on the roof is the highest point, giving lightning a deliberate, safe path instead of the building structure or equipment."],
+      conductor:["Down Conductor","SAFE PATH TO EARTH","A heavy conductor carries the strike current straight down the outside of the building to earth — kept as straight and short as possible."],
+      earthpit:["Earth Pit","DISSIPATING THE CHARGE","The earth electrode and pit spread the current into the ground. Low earth resistance, tested periodically, is what makes the whole system work."],
+      equipment:["Equipment Earthing","PROTECTING PEOPLE","Motor frames, panels and machine bodies are bonded to earth, so a fault to the body trips protection instead of making the equipment live to touch."]
+    }},
+    pump:{start:"controller", items:{
+      tank:["Overhead Tank","WHERE WATER IS STORED","The tank level is what the whole system watches — pump on when it falls to the low mark, off when it reaches the top, so it never overflows or runs dry."],
+      sensor:["Level Sensors","FLOAT SWITCH / PROBES","Float switches or conductivity probes at high and low levels tell the controller the water position. Simple, reliable sensing is the key to this diploma project."],
+      controller:["Controller","THE DECISION MAKER","The controller reads the sensors and decides: start the pump at low level, stop at high level, and protect against dry running when the source is empty."],
+      contactor:["Contactor","SWITCHING THE PUMP","The controller only gives the signal — the contactor handles the pump motor current, with overload protection for the motor."],
+      pump:["Pump Motor","DOING THE WORK","The pump lifts water to the overhead tank. Automatic control saves water, electricity and the motor itself from dry-run damage."]
+    }},
+    stabilizer:{start:"stabilizer", items:{
+      supply:["Input Supply","UNSTABLE VOLTAGE IN","In many areas supply voltage swings well below or above 220V — hard on motors, compressors and electronics. This is the problem the stabilizer solves."],
+      sensing:["Sensing Circuit","WATCHING THE VOLTAGE","The sensing circuit continuously measures input voltage and tells the relay logic which transformer tap is needed to bring output back to normal."],
+      stabilizer:["Tap-Changing Stabilizer","CORRECTING THE VOLTAGE","Relays switch taps on an auto-transformer to boost low voltage or buck high voltage, keeping output close to 220V as the input moves."],
+      trip:["Over / Under Voltage Trip","LAST LINE OF PROTECTION","If voltage goes beyond safe limits even after correction, the trip disconnects the load entirely — and reconnects only when supply is healthy again."],
+      load:["Load","PROTECTED OUTPUT","Fridge, pump, machines or a whole house section run on steady, protected voltage — fewer burnt motors and failed appliances."]
+    }},
+    pf:{start:"capacitor", items:{
+      supply:["Supply","FROM THE POWER SECTOR","The utility supplies both real power (kW) and reactive power (kVAr). Too much reactive power means higher current, losses and a low power factor penalty."],
+      load:["Industrial Load","MOTORS CAUSE LAGGING PF","Induction motors and other inductive loads draw lagging current, pulling power factor down — often to 0.7–0.8 in an uncorrected plant."],
+      ct:["CT Sensing","MEASURING THE CURRENT","A current transformer on the main bus feeds a scaled-down current signal to the controller, so it knows the load and its power factor at every moment."],
+      controller:["APFC Relay (PF Controller)","DECIDING THE STEPS","The automatic power factor control relay compares actual power factor with the target (around 0.98) and switches capacitor steps in or out as the plant load changes."],
+      capacitor:["Capacitor Bank","SUPPLYING kVAr LOCALLY","Capacitors supply the reactive power the motors need, right inside the plant — so the supply carries less current, losses fall and the PF penalty disappears."]
+    }},
+    rewinding:{start:"winding", items:{
+      faulty:["Faulty Motor","DIAGNOSE FIRST","A burnt or shorted winding is confirmed by testing before stripping — and the old winding data (turns, wire gauge, connection) is recorded carefully."],
+      strip:["Strip & Clean the Slots","PREPARING THE CORE","Old coils are removed and slots cleaned without damaging the core laminations. New slot insulation paper is fitted before any wire goes in."],
+      winding:["New Copper Winding","THE SKILLED PART","New enamelled copper coils are wound and placed slot by slot with the correct turns, pitch and connection — the core skill of single-phase motor rewinding."],
+      insulation:["Insulation & Varnish","MAKING IT LAST","Coils are tied, insulated and varnished, then dried. Good insulation decides whether the rewound motor lasts years or fails in weeks."],
+      testing:["Testing","PROVE IT BEFORE SERVICE","Continuity, insulation resistance to body, and a no-load trial run checking current and heating — only a motor that passes every test goes back to work."]
+    }},
+    transformer:{start:"buchholz", items:{
+      tank:["Transformer Tank","OIL-FILLED HEART OF THE SUBSTATION","The tank holds the core and windings immersed in insulating oil, which both insulates and carries heat away. Oil level and leakage are checked on every routine inspection."],
+      buchholz:["Buchholz Relay","GAS & SURGE PROTECTION","Fitted in the pipe to the conservator, it detects gas from internal faults — alarm first, then trip on a heavy surge — catching winding faults before they destroy the transformer."],
+      oiltemp:["Oil Temperature","OVERLOAD WARNING","The oil temperature indicator shows how hard the transformer is working. Rising temperature means overload or cooling trouble, and alarm/trip contacts act before insulation is damaged."],
+      breather:["Silica Gel Breather","KEEPING MOISTURE OUT","As oil expands and contracts, air is drawn through silica gel that absorbs moisture. Blue gel turning pink means it is saturated and must be replaced or regenerated."],
+      earthing:["Earthing","SAFETY & FAULT PATH","Tank and neutral earthing give fault current a safe path to ground so protection operates fast and nobody touching the tank is at risk."]
+    }},
+    db:{start:"busbar", items:{
+      incomer:["Main Incomer (MCCB)","ONE POINT OF CONTROL","The main breaker receives the supply and can isolate the whole board for maintenance, while protecting the busbar against short circuits."],
+      busbar:["Busbar","DISTRIBUTING TO FEEDERS","Copper busbars carry the full load current and distribute it to each feeder. Correct sizing, tight joints and phase identification keep heating and faults away."],
+      feeders:["Feeder MCBs","PROTECTION PER CIRCUIT","Each outgoing feeder has its own breaker sized to its cable and load — a fault trips only that circuit, and the rest of the plant keeps running."],
+      essential:["Essential Loads","NEVER SHED FIRST","Critical loads — control power, emergency lighting, key machines — are grouped on essential feeders that stay alive on generator or IPS during an outage."],
+      general:["General Loads","LOAD MANAGEMENT","Non-essential loads are balanced across phases and shed first when supply is limited, keeping total demand within the transformer and generator capacity."]
+    }}
+  };
+  Array.prototype.forEach.call(document.querySelectorAll(".diagram-card[data-diagram]"), function(card){
+    var cfg = DIAGRAMS[card.getAttribute("data-diagram")];
+    if(!cfg) return;
+    var titleEl = card.querySelector(".d-title");
+    var textEl  = card.querySelector(".d-text");
+    var nodes   = Array.prototype.slice.call(card.querySelectorAll(".d-node[data-key]"));
+    var btns    = Array.prototype.slice.call(card.querySelectorAll(".d-btns button[data-key]"));
+    function select(key){
+      var info = cfg.items[key];
+      if(!info) return;
+      titleEl.innerHTML = "";
+      titleEl.appendChild(document.createTextNode(info[0] + " "));
+      var span = document.createElement("span");
+      span.textContent = info[1];
+      titleEl.appendChild(span);
+      textEl.textContent = info[2];
+      nodes.forEach(function(n){ n.classList.toggle("active", n.getAttribute("data-key") === key); });
+      btns.forEach(function(b){ b.setAttribute("aria-pressed", b.getAttribute("data-key") === key ? "true" : "false"); });
+    }
+    nodes.forEach(function(n){
+      n.addEventListener("click", function(){ select(n.getAttribute("data-key")); });
+      n.addEventListener("keydown", function(e){
+        if(e.key === "Enter" || e.key === " "){ e.preventDefault(); select(n.getAttribute("data-key")); }
+      });
+    });
+    btns.forEach(function(b){
+      b.addEventListener("click", function(){ select(b.getAttribute("data-key")); });
+    });
+    select(cfg.start);
+  });
+
+  /* ---- skill filter ---- */
+  var filterBtns = Array.prototype.slice.call(document.querySelectorAll(".filters button[data-filter]"));
+  var skills = Array.prototype.slice.call(document.querySelectorAll("#skill-grid .skill"));
+  filterBtns.forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var f = btn.getAttribute("data-filter");
+      filterBtns.forEach(function(b){ b.setAttribute("aria-pressed", b === btn ? "true" : "false"); });
+      skills.forEach(function(card){
+        var cats = (card.getAttribute("data-cat") || "").split(/\s+/);
+        card.hidden = !(f === "all" || cats.indexOf(f) !== -1);
+      });
+    });
+  });
+
+  /* ---- copy email / phone (fallback if mail or dialer app does not open) ---- */
+  function wireCopy(btnId, noteId, value){
+  var copyBtn = document.getElementById(btnId);
+  var copied  = document.getElementById(noteId);
+  if(!copyBtn || !copied) return;
+  var timer = null;
+  copyBtn.addEventListener("click", function(){
+    var email = value;
+    function done(ok){
+      copied.textContent = ok ? "Copied ✓" : "Long-press the address to copy";
+      copied.hidden = false;
+      clearTimeout(timer);
+      timer = setTimeout(function(){ copied.hidden = true; }, 3200);
+    }
+    /* Synchronous copy inside the click gesture works in more webviews;
+       fall back to the async Clipboard API, then to a hint. */
+    var ta = document.createElement("textarea");
+    ta.value = email;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    ta.setSelectionRange(0, email.length);
+    var ok = false;
+    try{ ok = document.execCommand("copy"); }catch(e){ ok = false; }
+    document.body.removeChild(ta);
+    if(ok){ done(true); return; }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(email).then(
+        function(){ done(true); },
+        function(){ done(false); }
+      );
+    } else { done(false); }
+  });
+  }
+  wireCopy("copy-email", "copied-note", "mamun01eee@gmail.com");
+  wireCopy("copy-phone", "copied-phone-note", "01319943707");
+
+  /* ---- scroll reveal ---- */
+  var revealEls = document.querySelectorAll(".reveal");
+  if("IntersectionObserver" in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){ en.target.classList.add("in"); io.unobserve(en.target); }
+      });
+    }, {threshold: 0.12});
+    revealEls.forEach(function(el){ io.observe(el); });
+  } else {
+    revealEls.forEach(function(el){ el.classList.add("in"); });
+  }
+})();
+</script>
+</body>
+</html>
