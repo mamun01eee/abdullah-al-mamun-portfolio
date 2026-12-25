@@ -1,12 +1,12 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/mamun01eee/mamun01eee/main/assets/banner.svg" width="100%" alt="Abdullah Al Mamun: Electrical Technician, Power Sector and Industrial Electrical"/>
+  <img src="https://raw.githubusercontent.com/mamun01eee/mamun01eee/main/assets/banner.svg" width="100%" alt="Abdullah Al Mamun: Power Sector and Industrial Electrical"/>
 </p>
 
 <div align="center">
 
 # Abdullah Al Mamun: Portfolio
 
-### Electrical Technician: Power Sector and Industrial Electrical
+### Power Sector and Industrial Electrical
 
 [![Live Site](https://img.shields.io/badge/Live_Site-View_Portfolio-0B1F3A?style=for-the-badge)](https://mamun01eee.github.io/abdullah-al-mamun-portfolio/)
 ![Diagrams](https://img.shields.io/badge/Interactive_Diagrams-30-F5A623?style=for-the-badge)
@@ -18,7 +18,7 @@
 
 ## About this site
 
-The professional portfolio of **Abdullah Al Mamun**, an Electrical Technician based in Meherpur, Bangladesh, focused on the power sector and industrial electrical work: motor control, panel wiring, switchgear and protection, maintenance and troubleshooting, and IPS and solar systems.
+The professional portfolio of **Abdullah Al Mamun**, based in Meherpur, Bangladesh, focused on power sector and industrial electrical work: motor control, panel wiring, switchgear and protection, maintenance and troubleshooting, and IPS and solar systems.
 
 The site presents **30 interactive electrical diagrams**. Each project opens with the topic and the design first, and the full details, step by step sequence and safety checks are available on click. Every diagram includes a tap a block view so each component can be identified in place.
 
