@@ -551,9 +551,104 @@
     .reveal{opacity:1;transform:none}
     section.block{padding-top:34px}
   }
+
+  /* ---------- live equipment animation (motors, fans, breakers, battery, water) ---------- */
+  .eq-live{pointer-events:none}
+  .eq-spin,.eq-spin-slow,.eq-spin-fast,.eq-toggle,.eq-charge,.eq-needle,.eq-pulse{
+    transform-box:fill-box;
+  }
+  .eq-spin{transform-origin:center;animation:eq-spin 1.7s linear infinite}
+  .eq-spin-fast{transform-origin:center;animation:eq-spin .5s linear infinite}
+  .eq-spin-slow{transform-origin:center;animation:eq-spin 9s linear infinite}
+  @keyframes eq-spin{to{transform:rotate(360deg)}}
+  .eq-toggle{transform-origin:12% 88%;animation:eq-toggle 2.8s ease-in-out infinite}
+  @keyframes eq-toggle{0%,38%{transform:rotate(-30deg)}52%,88%{transform:rotate(0deg)}100%{transform:rotate(-30deg)}}
+  .eq-charge{transform-origin:left center;animation:eq-charge 3.4s ease-in-out infinite}
+  @keyframes eq-charge{0%{transform:scaleX(.12)}55%,78%{transform:scaleX(1)}100%{transform:scaleX(.12)}}
+  .eq-rise{animation:eq-rise 4.2s ease-in-out infinite}
+  @keyframes eq-rise{0%,100%{transform:translateY(4.5px)}55%{transform:translateY(-3.5px)}}
+  .eq-blink{animation:eq-blink 1.5s ease-in-out infinite}
+  @keyframes eq-blink{0%,100%{opacity:1}50%{opacity:.22}}
+  .eq-pulse{transform-origin:center;animation:eq-pulse 2.2s ease-out infinite}
+  @keyframes eq-pulse{0%{transform:scale(.62);opacity:.95}100%{transform:scale(1.18);opacity:0}}
+  .eq-needle{transform-origin:50% 92%;animation:eq-needle 3s ease-in-out infinite}
+  @keyframes eq-needle{0%,100%{transform:rotate(-34deg)}50%{transform:rotate(30deg)}}
+  .eq-flash{animation:eq-flash 2.6s steps(1,end) infinite}
+  @keyframes eq-flash{0%,72%,100%{opacity:.28}78%,88%{opacity:1}}
+  .eq-wave{animation:eq-wave 1.15s linear infinite}
+  @keyframes eq-wave{to{transform:translateX(-9px)}}
+  .flow-paused .eq-spin,.flow-paused .eq-spin-slow,.flow-paused .eq-spin-fast,
+  .flow-paused .eq-toggle,.flow-paused .eq-charge,.flow-paused .eq-rise,
+  .flow-paused .eq-blink,.flow-paused .eq-pulse,.flow-paused .eq-needle,
+  .flow-paused .eq-flash,.flow-paused .eq-wave{animation-play-state:paused !important}
+  @media (prefers-reduced-motion: reduce){
+    .eq-spin,.eq-spin-slow,.eq-spin-fast,.eq-toggle,.eq-charge,.eq-rise,
+    .eq-blink,.eq-pulse,.eq-needle,.eq-flash,.eq-wave{animation:none !important}
+  }
+  .node:focus-visible{outline:2px solid #f59e0b;outline-offset:3px}
+  .skip-link{position:absolute;left:14px;top:-60px;z-index:99;background:var(--accent-bright);color:#1a1205;
+    font-weight:700;padding:11px 18px;border-radius:10px;text-decoration:none;transition:top .15s ease}
+  .skip-link:focus{top:12px}
+
+  /* detailed project points + diagram detail strips */
+  .project-points{list-style:none;margin:16px 0 0;padding:14px 0 0;border-top:1px dashed var(--line-strong);
+    display:grid;gap:8px}
+  .project-points li{position:relative;padding-left:22px;font-size:14.5px;line-height:1.55;color:var(--ink-2)}
+  .project-points li::before{content:"";position:absolute;left:2px;top:.52em;width:8px;height:8px;border-radius:2px;
+    background:var(--accent-bright);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent-bright) 18%,transparent)}
+  .project-points b{color:var(--ink);font-weight:700}
+  .diagram-intro-sm{font-size:14.5px;margin:2px 0 8px}
+  .diagram-detail{margin-top:14px;border:1px solid var(--hero-line);border-radius:12px;
+    padding:14px 16px 12px;background:rgba(6,24,38,.45)}
+  .diagram-detail h5{margin:0 0 8px;font-family:"IBM Plex Mono",monospace;font-size:11.5px;font-weight:600;
+    letter-spacing:.09em;text-transform:uppercase;color:var(--accent-bright)}
+  .diagram-detail ol{margin:0;padding-left:20px;display:grid;gap:5px}
+  .diagram-detail li{font-size:14px;line-height:1.55;color:var(--hero-ink-2)}
+  .diagram-detail li::marker{color:var(--accent-bright);font-family:"IBM Plex Mono",monospace;font-size:12px}
+  .diagram-detail b{color:var(--hero-ink);font-weight:700}
+  @media (max-width:640px){
+    .diagram-detail{padding:12px 13px 10px}
+    .project-body{padding:20px 18px 22px}
+  }
+
+  /* merged: B live-equipment strips + labelled project visuals */
+/* ---- live equipment animation (portfolio update) ---- */
+  .live-anim .spin,.live-anim .spin-slow,.live-anim .spin-rev,.live-anim .breaker-toggle,.live-anim .needle-sway{transform-box:fill-box;transform-origin:center}
+  .live-anim .spin{animation:equip-spin 1.15s linear infinite}
+  .live-anim .spin-slow{animation:equip-spin 7s linear infinite}
+  .live-anim .spin-rev{animation:equip-spin-rev 1.5s linear infinite}
+  @keyframes equip-spin{to{transform:rotate(360deg)}}
+  @keyframes equip-spin-rev{to{transform:rotate(-360deg)}}
+  .live-anim .blink-led{animation:equip-blink 1.5s ease-in-out infinite}
+  .live-anim .blink-led.delay{animation-delay:.75s}
+  @keyframes equip-blink{0%,100%{opacity:1}50%{opacity:.18}}
+  .live-anim .pulse-ring{transform-box:fill-box;transform-origin:center;animation:equip-pulse 2s ease-out infinite}
+  @keyframes equip-pulse{0%{transform:scale(.55);opacity:.85}100%{transform:scale(1.5);opacity:0}}
+  .live-anim .charge-bar{transform-box:fill-box;transform-origin:left center;animation:equip-charge 3.2s ease-in-out infinite}
+  @keyframes equip-charge{0%{transform:scaleX(.18)}55%{transform:scaleX(1)}100%{transform:scaleX(.18)}}
+  .live-anim .water-rise{animation:equip-water 3.6s ease-in-out infinite}
+  @keyframes equip-water{0%,100%{transform:translateY(13px)}55%{transform:translateY(0)}}
+  .live-anim .needle-sway{animation:equip-needle 2.6s ease-in-out infinite}
+  @keyframes equip-needle{0%,100%{transform:rotate(-24deg)}50%{transform:rotate(24deg)}}
+  .live-anim .breaker-toggle{animation:equip-breaker 2.8s ease-in-out infinite}
+  @keyframes equip-breaker{0%,38%{transform:rotate(0deg)}50%,88%{transform:rotate(-38deg)}100%{transform:rotate(0deg)}}
+  .live-anim .glow-lamp{animation:equip-glow 1.9s ease-in-out infinite}
+  @keyframes equip-glow{0%,100%{opacity:.55}50%{opacity:1}}
+  .live-anim .bubble{animation:equip-bubble 2.4s ease-in infinite}
+  .live-anim .bubble.delay{animation-delay:1.2s}
+  @keyframes equip-bubble{0%{transform:translateY(7px);opacity:0}35%{opacity:.95}100%{transform:translateY(-9px);opacity:0}}
+  .flow-paused .spin,.flow-paused .spin-slow,.flow-paused .spin-rev,.flow-paused .blink-led,.flow-paused .pulse-ring,.flow-paused .charge-bar,.flow-paused .water-rise,.flow-paused .needle-sway,.flow-paused .breaker-toggle,.flow-paused .glow-lamp,.flow-paused .bubble{animation-play-state:paused !important}
+  @media (prefers-reduced-motion: reduce){
+    .live-anim .spin,.live-anim .spin-slow,.live-anim .spin-rev,.live-anim .blink-led,.live-anim .pulse-ring,.live-anim .charge-bar,.live-anim .water-rise,.live-anim .needle-sway,.live-anim .breaker-toggle,.live-anim .glow-lamp,.live-anim .bubble{animation:none !important}
+  }
+  .live-strip{margin-top:14px;border:1px solid var(--hero-line);border-radius:12px;padding:10px 12px 6px;background:rgba(6,24,38,.42)}
+  .live-strip .live-strip-head{display:flex;align-items:center;gap:9px;font-family:"IBM Plex Mono",monospace;font-size:11px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--accent-bright)}
+  .live-strip svg{width:100%;height:auto;display:block}
+  @media (max-width:640px){.live-strip{padding:9px 8px 4px}.live-strip .live-strip-head{flex-wrap:wrap}}
 </style>
 </head>
 <body>
+<a class="skip-link" href="#projects">Skip to projects</a>
 
 <header class="nav">
   <div class="wrap nav-in">
@@ -834,7 +929,7 @@
       <div class="project-grid">
 
         <article class="project featured reveal">
-          <div class="project-visual" aria-hidden="true">
+          <div class="project-visual live-anim" aria-hidden="true">
             <svg viewBox="0 0 480 190" fill="none">
               <rect x="60" y="24" width="230" height="142" rx="10" stroke="#38bdf8" stroke-width="2" fill="rgba(56,189,248,.07)"/>
               <rect x="84" y="46" width="52" height="66" rx="6" stroke="#f59e0b" stroke-width="2" fill="rgba(245,158,11,.1)"/>
@@ -842,8 +937,12 @@
               <rect x="220" y="46" width="46" height="66" rx="6" stroke="#f59e0b" stroke-width="2" fill="rgba(245,158,11,.1)"/>
               <path d="M84 132 h182 M96 46 v-12 M178 46 v-12 M243 46 v-12" stroke="rgba(125,211,252,.6)" stroke-width="2"/>
               <g fill="#f2f7fa"><circle cx="110" cy="66" r="4"/><circle cx="178" cy="66" r="4"/><circle cx="243" cy="66" r="4"/></g>
+              <circle class="blink-led" cx="110" cy="88" r="5" fill="#6ee7b7"/><circle class="blink-led delay" cx="178" cy="88" r="5" fill="#fbbf24"/><circle class="blink-led" cx="243" cy="88" r="5" fill="#6ee7b7"/>
+              <g fill="#a9c3d4" font-size="10.5" font-family="IBM Plex Mono,monospace" text-anchor="middle"><text x="110" y="106">MCCB</text><text x="178" y="106">CONTACTOR</text><text x="243" y="106">OVERLOAD</text><text x="175" y="156">CONTROL PANEL</text></g>
               <path class="flow" d="M290 95 H348" stroke="#f59e0b" stroke-width="2.4" fill="none"/>
               <circle cx="396" cy="95" r="46" stroke="#f59e0b" stroke-width="2" fill="rgba(245,158,11,.08)"/>
+              <g class="spin" stroke="#fbbf24" stroke-width="3" stroke-linecap="round" opacity=".75"><path d="M396 58 v20 M364 113 l18 -10 M428 113 l-18 -10"/></g>
+              <circle cx="396" cy="95" r="38" fill="none" stroke="rgba(251,191,36,.45)" stroke-width="2" stroke-dasharray="5 7"/>
               <text x="396" y="108" text-anchor="middle" fill="#f2f7fa" font-size="30" font-weight="800" font-family="Archivo,sans-serif">M</text>
               <text x="396" y="166" text-anchor="middle" fill="#a9c3d4" font-size="12.5" font-family="IBM Plex Mono,monospace">MOTOR</text>
             </svg>
@@ -851,12 +950,14 @@
           <div class="project-body">
             <h3>Motor Control &amp; Panel Wiring</h3>
             <p>The core of my hands-on work: starter circuits, contactors and overload protection wired into panels, checked for continuity, and tested before power-up. This is the everyday electrical work of factories and plants — done neatly, labelled, and safe to maintain.</p>
+            
+            <ul class="project-points"><li><b>Power circuit:</b> MCCB → contactor → overload relay → motor, sized and terminated for the load, with phase sequence checked before the first start.</li><li><b>Control circuit:</b> start/stop push buttons with contactor self-holding (seal-in), overload trip contact in series, and indication lamps for run / trip states.</li><li><b>Panel build:</b> DIN-rail layout, numbered ferrules, separated power and control wiring, and a terminal schedule so the panel stays safe to maintain.</li><li><b>Before power-up:</b> continuity and insulation checks, control-circuit dry test, then a supervised first run watching current and rotation direction.</li></ul>
             <div class="tags"><span>Motor starters</span><span>Contactors</span><span>Overload protection</span><span>Panel wiring</span></div>
           </div>
         </article>
 
         <article class="project reveal">
-          <div class="project-visual" aria-hidden="true">
+          <div class="project-visual live-anim" aria-hidden="true">
             <svg viewBox="0 0 480 150" fill="none">
               <rect x="120" y="26" width="240" height="100" rx="10" stroke="#38bdf8" stroke-width="2" fill="rgba(56,189,248,.07)"/>
               <path d="M158 52 v48 M206 52 v48 M254 52 v48 M302 52 v48" stroke="rgba(125,211,252,.55)" stroke-width="2"/>
@@ -864,73 +965,93 @@
               <path d="M158 100 l20 -30 M254 100 l20 -30" stroke="#f59e0b" stroke-width="2.6" stroke-linecap="round"/>
               <path class="flow" d="M206 100 v-30 M302 100 v-30" stroke="#38bdf8" stroke-width="2.6" stroke-linecap="round" fill="none"/>
               <path class="flow" d="M140 118 h200" stroke="rgba(125,211,252,.55)" stroke-width="2" fill="none"/>
+              <circle class="blink-led" cx="206" cy="112" r="4.5" fill="#6ee7b7"/><circle class="blink-led delay" cx="302" cy="112" r="4.5" fill="#fbbf24"/>
+              <g fill="#a9c3d4" font-size="10.5" font-family="IBM Plex Mono,monospace" text-anchor="middle"><text x="158" y="142">BREAKER</text><text x="254" y="142">ISOLATOR</text><text x="340" y="76">HT / LT</text></g>
             </svg>
           </div>
           <div class="project-body">
             <h3>Switchgear Experiment</h3>
             <p>Experimental work with switchgear — how breakers, contactors and protective devices behave under switching and fault conditions, and how protection is coordinated in a panel.</p>
+            
+            <ul class="project-points"><li><b>Switching behaviour:</b> how breakers and contactors make and break load current, and why contact rating and utilisation category matter.</li><li><b>Protection coordination:</b> upstream device, downstream device and cable protected in the right order, so a fault trips the nearest device first.</li><li><b>Fault response:</b> overload (thermal, slow) versus short-circuit (magnetic, instant) tripping — and resetting only after the cause is found.</li><li><b>Safe isolation:</b> lock-out, prove dead with a tester, then work — the habit behind every experiment.</li></ul>
             <div class="tags"><span>Switchgear</span><span>Protection</span><span>Contactors</span></div>
           </div>
         </article>
 
         <article class="project reveal">
-          <div class="project-visual" aria-hidden="true">
+          <div class="project-visual live-anim" aria-hidden="true">
             <svg viewBox="0 0 480 150" fill="none">
               <circle cx="88" cy="46" r="21" stroke="#f59e0b" stroke-width="2.4" fill="rgba(245,158,11,.14)"/>
-              <path d="M88 12v9M88 71v9M54 46h9M113 46h9M64 22l6 6M106 64l6 6M112 22l-6 6M70 64l-6 6" stroke="#f59e0b" stroke-width="2.4" stroke-linecap="round"/>
+              <g class="spin-slow"><path d="M88 12v9M88 71v9M54 46h9M113 46h9M64 22l6 6M106 64l6 6M112 22l-6 6M70 64l-6 6" stroke="#f59e0b" stroke-width="2.4" stroke-linecap="round"/></g>
               <path d="M150 92 L196 46 H292 L246 92 Z" stroke="#38bdf8" stroke-width="2" fill="rgba(56,189,248,.12)"/>
               <path d="M182 92 L228 46 M214 92 L260 46 M164 69 H270" stroke="rgba(125,211,252,.6)" stroke-width="1.6"/>
               <path class="flow" d="M292 69 H340" stroke="#7dd3fc" stroke-width="2" fill="none"/>
               <rect x="342" y="44" width="86" height="52" rx="8" stroke="#f59e0b" stroke-width="2" fill="rgba(245,158,11,.1)"/>
+              <rect class="charge-bar" x="350" y="84" width="70" height="7" rx="3.5" fill="#6ee7b7"/>
               <path d="M390 54 l-13 17 h9 l-4 15 15 -18 h-9 l5 -14z" fill="#f59e0b"/>
+              <g fill="#a9c3d4" font-size="10.5" font-family="IBM Plex Mono,monospace" text-anchor="middle"><text x="221" y="142">SOLAR PANEL</text><text x="385" y="112">BATTERY / IPS</text></g>
               <path d="M221 92 v22 M180 126 h82" stroke="#7dd3fc" stroke-width="2" stroke-linecap="round"/>
             </svg>
           </div>
           <div class="project-body">
             <h3>IPS &amp; Solar Power Systems</h3>
             <p>Backup-power work covering the full chain: solar panel and battery on the input side, inverter in the middle, and household loads on the output — wired, protected and tested as one system.</p>
+            
+            <ul class="project-points"><li><b>Full chain:</b> solar panel and grid input, charge controller / inverter, battery bank, changeover, then protected household load wiring.</li><li><b>Battery side:</b> charging voltage and current set for the battery type, fused battery leads, and low-battery cut-off to protect battery life.</li><li><b>Changeover:</b> grid and IPS outputs interlocked so the inverter can never back-feed the grid supply.</li><li><b>Load check:</b> essential loads separated from heavy loads, output tested under load before handover.</li></ul>
             <div class="tags"><span>Solar</span><span>IPS / Inverter</span><span>Battery</span><span>Load wiring</span></div>
           </div>
         </article>
 
         <article class="project reveal">
-          <div class="project-visual" aria-hidden="true">
+          <div class="project-visual live-anim" aria-hidden="true">
             <svg viewBox="0 0 480 150" fill="none">
               <rect x="150" y="34" width="180" height="84" rx="10" fill="rgba(56,189,248,.1)" stroke="#38bdf8" stroke-width="2"/>
               <rect x="196" y="56" width="88" height="40" rx="6" fill="none" stroke="#7dd3fc" stroke-width="2"/>
               <text x="240" y="82" text-anchor="middle" fill="#f2f7fa" font-size="15" font-weight="700" font-family="IBM Plex Mono,monospace">ESP32</text>
               <path class="flow-aux" d="M84 56 H150 M84 96 H150" stroke="#7dd3fc" stroke-width="2" fill="none"/>
               <path class="flow" d="M330 56 H396 M330 96 H396" stroke="#f59e0b" stroke-width="2" fill="none"/>
+              <circle class="pulse-ring" cx="66" cy="56" r="17" stroke="#f59e0b" stroke-width="2" fill="none"/>
               <circle cx="66" cy="56" r="17" stroke="#f59e0b" stroke-width="2" fill="rgba(245,158,11,.1)"/><circle cx="66" cy="56" r="4" fill="#f59e0b"/>
               <rect x="46" y="80" width="40" height="32" rx="6" stroke="#f59e0b" stroke-width="2" fill="rgba(245,158,11,.1)"/>
               <rect x="398" y="40" width="42" height="32" rx="6" stroke="#38bdf8" stroke-width="2" fill="rgba(56,189,248,.1)"/>
+              <circle class="blink-led" cx="419" cy="56" r="5" fill="#6ee7b7"/>
+              <g fill="#a9c3d4" font-size="10.5" font-family="IBM Plex Mono,monospace" text-anchor="middle"><text x="66" y="142">SENSOR</text><text x="419" y="32">RELAY</text></g>
               <circle cx="419" cy="96" r="16" stroke="#38bdf8" stroke-width="2" fill="rgba(56,189,248,.1)"/>
+              <g class="spin" stroke="#7dd3fc" stroke-width="2.4" stroke-linecap="round"><path d="M419 84 v8 M409 102 l7 -4 M429 102 l-7 -4"/></g>
               <text x="419" y="102" text-anchor="middle" fill="#f2f7fa" font-size="14" font-weight="700" font-family="Archivo,sans-serif">M</text>
             </svg>
           </div>
           <div class="project-body">
             <h3>Arduino &amp; ESP32 Control Builds</h3>
             <p>Microcontroller projects that sense, decide and switch: reading sensors, driving relays and motors, and showing status on displays. Each build goes from wiring diagram and code to a tested, working prototype.</p>
+            
+            <ul class="project-points"><li><b>Sense → decide → switch:</b> sensor input, controller logic, then relay or driver output — the same pattern as industrial control, at bench scale.</li><li><b>Electrical side first:</b> relay contact rating, flyback protection for inductive loads, and a clean, fused low-voltage supply.</li><li><b>From diagram to prototype:</b> wiring diagram, code, bench test with a multimeter, then a working build with status display.</li><li><b>Supporting skill:</b> these builds sharpen testing and fault-finding instincts used in panel and maintenance work.</li></ul>
             <div class="tags"><span>Arduino</span><span>ESP32</span><span>Sensors</span><span>Relays</span></div>
           </div>
         </article>
 
         <article class="project reveal">
-          <div class="project-visual" aria-hidden="true">
+          <div class="project-visual live-anim" aria-hidden="true">
             <svg viewBox="0 0 480 150" fill="none">
               <path class="flow" d="M240 75 L128 38 M240 75 L352 38 M240 75 L128 114 M240 75 L352 114" stroke="rgba(125,211,252,.75)" stroke-width="3" stroke-linecap="round" fill="none"/>
               <rect x="208" y="53" width="64" height="44" rx="10" stroke="#38bdf8" stroke-width="2" fill="rgba(56,189,248,.14)"/>
               <circle cx="240" cy="75" r="7" fill="#38bdf8"/>
-              <g stroke="#f59e0b" stroke-width="2.4" stroke-linecap="round">
-                <path d="M92 30 h72 M128 22 v16"/><path d="M316 30 h72 M352 22 v16"/>
-                <path d="M92 122 h72 M128 114 v16"/><path d="M316 122 h72 M352 114 v16"/>
+              <g stroke="#f59e0b" stroke-width="2.4" stroke-linecap="round" fill="none">
+                <g class="spin"><ellipse cx="128" cy="30" rx="38" ry="8"/></g>
+                <g class="spin-rev"><ellipse cx="352" cy="30" rx="38" ry="8"/></g>
+                <g class="spin-rev"><ellipse cx="128" cy="122" rx="38" ry="8"/></g>
+                <g class="spin"><ellipse cx="352" cy="122" rx="38" ry="8"/></g>
               </g>
+              <circle class="blink-led" cx="240" cy="75" r="4" fill="#6ee7b7"/>
+              <text x="240" y="142" text-anchor="middle" fill="#a9c3d4" font-size="10.5" font-family="IBM Plex Mono,monospace">FLIGHT CONTROLLER · ESC · BRUSHLESS MOTORS</text>
               <g fill="#f2f7fa"><circle cx="128" cy="38" r="5"/><circle cx="352" cy="38" r="5"/><circle cx="128" cy="114" r="5"/><circle cx="352" cy="114" r="5"/></g>
             </svg>
           </div>
           <div class="project-body">
             <h3>Drone Build</h3>
             <p>A quadcopter assembled and wired by hand — frame, brushless motors and ESCs, flight controller, receiver and power distribution — then configured and checked before flight.</p>
+            
+            <ul class="project-points"><li><b>Power distribution:</b> battery → power distribution board → ESCs → brushless motors, with wire gauge and connectors matched to current.</li><li><b>Assembly:</b> frame, flight controller, receiver and motors wired and mounted by hand, keeping signal and power runs apart.</li><li><b>Configuration:</b> ESC calibration, motor direction and flight-controller setup checked on the bench, propellers off.</li><li><b>Pre-flight check:</b> rotation, vibration, battery voltage and failsafe verified before any flight.</li></ul>
             <div class="tags"><span>Brushless motors</span><span>ESC</span><span>Flight controller</span></div>
           </div>
         </article>
@@ -939,7 +1060,7 @@
 
       <div class="diagrams-head reveal">
         <h3>Power Sector &amp; industrial project diagrams</h3>
-        <p>Power Sector projects first — starting with the full journey from generation to home, then substation, transformer protection, power factor improvement, ATS, distribution and earthing — then motor control and other department systems. Electricity flow is shown live on every wire: follow the moving dots from supply to load. Tap any block to see what it does.</p>
+        <p>Power Sector projects first — starting with the full journey from generation to home, then substation, transformer protection, power factor improvement, ATS, distribution and earthing — then motor control and other department systems. Electricity flow is shown live on every wire — follow the moving dots from supply to load — and the equipment itself runs live: motors, fans and pumps spin, breakers and contactors switch, batteries charge and tank water rises. Tap any block to see what it does, and read the check sequence under each diagram.</p>
         <div class="flow-legend" aria-label="Live electricity flow legend">
           <span class="live-badge"><i aria-hidden="true"></i>LIVE FLOW</span>
           <span><i class="legend-line" aria-hidden="true"></i>Supply side</span>
@@ -1075,10 +1196,14 @@
               <p>High voltage needs heavy insulation, large clearances and specialist switchgear — unsafe and uneconomical inside a town or a house. Transformers therefore bring it down in stages, 33 kV → 11 kV → 400/230 V, close to where it is used, so homes get a safe 230 V supply.</p>
             </div>
           </div>
+        
+          <div class="live-strip live-anim" aria-hidden="true"><div class="live-strip-head"><span class="live-badge"><i aria-hidden="true"></i>LIVE EQUIPMENT</span><span>Generator rotor turning · home load lit</span></div><svg viewBox="0 0 520 112" fill="none"><circle cx="90" cy="52" r="34" fill="rgba(245,158,11,.08)" stroke="#fbbf24" stroke-width="2"/><g class="spin" stroke="#fbbf24" stroke-width="3" stroke-linecap="round"><path d="M90 23 v26 M62 77 l25 -17 M118 77 l-25 -17"/></g><circle cx="90" cy="52" r="4" fill="#f2f7fa"/><path class="flow" d="M128 52 H215" stroke="#7dd3fc" stroke-width="2.4" fill="none"/><rect x="222" y="21" width="54" height="62" rx="7" fill="rgba(125,211,252,.08)" stroke="#38bdf8" stroke-width="2"/><path d="M249 69 v-24" stroke="#a9c3d4" stroke-width="3" stroke-linecap="round"/><path class="breaker-toggle" d="M249 45 l17 -15" stroke="#fbbf24" stroke-width="4" stroke-linecap="round"/><circle class="blink-led" cx="249" cy="76" r="4" fill="#6ee7b7"/><path class="flow" d="M280 52 H390" stroke="#7dd3fc" stroke-width="2.4" fill="none"/><circle class="glow-lamp" cx="430" cy="48" r="17" fill="rgba(251,191,36,.28)"/><circle cx="430" cy="48" r="10" fill="#fbbf24"/><path d="M424 61 h12" stroke="#a9c3d4" stroke-width="3" stroke-linecap="round"/><text x="90" y="104" text-anchor="middle" fill="#a9c3d4" font-size="11" font-family="IBM Plex Mono,monospace">GENERATOR</text><text x="249" y="104" text-anchor="middle" fill="#a9c3d4" font-size="11" font-family="IBM Plex Mono,monospace">BREAKER</text><text x="430" y="104" text-anchor="middle" fill="#a9c3d4" font-size="11" font-family="IBM Plex Mono,monospace">HOME LOAD</text></svg></div>
+          <div class="diagram-detail"><h5>How to read this journey</h5><ol><li><b>Step up first:</b> generation voltage is raised so the same power travels at lower current — line loss falls with I²R.</li><li><b>Step down in stages:</b> grid substation → distribution substation → distribution transformer, until 400 V three-phase / 230 V single-phase is safe for homes.</li><li><b>Last metres matter:</b> service line, energy meter and main switch, then the home distribution board with MCB/RCCB protection.</li></ol></div>
         </article>
         <!-- FIG. 03 Substation single-line -->
         <article class="diagram-card reveal" data-diagram="substation" aria-label="Interactive substation single-line diagram">
           <div class="diagram-head"><h4>Substation Single-Line Flow</h4><span>FIG. 03 — TAP A BLOCK</span></div>
+          <p class="diagram-intro diagram-intro-sm">One incoming supply, stepped down and split into protected feeders — with power-factor correction on the LT side.</p>
           <svg viewBox="0 0 520 318" role="img" aria-label="Diagram: 11 kilovolt supply through transformer and HT LT switchgear to a distribution board and load">
             <defs><marker id="arr6" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#7dd3fc"/></marker>
             <marker id="arr6a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#f59e0b"/></marker></defs>
@@ -1133,10 +1258,14 @@
             <button type="button" data-key="db">Distribution Board</button>
             <button type="button" data-key="load">Load</button>
           </div>
+        
+          <div class="live-strip live-anim" aria-hidden="true"><div class="live-strip-head"><span class="live-badge"><i aria-hidden="true"></i>LIVE EQUIPMENT</span><span>Transformer energised · breaker live · plant fan running</span></div><svg viewBox="0 0 520 112" fill="none"><circle class="pulse-ring" cx="90" cy="52" r="30" fill="none" stroke="#f59e0b" stroke-width="2"/><circle cx="76" cy="52" r="22" fill="none" stroke="#f59e0b" stroke-width="2.4"/><circle cx="106" cy="52" r="22" fill="none" stroke="#38bdf8" stroke-width="2.4"/><path class="flow" d="M132 52 H215" stroke="#7dd3fc" stroke-width="2.4" fill="none"/><rect x="222" y="21" width="54" height="62" rx="7" fill="rgba(125,211,252,.08)" stroke="#38bdf8" stroke-width="2"/><path d="M249 69 v-24" stroke="#a9c3d4" stroke-width="3" stroke-linecap="round"/><path class="breaker-toggle" d="M249 45 l17 -15" stroke="#fbbf24" stroke-width="4" stroke-linecap="round"/><circle class="blink-led" cx="249" cy="76" r="4" fill="#6ee7b7"/><path class="flow" d="M280 52 H390" stroke="#7dd3fc" stroke-width="2.4" fill="none"/><circle cx="430" cy="52" r="32" fill="rgba(245,158,11,.08)" stroke="#fbbf24" stroke-width="2"/><g class="spin" stroke="#fbbf24" stroke-width="3" stroke-linecap="round"><path d="M430 25 v24 M404 75 l23 -16 M456 75 l-23 -16"/></g><circle cx="430" cy="52" r="4" fill="#f2f7fa"/><text x="91" y="104" text-anchor="middle" fill="#a9c3d4" font-size="11" font-family="IBM Plex Mono,monospace">TRANSFORMER</text><text x="249" y="104" text-anchor="middle" fill="#a9c3d4" font-size="11" font-family="IBM Plex Mono,monospace">HT/LT BREAKER</text><text x="430" y="104" text-anchor="middle" fill="#a9c3d4" font-size="11" font-family="IBM Plex Mono,monospace">PLANT FAN</text></svg></div>
+          <div class="diagram-detail"><h5>Sequence & checks</h5><ol><li><b>HT side:</b> 11 kV incoming through isolator and breaker / fuse protection to the transformer primary.</li><li><b>Transformer:</b> 11 kV → 400 V; oil level, temperature, Buchholz relay and earthing checked on routine inspection.</li><li><b>LT side:</b> main switchgear feeds the distribution board; PFI plant corrects power factor so the supply is used efficiently.</li><li><b>Feeders out:</b> each outgoing feeder protected and labelled, so a fault isolates one load, not the whole plant.</li></ol></div>
         </article>
         <!-- Transformer protection & maintenance -->
         <article class="diagram-card reveal" data-diagram="transformer" aria-label="Interactive transformer protection and maintenance diagram">
           <div class="diagram-head"><h4>Transformer Protection &amp; Maintenance</h4><span>FIG. 04 — TAP A BLOCK</span></div>
+          <p class="diagram-intro diagram-intro-sm">The tank is only half the story — the protection and breathing accessories keep the transformer alive.</p>
           <svg viewBox="0 0 520 318" role="img" aria-label="Diagram: transformer tank with Buchholz relay, oil temperature indicator, silica gel breather and earthing">
             <defs><marker id="arr12" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#7dd3fc"/></marker>
             <marker id="arr12a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#f59e0b"/></marker></defs>
@@ -1183,10 +1312,14 @@
             <button type="button" data-key="breather">Silica Gel Breather</button>
             <button type="button" data-key="earthing">Earthing</button>
           </div>
+        
+          <div class="live-strip live-anim" aria-hidden="true"><div class="live-strip-head"><span class="live-badge"><i aria-hidden="true"></i>LIVE EQUIPMENT</span><span>Oil temperature needle moving · breather bubbles rising</span></div><svg viewBox="0 0 520 112" fill="none"><rect x="48" y="24" width="88" height="58" rx="9" fill="rgba(245,158,11,.08)" stroke="#f59e0b" stroke-width="2"/><circle class="bubble" cx="76" cy="66" r="5" fill="#7dd3fc"/><circle class="bubble delay" cx="104" cy="70" r="4" fill="#7dd3fc"/><path class="flow" d="M140 52 H215" stroke="#7dd3fc" stroke-width="2.4" fill="none"/><circle cx="262" cy="52" r="32" fill="rgba(125,211,252,.07)" stroke="#38bdf8" stroke-width="2"/><path class="needle-sway" d="M262 52 L262 28" stroke="#fbbf24" stroke-width="3.4" stroke-linecap="round"/><circle cx="262" cy="52" r="4.5" fill="#f2f7fa"/><path class="flow" d="M298 52 H390" stroke="#7dd3fc" stroke-width="2.4" fill="none"/><circle class="glow-lamp" cx="430" cy="48" r="17" fill="rgba(251,191,36,.28)"/><circle cx="430" cy="48" r="10" fill="#fbbf24"/><path d="M424 61 h12" stroke="#a9c3d4" stroke-width="3" stroke-linecap="round"/><text x="92" y="104" text-anchor="middle" fill="#a9c3d4" font-size="11" font-family="IBM Plex Mono,monospace">OIL TANK</text><text x="262" y="104" text-anchor="middle" fill="#a9c3d4" font-size="11" font-family="IBM Plex Mono,monospace">TEMP GAUGE</text><text x="430" y="104" text-anchor="middle" fill="#a9c3d4" font-size="11" font-family="IBM Plex Mono,monospace">ALARM / LOAD</text></svg></div>
+          <div class="diagram-detail"><h5>Inspection sequence</h5><ol><li><b>Buchholz relay:</b> gas or oil surge from an internal fault raises alarm first, then trips the supply.</li><li><b>Oil temperature:</b> winding and oil temperature watched against load; overheating shortens insulation life fast.</li><li><b>Silica-gel breather:</b> air entering the conservator is dried; pink gel means it is saturated and must be changed or reactivated.</li><li><b>Earthing:</b> tank and neutral earthed with tested continuity, so fault current has a safe path to trip protection.</li></ol></div>
         </article>
         <!-- FIG. 05 Power factor improvement -->
         <article class="diagram-card reveal" data-diagram="pf" aria-label="Interactive power factor improvement capacitor bank diagram">
           <div class="diagram-head"><h4>Power Factor Improvement (Capacitor Bank)</h4><span>FIG. 05 — TAP A BLOCK</span></div>
+          <p class="diagram-intro diagram-intro-sm">Motors draw lagging reactive power; the capacitor bank supplies it locally so the supply only carries useful power.</p>
           <svg viewBox="0 0 520 318" role="img" aria-label="Diagram: supply feeding an industrial motor load, with current sensing, power factor controller and capacitor bank correcting the power factor">
             <defs><marker id="arr10" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#7dd3fc"/></marker>
             <marker id="arr10a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#f59e0b"/></marker></defs>
@@ -1234,10 +1367,14 @@
             <button type="button" data-key="controller">APFC Relay</button>
             <button type="button" data-key="capacitor">Capacitor Bank</button>
           </div>
+        
+          <div class="live-strip live-anim" aria-hidden="true"><div class="live-strip-head"><span class="live-badge"><i aria-hidden="true"></i>LIVE EQUIPMENT</span><span>Capacitor steps charging · motor power factor corrected</span></div><svg viewBox="0 0 520 112" fill="none"><rect x="48" y="31" width="86" height="42" rx="7" fill="rgba(110,231,183,.08)" stroke="#6ee7b7" stroke-width="2"/><rect x="134" y="44" width="7" height="16" rx="2" fill="#6ee7b7"/><rect class="charge-bar" x="55" y="40" width="72" height="24" rx="4" fill="rgba(110,231,183,.55)"/><path d="M95 38 l-11 15 h8 l-4 13 13 -16 h-8 l5 -12z" fill="#fbbf24"/><path class="flow" d="M145 52 H215" stroke="#7dd3fc" stroke-width="2.4" fill="none"/><circle cx="262" cy="52" r="32" fill="rgba(245,158,11,.08)" stroke="#fbbf24" stroke-width="2"/><g class="spin" stroke="#fbbf24" stroke-width="3" stroke-linecap="round"><path d="M262 25 v24 M236 75 l23 -16 M288 75 l-23 -16"/></g><circle cx="262" cy="52" r="4" fill="#f2f7fa"/><path class="flow" d="M298 52 H390" stroke="#7dd3fc" stroke-width="2.4" fill="none"/><circle class="glow-lamp" cx="430" cy="48" r="17" fill="rgba(251,191,36,.28)"/><circle cx="430" cy="48" r="10" fill="#fbbf24"/><path d="M424 61 h12" stroke="#a9c3d4" stroke-width="3" stroke-linecap="round"/><text x="95" y="104" text-anchor="middle" fill="#a9c3d4" font-size="11" font-family="IBM Plex Mono,monospace">CAPACITOR BANK</text><text x="262" y="104" text-anchor="middle" fill="#a9c3d4" font-size="11" font-family="IBM Plex Mono,monospace">MOTOR LOAD</text><text x="430" y="104" text-anchor="middle" fill="#a9c3d4" font-size="11" font-family="IBM Plex Mono,monospace">PF CORRECTED</text></svg></div>
+          <div class="diagram-detail"><h5>How the correction runs</h5><ol><li><b>CT sensing:</b> a current transformer measures load current and phase so the controller knows the present power factor.</li><li><b>APFC relay decides:</b> steps of capacitors are switched in or out to hold the target, typically around 0.98 lagging.</li><li><b>Capacitor steps:</b> contactor-switched kVAr steps with discharge resistors — wait for discharge before re-switching or touching.</li><li><b>Result:</b> lower line current for the same work, less loss, and no utility penalty for poor power factor.</li></ol></div>
         </article>
         <!-- FIG. 06 ATS / changeover -->
         <article class="diagram-card reveal" data-diagram="ats" aria-label="Interactive ATS changeover diagram">
           <div class="diagram-head"><h4>ATS / Changeover System</h4><span>FIG. 06 — TAP A BLOCK</span></div>
+          <p class="diagram-intro diagram-intro-sm">Grid fails, generator starts, load transfers — without ever connecting the two sources together.</p>
           <svg viewBox="0 0 520 318" role="img" aria-label="Diagram: grid and generator feeding an automatic transfer switch that supplies the load">
             <defs><marker id="arr4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#7dd3fc"/></marker>
             <marker id="arr4a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#f59e0b"/></marker></defs>
@@ -1276,10 +1413,14 @@
             <button type="button" data-key="ats">ATS</button>
             <button type="button" data-key="load">Load</button>
           </div>
+        
+          <div class="live-strip live-anim" aria-hidden="true"><div class="live-strip-head"><span class="live-badge"><i aria-hidden="true"></i>LIVE EQUIPMENT</span><span>Generator running · ATS contactor transferring · load lit</span></div><svg viewBox="0 0 520 112" fill="none"><circle cx="90" cy="52" r="34" fill="rgba(245,158,11,.08)" stroke="#fbbf24" stroke-width="2"/><g class="spin" stroke="#fbbf24" stroke-width="3" stroke-linecap="round"><path d="M90 23 v26 M62 77 l25 -17 M118 77 l-25 -17"/></g><circle cx="90" cy="52" r="4" fill="#f2f7fa"/><path class="flow" d="M128 52 H215" stroke="#7dd3fc" stroke-width="2.4" fill="none"/><rect x="222" y="21" width="54" height="62" rx="7" fill="rgba(125,211,252,.08)" stroke="#38bdf8" stroke-width="2"/><path d="M249 69 v-24" stroke="#a9c3d4" stroke-width="3" stroke-linecap="round"/><path class="breaker-toggle" d="M249 45 l17 -15" stroke="#fbbf24" stroke-width="4" stroke-linecap="round"/><circle class="blink-led" cx="249" cy="76" r="4" fill="#6ee7b7"/><path class="flow" d="M280 52 H390" stroke="#7dd3fc" stroke-width="2.4" fill="none"/><circle class="glow-lamp" cx="430" cy="48" r="17" fill="rgba(251,191,36,.28)"/><circle cx="430" cy="48" r="10" fill="#fbbf24"/><path d="M424 61 h12" stroke="#a9c3d4" stroke-width="3" stroke-linecap="round"/><text x="90" y="104" text-anchor="middle" fill="#a9c3d4" font-size="11" font-family="IBM Plex Mono,monospace">GENERATOR</text><text x="249" y="104" text-anchor="middle" fill="#a9c3d4" font-size="11" font-family="IBM Plex Mono,monospace">ATS CONTACTOR</text><text x="430" y="104" text-anchor="middle" fill="#a9c3d4" font-size="11" font-family="IBM Plex Mono,monospace">LOAD</text></svg></div>
+          <div class="diagram-detail"><h5>Transfer sequence</h5><ol><li><b>Sense:</b> ATS controller watches grid voltage; a failure starts the changeover timer, not an instant jump.</li><li><b>Start:</b> generator cranks, builds voltage and frequency, and only then is it offered to the load.</li><li><b>Transfer:</b> break-before-make switching with mechanical and electrical interlocking — grid and generator can never parallel by accident.</li><li><b>Return:</b> when grid is stable again, load transfers back and the generator cools down before stopping.</li></ol></div>
         </article>
         <!-- Distribution board & load management -->
         <article class="diagram-card reveal" data-diagram="db" aria-label="Interactive distribution board and load management diagram">
           <div class="diagram-head"><h4>Distribution Board &amp; Load Management</h4><span>FIG. 07 — TAP A BLOCK</span></div>
+          <p class="diagram-intro diagram-intro-sm">A distribution board is load management in a box: protect every feeder, balance the phases, keep essential loads alive.</p>
           <svg viewBox="0 0 520 318" role="img" aria-label="Diagram: main incomer feeding a busbar and feeder MCBs supplying essential and general loads">
             <defs><marker id="arr13" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#7dd3fc"/></marker>
             <marker id="arr13a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#f59e0b"/></marker></defs>
@@ -1327,10 +1468,14 @@
             <button type="button" data-key="essential">Essential Loads</button>
             <button type="button" data-key="general">General Loads</button>
           </div>
+        
+          <div class="live-strip live-anim" aria-hidden="true"><div class="live-strip-head"><span class="live-badge"><i aria-hidden="true"></i>LIVE EQUIPMENT</span><span>Feeder breakers switching · essential load lit</span></div><svg viewBox="0 0 520 112" fill="none"><rect x="62" y="21" width="54" height="62" rx="7" fill="rgba(125,211,252,.08)" stroke="#38bdf8" stroke-width="2"/><path d="M89 69 v-24" stroke="#a9c3d4" stroke-width="3" stroke-linecap="round"/><path class="breaker-toggle" d="M89 45 l17 -15" stroke="#fbbf24" stroke-width="4" stroke-linecap="round"/><circle class="blink-led" cx="89" cy="76" r="4" fill="#6ee7b7"/><path class="flow" d="M120 52 H205" stroke="#7dd3fc" stroke-width="2.4" fill="none"/><rect x="222" y="21" width="54" height="62" rx="7" fill="rgba(125,211,252,.08)" stroke="#38bdf8" stroke-width="2"/><path d="M249 69 v-24" stroke="#a9c3d4" stroke-width="3" stroke-linecap="round"/><path class="breaker-toggle" d="M249 45 l17 -15" stroke="#fbbf24" stroke-width="4" stroke-linecap="round"/><circle class="blink-led" cx="249" cy="76" r="4" fill="#6ee7b7"/><path class="flow" d="M280 52 H390" stroke="#7dd3fc" stroke-width="2.4" fill="none"/><circle class="glow-lamp" cx="430" cy="48" r="17" fill="rgba(251,191,36,.28)"/><circle cx="430" cy="48" r="10" fill="#fbbf24"/><path d="M424 61 h12" stroke="#a9c3d4" stroke-width="3" stroke-linecap="round"/><text x="89" y="104" text-anchor="middle" fill="#a9c3d4" font-size="11" font-family="IBM Plex Mono,monospace">MAIN MCCB</text><text x="249" y="104" text-anchor="middle" fill="#a9c3d4" font-size="11" font-family="IBM Plex Mono,monospace">FEEDER MCB</text><text x="430" y="104" text-anchor="middle" fill="#a9c3d4" font-size="11" font-family="IBM Plex Mono,monospace">ESSENTIAL LOAD</text></svg></div>
+          <div class="diagram-detail"><h5>Board checks</h5><ol><li><b>Incomer:</b> main MCCB sized for the total load and cable, with clear isolation for the whole board.</li><li><b>Busbar & feeders:</b> each feeder MCB matched to its cable and load; spare ways kept for future circuits.</li><li><b>Phase balance:</b> single-phase loads spread across R/Y/B so neutral current and voltage drop stay under control.</li><li><b>Essential vs general:</b> essential loads grouped so backup supply (IPS/generator) carries only what must stay on.</li></ol></div>
         </article>
         <!-- FIG. 08 Earthing & lightning protection -->
         <article class="diagram-card reveal" data-diagram="earthing" aria-label="Interactive earthing and lightning protection diagram">
           <div class="diagram-head"><h4>Earthing &amp; Lightning Protection</h4><span>FIG. 08 — TAP A BLOCK</span></div>
+          <p class="diagram-intro diagram-intro-sm">Lightning and fault current need a deliberate, low-resistance path to earth — not a path through people or equipment.</p>
           <svg viewBox="0 0 520 318" role="img" aria-label="Diagram: lightning arrester down through a down conductor to an earth pit, with equipment earthing bonded to the same earth">
             <defs><marker id="arr7" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#7dd3fc"/></marker>
             <marker id="arr7a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#f59e0b"/></marker></defs>
@@ -1369,10 +1514,14 @@
             <button type="button" data-key="earthpit">Earth Pit</button>
             <button type="button" data-key="equipment">Equipment Earthing</button>
           </div>
+        
+          <div class="live-strip live-anim" aria-hidden="true"><div class="live-strip-head"><span class="live-badge"><i aria-hidden="true"></i>LIVE EQUIPMENT</span><span>Lightning pulse travelling safely to earth</span></div><svg viewBox="0 0 520 112" fill="none"><path class="blink-led" d="M92 14 L66 54 h17 l-7 34 34 -46 H91 l12 -28z" fill="#fbbf24"/><path class="flow" d="M118 52 H215" stroke="#7dd3fc" stroke-width="2.4" fill="none"/><path d="M262 22 v38 M232 62 h60 M242 72 h40 M252 82 h20" stroke="#6ee7b7" stroke-width="3.4" stroke-linecap="round"/><circle class="pulse-ring" cx="262" cy="66" r="24" fill="none" stroke="#6ee7b7" stroke-width="2"/><path class="flow" d="M292 52 H390" stroke="#7dd3fc" stroke-width="2.4" fill="none"/><circle class="glow-lamp" cx="430" cy="48" r="17" fill="rgba(251,191,36,.28)"/><circle cx="430" cy="48" r="10" fill="#fbbf24"/><path d="M424 61 h12" stroke="#a9c3d4" stroke-width="3" stroke-linecap="round"/><text x="90" y="104" text-anchor="middle" fill="#a9c3d4" font-size="11" font-family="IBM Plex Mono,monospace">LIGHTNING</text><text x="262" y="104" text-anchor="middle" fill="#a9c3d4" font-size="11" font-family="IBM Plex Mono,monospace">EARTH PIT</text><text x="430" y="104" text-anchor="middle" fill="#a9c3d4" font-size="11" font-family="IBM Plex Mono,monospace">PROTECTED LOAD</text></svg></div>
+          <div class="diagram-detail"><h5>Protection path</h5><ol><li><b>Air terminal / arrester:</b> intercepts the strike or surge at the highest, planned point.</li><li><b>Down conductor:</b> straight, bonded run to earth with no sharp bends that would raise impedance.</li><li><b>Earth pit:</b> electrode, watering and test link; earth resistance measured and recorded, not assumed.</li><li><b>Bonding:</b> equipment bodies, panels and structures bonded to the same earth so everything rises together — no dangerous potential difference.</li></ol></div>
         </article>
         <!-- FIG. 09 DOL starter -->
         <article class="diagram-card reveal" data-diagram="dol" aria-label="Interactive DOL motor starter diagram">
           <div class="diagram-head"><h4>DOL Motor Starter</h4><span>FIG. 09 — TAP A BLOCK</span></div>
+          <p class="diagram-intro diagram-intro-sm">Direct-on-line starting: full voltage to the motor through one contactor, with overload protection watching the current.</p>
           <svg viewBox="0 0 520 318" role="img" aria-label="Diagram: supply through MCCB and contactor, then overload relay to the motor, with start and stop push buttons in the control circuit">
             <defs><marker id="arr2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#7dd3fc"/></marker>
             <marker id="arr2a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#f59e0b"/></marker></defs>
@@ -1425,10 +1574,14 @@
             <button type="button" data-key="motor">Motor</button>
             <button type="button" data-key="buttons">Start / Stop</button>
           </div>
+        
+          <div class="live-strip live-anim" aria-hidden="true"><div class="live-strip-head"><span class="live-badge"><i aria-hidden="true"></i>LIVE EQUIPMENT</span><span>Contactor pulled in · motor fan at full speed</span></div><svg viewBox="0 0 520 112" fill="none"><rect x="62" y="21" width="54" height="62" rx="7" fill="rgba(125,211,252,.08)" stroke="#38bdf8" stroke-width="2"/><path d="M89 69 v-24" stroke="#a9c3d4" stroke-width="3" stroke-linecap="round"/><path class="breaker-toggle" d="M89 45 l17 -15" stroke="#fbbf24" stroke-width="4" stroke-linecap="round"/><circle class="blink-led" cx="89" cy="76" r="4" fill="#6ee7b7"/><path class="flow" d="M120 52 H215" stroke="#7dd3fc" stroke-width="2.4" fill="none"/><rect x="222" y="24" width="66" height="56" rx="8" fill="rgba(245,158,11,.09)" stroke="#f59e0b" stroke-width="2"/><circle class="blink-led" cx="255" cy="44" r="6" fill="#6ee7b7"/><path d="M236 66 h38" stroke="#fbbf24" stroke-width="4" stroke-linecap="round"/><path class="flow" d="M292 52 H390" stroke="#7dd3fc" stroke-width="2.4" fill="none"/><circle cx="430" cy="52" r="32" fill="rgba(245,158,11,.08)" stroke="#fbbf24" stroke-width="2"/><g class="spin" stroke="#fbbf24" stroke-width="3" stroke-linecap="round"><path d="M430 25 v24 M404 75 l23 -16 M456 75 l-23 -16"/></g><circle cx="430" cy="52" r="4" fill="#f2f7fa"/><text x="89" y="104" text-anchor="middle" fill="#a9c3d4" font-size="11" font-family="IBM Plex Mono,monospace">MCCB</text><text x="255" y="104" text-anchor="middle" fill="#a9c3d4" font-size="11" font-family="IBM Plex Mono,monospace">CONTACTOR</text><text x="430" y="104" text-anchor="middle" fill="#a9c3d4" font-size="11" font-family="IBM Plex Mono,monospace">MOTOR</text></svg></div>
+          <div class="diagram-detail"><h5>Start sequence</h5><ol><li><b>Power circuit:</b> supply → MCCB → contactor main contacts → overload relay → motor terminals (U/V/W).</li><li><b>Press START:</b> contactor coil energises, main contacts close, and the auxiliary contact seals the coil in after the button is released.</li><li><b>Press STOP or trip:</b> coil circuit breaks — stop button, overload trip contact, or supply loss all drop the contactor out safely.</li><li><b>Set the overload:</b> dial set to motor full-load current from the nameplate; test rotation and current on first run.</li></ol></div>
         </article>
         <!-- FIG. 10 Star-Delta starter -->
         <article class="diagram-card reveal" data-diagram="stardelta" aria-label="Interactive star-delta starter diagram">
           <div class="diagram-head"><h4>Star–Delta Starter</h4><span>FIG. 10 — TAP A BLOCK</span></div>
+          <p class="diagram-intro diagram-intro-sm">Start in star to cut starting current, run in delta for full torque — the timer and interlocks make the changeover safe.</p>
           <svg viewBox="0 0 520 318" role="img" aria-label="Diagram: main contactor feeding star and delta contactors switched by a timer, driving the motor">
             <defs><marker id="arr3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#7dd3fc"/></marker>
             <marker id="arr3a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#f59e0b"/></marker></defs>
@@ -1476,10 +1629,14 @@
             <button type="button" data-key="timer">Timer</button>
             <button type="button" data-key="motor">Motor</button>
           </div>
+        
+          <div class="live-strip live-anim" aria-hidden="true"><div class="live-strip-head"><span class="live-badge"><i aria-hidden="true"></i>LIVE EQUIPMENT</span><span>Star then delta contactors alternating · motor running</span></div><svg viewBox="0 0 520 112" fill="none"><rect x="48" y="24" width="72" height="56" rx="8" fill="rgba(125,211,252,.08)" stroke="#38bdf8" stroke-width="2"/><circle class="blink-led" cx="84" cy="46" r="6" fill="#7dd3fc"/><text x="84" y="70" text-anchor="middle" fill="#f2f7fa" font-size="17" font-weight="800" font-family="Archivo,sans-serif">Y</text><path class="flow" d="M124 52 H205" stroke="#7dd3fc" stroke-width="2.4" fill="none"/><rect x="222" y="24" width="72" height="56" rx="8" fill="rgba(245,158,11,.09)" stroke="#f59e0b" stroke-width="2"/><circle class="blink-led delay" cx="258" cy="46" r="6" fill="#fbbf24"/><text x="258" y="70" text-anchor="middle" fill="#f2f7fa" font-size="17" font-weight="800" font-family="Archivo,sans-serif">Δ</text><path class="flow" d="M298 52 H390" stroke="#7dd3fc" stroke-width="2.4" fill="none"/><circle cx="430" cy="52" r="32" fill="rgba(245,158,11,.08)" stroke="#fbbf24" stroke-width="2"/><g class="spin" stroke="#fbbf24" stroke-width="3" stroke-linecap="round"><path d="M430 25 v24 M404 75 l23 -16 M456 75 l-23 -16"/></g><circle cx="430" cy="52" r="4" fill="#f2f7fa"/><text x="84" y="104" text-anchor="middle" fill="#a9c3d4" font-size="11" font-family="IBM Plex Mono,monospace">STAR START</text><text x="258" y="104" text-anchor="middle" fill="#a9c3d4" font-size="11" font-family="IBM Plex Mono,monospace">DELTA RUN</text><text x="430" y="104" text-anchor="middle" fill="#a9c3d4" font-size="11" font-family="IBM Plex Mono,monospace">MOTOR</text></svg></div>
+          <div class="diagram-detail"><h5>Changeover sequence</h5><ol><li><b>Star start:</b> main + star contactors close; each winding sees 1/√3 voltage, so starting current and torque drop to about one-third.</li><li><b>Timer runs:</b> changeover timed for the motor to reach near full speed — too early means a current surge, too late means lost torque.</li><li><b>Delta run:</b> star contactor opens, delta contactor closes; electrical and mechanical interlocks stop star and delta ever closing together (a dead short).</li><li><b>Protection:</b> overload relay placement and setting must match the wiring arrangement — checked against the motor nameplate.</li></ol></div>
         </article>
         <!-- FIG. 11 Hybrid solar IPS -->
         <article class="diagram-card reveal" data-diagram="solar" aria-label="Interactive hybrid solar IPS diagram">
           <div class="diagram-head"><h4>Hybrid Solar IPS System</h4><span>FIG. 11 — TAP A BLOCK</span></div>
+          <p class="diagram-intro diagram-intro-sm">Solar charges by day, battery carries the night, grid tops up when needed — one hybrid system, three sources managed.</p>
           <svg viewBox="0 0 520 318" role="img" aria-label="Diagram: solar panel and grid charging through a charge controller and inverter with battery storage, supplying the load">
             <defs><marker id="arr5" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#7dd3fc"/></marker>
             <marker id="arr5a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#f59e0b"/></marker></defs>
@@ -1528,10 +1685,14 @@
             <button type="button" data-key="load">Load</button>
             <button type="button" data-key="grid">Grid Charging</button>
           </div>
+        
+          <div class="live-strip live-anim" aria-hidden="true"><div class="live-strip-head"><span class="live-badge"><i aria-hidden="true"></i>LIVE EQUIPMENT</span><span>Sun turning · battery charging · IPS load lit</span></div><svg viewBox="0 0 520 112" fill="none"><g class="spin-slow" stroke="#f59e0b" stroke-width="3" stroke-linecap="round"><path d="M88 20 v9 M88 75 v9 M56 52 h9 M111 52 h9 M65 29 l6 6 M105 69 l6 6 M111 29 l-6 6 M71 69 l-6 6"/></g><circle cx="88" cy="52" r="18" fill="rgba(245,158,11,.22)" stroke="#f59e0b" stroke-width="2.4"/><path class="flow" d="M124 52 H205" stroke="#7dd3fc" stroke-width="2.4" fill="none"/><rect x="212" y="31" width="86" height="42" rx="7" fill="rgba(110,231,183,.08)" stroke="#6ee7b7" stroke-width="2"/><rect x="298" y="44" width="7" height="16" rx="2" fill="#6ee7b7"/><rect class="charge-bar" x="219" y="40" width="72" height="24" rx="4" fill="rgba(110,231,183,.55)"/><path d="M259 38 l-11 15 h8 l-4 13 13 -16 h-8 l5 -12z" fill="#fbbf24"/><path class="flow" d="M310 52 H390" stroke="#7dd3fc" stroke-width="2.4" fill="none"/><circle class="glow-lamp" cx="430" cy="48" r="17" fill="rgba(251,191,36,.28)"/><circle cx="430" cy="48" r="10" fill="#fbbf24"/><path d="M424 61 h12" stroke="#a9c3d4" stroke-width="3" stroke-linecap="round"/><text x="88" y="104" text-anchor="middle" fill="#a9c3d4" font-size="11" font-family="IBM Plex Mono,monospace">SOLAR</text><text x="258" y="104" text-anchor="middle" fill="#a9c3d4" font-size="11" font-family="IBM Plex Mono,monospace">BATTERY CHARGING</text><text x="430" y="104" text-anchor="middle" fill="#a9c3d4" font-size="11" font-family="IBM Plex Mono,monospace">IPS LOAD</text></svg></div>
+          <div class="diagram-detail"><h5>Energy flow</h5><ol><li><b>Solar input:</b> panel array through protection to the controller/inverter; polarity and open-circuit voltage checked before connecting.</li><li><b>Battery bank:</b> charge and discharge currents limited, fused leads, low-voltage cut-off set to protect battery life.</li><li><b>Inverter output:</b> DC converted to stable AC for essential loads; overload and short-circuit protection built in.</li><li><b>Grid charging:</b> when solar is short, grid charging refills the battery so backup is ready before the next outage.</li></ol></div>
         </article>
         <!-- FIG. 12 Automatic water level / pump controller -->
         <article class="diagram-card reveal" data-diagram="pump" aria-label="Interactive automatic water level and pump controller diagram">
           <div class="diagram-head"><h4>Automatic Water Level / Pump Controller</h4><span>FIG. 12 — TAP A BLOCK</span></div>
+          <p class="diagram-intro diagram-intro-sm">Tank level decides, controller thinks, contactor switches the pump — no dry running, no overflow.</p>
           <svg viewBox="0 0 520 318" role="img" aria-label="Diagram: level sensors in an overhead tank feeding a controller and contactor that run the pump motor">
             <defs><marker id="arr8" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#7dd3fc"/></marker>
             <marker id="arr8a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#f59e0b"/></marker></defs>
@@ -1578,10 +1739,14 @@
             <button type="button" data-key="contactor">Contactor</button>
             <button type="button" data-key="pump">Pump Motor</button>
           </div>
+        
+          <div class="live-strip live-anim" aria-hidden="true"><div class="live-strip-head"><span class="live-badge"><i aria-hidden="true"></i>LIVE EQUIPMENT</span><span>Tank water rising · pump motor running</span></div><svg viewBox="0 0 520 112" fill="none"><path d="M52 18 h76 v64 h-76z" fill="rgba(125,211,252,.06)" stroke="#38bdf8" stroke-width="2"/><clipPath id="tankclip"><rect x="55" y="21" width="70" height="58"/></clipPath><rect class="water-rise" x="55" y="34" width="70" height="48" fill="rgba(56,189,248,.5)" clip-path="url(#tankclip)"/><path class="flow" d="M132 52 H215" stroke="#7dd3fc" stroke-width="2.4" fill="none"/><circle cx="262" cy="52" r="32" fill="rgba(245,158,11,.08)" stroke="#fbbf24" stroke-width="2"/><g class="spin" stroke="#fbbf24" stroke-width="3" stroke-linecap="round"><path d="M262 25 v24 M236 75 l23 -16 M288 75 l-23 -16"/></g><circle cx="262" cy="52" r="4" fill="#f2f7fa"/><path class="flow" d="M298 52 H390" stroke="#7dd3fc" stroke-width="2.4" fill="none"/><circle class="glow-lamp" cx="430" cy="48" r="17" fill="rgba(251,191,36,.28)"/><circle cx="430" cy="48" r="10" fill="#fbbf24"/><path d="M424 61 h12" stroke="#a9c3d4" stroke-width="3" stroke-linecap="round"/><text x="90" y="104" text-anchor="middle" fill="#a9c3d4" font-size="11" font-family="IBM Plex Mono,monospace">OVERHEAD TANK</text><text x="262" y="104" text-anchor="middle" fill="#a9c3d4" font-size="11" font-family="IBM Plex Mono,monospace">PUMP MOTOR</text><text x="430" y="104" text-anchor="middle" fill="#a9c3d4" font-size="11" font-family="IBM Plex Mono,monospace">LEVEL OK</text></svg></div>
+          <div class="diagram-detail"><h5>Control sequence</h5><ol><li><b>Level sensors:</b> float or probe sensors at low and high level in the overhead tank signal the controller.</li><li><b>Low level:</b> controller energises the contactor and the pump motor fills the tank; a dry-run guard stops the pump if the source is empty.</li><li><b>High level:</b> sensor cuts the contactor, pump stops before overflow; hysteresis stops rapid on/off chatter.</li><li><b>Manual override:</b> hand/off/auto selector and overload protection keep maintenance safe and simple.</li></ol></div>
         </article>
         <!-- FIG. 13 Voltage stabilizer & protection -->
         <article class="diagram-card reveal" data-diagram="stabilizer" aria-label="Interactive voltage stabilizer and over under voltage protection diagram">
           <div class="diagram-head"><h4>Voltage Stabilizer &amp; Over/Under Voltage Protection</h4><span>FIG. 13 — TAP A BLOCK</span></div>
+          <p class="diagram-intro diagram-intro-sm">Sense the incoming voltage, change taps to correct it, and trip the output if correction is not enough.</p>
           <svg viewBox="0 0 520 318" role="img" aria-label="Diagram: supply monitored by a sensing circuit, corrected by a tap-changing stabilizer, guarded by over and under voltage trip before the load">
             <defs><marker id="arr9" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#7dd3fc"/></marker>
             <marker id="arr9a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#f59e0b"/></marker></defs>
@@ -1626,10 +1791,14 @@
             <button type="button" data-key="trip">Over / Under Trip</button>
             <button type="button" data-key="load">Load</button>
           </div>
+        
+          <div class="live-strip live-anim" aria-hidden="true"><div class="live-strip-head"><span class="live-badge"><i aria-hidden="true"></i>LIVE EQUIPMENT</span><span>Voltage needle correcting · relay switching · steady output</span></div><svg viewBox="0 0 520 112" fill="none"><circle cx="90" cy="52" r="34" fill="rgba(125,211,252,.07)" stroke="#38bdf8" stroke-width="2"/><path class="needle-sway" d="M90 52 L90 26" stroke="#fbbf24" stroke-width="3.4" stroke-linecap="round"/><circle cx="90" cy="52" r="4.5" fill="#f2f7fa"/><path class="flow" d="M128 52 H215" stroke="#7dd3fc" stroke-width="2.4" fill="none"/><rect x="222" y="21" width="54" height="62" rx="7" fill="rgba(125,211,252,.08)" stroke="#38bdf8" stroke-width="2"/><path d="M249 69 v-24" stroke="#a9c3d4" stroke-width="3" stroke-linecap="round"/><path class="breaker-toggle" d="M249 45 l17 -15" stroke="#fbbf24" stroke-width="4" stroke-linecap="round"/><circle class="blink-led" cx="249" cy="76" r="4" fill="#6ee7b7"/><path class="flow" d="M280 52 H390" stroke="#7dd3fc" stroke-width="2.4" fill="none"/><circle class="glow-lamp" cx="430" cy="48" r="17" fill="rgba(251,191,36,.28)"/><circle cx="430" cy="48" r="10" fill="#fbbf24"/><path d="M424 61 h12" stroke="#a9c3d4" stroke-width="3" stroke-linecap="round"/><text x="90" y="104" text-anchor="middle" fill="#a9c3d4" font-size="11" font-family="IBM Plex Mono,monospace">VOLTAGE</text><text x="249" y="104" text-anchor="middle" fill="#a9c3d4" font-size="11" font-family="IBM Plex Mono,monospace">TAP RELAY</text><text x="430" y="104" text-anchor="middle" fill="#a9c3d4" font-size="11" font-family="IBM Plex Mono,monospace">STEADY 220V</text></svg></div>
+          <div class="diagram-detail"><h5>Correction sequence</h5><ol><li><b>Sensing circuit:</b> input voltage sampled continuously against the set reference band.</li><li><b>Tap changing:</b> relay or servo-driven taps on the auto-transformer step voltage up or down in small increments.</li><li><b>Over/under trip:</b> if voltage leaves the safe window, output disconnects after a short delay and reconnects when supply is healthy.</li><li><b>Protected output:</b> fridge, TV and sensitive loads see a steady voltage instead of every grid swing.</li></ol></div>
         </article>
         <!-- FIG. 14 Motor rewinding & testing -->
         <article class="diagram-card reveal" data-diagram="rewinding" aria-label="Interactive motor rewinding and testing diagram">
           <div class="diagram-head"><h4>Motor Rewinding &amp; Testing</h4><span>FIG. 14 — TAP A BLOCK</span></div>
+          <p class="diagram-intro diagram-intro-sm">A burnt motor is not scrap: strip, rewind, insulate, test — then back to service with records.</p>
           <svg viewBox="0 0 520 318" role="img" aria-label="Diagram: faulty motor stripped and cleaned, rewound with new copper, insulated and varnished, then tested before return to service">
             <defs><marker id="arr11" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#7dd3fc"/></marker>
             <marker id="arr11a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#f59e0b"/></marker></defs>
@@ -1678,6 +1847,9 @@
             <button type="button" data-key="insulation">Insulation &amp; Varnish</button>
             <button type="button" data-key="testing">Testing</button>
           </div>
+        
+          <div class="live-strip live-anim" aria-hidden="true"><div class="live-strip-head"><span class="live-badge"><i aria-hidden="true"></i>LIVE EQUIPMENT</span><span>New coil energised · rewound motor test-running</span></div><svg viewBox="0 0 520 112" fill="none"><g fill="none" stroke="#f59e0b" stroke-width="3"><ellipse cx="90" cy="52" rx="17" ry="32"/><ellipse cx="90" cy="52" rx="30" ry="32" opacity=".65"/><ellipse cx="90" cy="52" rx="43" ry="32" opacity=".35"/></g><circle class="blink-led" cx="90" cy="52" r="5" fill="#6ee7b7"/><path class="flow" d="M138 52 H215" stroke="#7dd3fc" stroke-width="2.4" fill="none"/><rect x="222" y="21" width="54" height="62" rx="7" fill="rgba(125,211,252,.08)" stroke="#38bdf8" stroke-width="2"/><path d="M249 69 v-24" stroke="#a9c3d4" stroke-width="3" stroke-linecap="round"/><path class="breaker-toggle" d="M249 45 l17 -15" stroke="#fbbf24" stroke-width="4" stroke-linecap="round"/><circle class="blink-led" cx="249" cy="76" r="4" fill="#6ee7b7"/><path class="flow" d="M280 52 H390" stroke="#7dd3fc" stroke-width="2.4" fill="none"/><circle cx="430" cy="52" r="32" fill="rgba(245,158,11,.08)" stroke="#fbbf24" stroke-width="2"/><g class="spin" stroke="#fbbf24" stroke-width="3" stroke-linecap="round"><path d="M430 25 v24 M404 75 l23 -16 M456 75 l-23 -16"/></g><circle cx="430" cy="52" r="4" fill="#f2f7fa"/><text x="90" y="104" text-anchor="middle" fill="#a9c3d4" font-size="11" font-family="IBM Plex Mono,monospace">NEW WINDING</text><text x="249" y="104" text-anchor="middle" fill="#a9c3d4" font-size="11" font-family="IBM Plex Mono,monospace">TEST SUPPLY</text><text x="430" y="104" text-anchor="middle" fill="#a9c3d4" font-size="11" font-family="IBM Plex Mono,monospace">MOTOR TEST</text></svg></div>
+          <div class="diagram-detail"><h5>Workshop sequence</h5><ol><li><b>Strip & clean:</b> old winding removed, slots cleaned and inspected; core damage checked before any new copper goes in.</li><li><b>New copper winding:</b> turns, wire gauge and coil pitch copied from the original data — or calculated and recorded if data is lost.</li><li><b>Insulation & varnish:</b> slot liners, phase insulation, binding, then varnish and baking for mechanical strength and moisture resistance.</li><li><b>Testing:</b> insulation resistance (megger), winding resistance balance, no-load current and rotation checked before return to service.</li></ol></div>
         </article>
 
       </div>
@@ -2068,6 +2240,95 @@
       );
     }
   }
+
+
+  /* ---- live equipment glyphs: spinning motors/fans/pumps/generators,
+     switching breakers/contactors, charging batteries, rising tank water.
+     Decorative (aria-hidden), CSS-animated, paused off-screen via
+     .flow-paused, and stilled by prefers-reduced-motion. ---- */
+  (function(){
+    var NS = "http://www.w3.org/2000/svg";
+    function glyph(type){
+      var amber = "#f59e0b", sky = "#38bdf8", ink = "#f2f7fa";
+      var blades = function(n, cls, fill){
+        var d = "";
+        for(var i=0;i<n;i++){
+          d += '<path d="M0 0 Q4.6 -3.4 3.4 -9.5 Q0 -11.5 -3.4 -9.5 Q-4.6 -3.4 0 0Z" fill="'+fill+'" transform="rotate('+(i*360/n)+')"/>';
+        }
+        return '<g class="'+cls+'">'+d+'<circle r="2.6" fill="'+ink+'"/></g>';
+      };
+      switch(type){
+        case "motor": return blades(3,"eq-spin",amber);
+        case "fan": return blades(4,"eq-spin",sky);
+        case "pump": return blades(5,"eq-spin",sky)+'<circle r="11" fill="none" stroke="'+sky+'" stroke-width="1.6" opacity=".7"/>';
+        case "generator": return blades(3,"eq-spin",amber)+'<path class="eq-wave" d="M-10 9 q2.5 -4 5 0 q2.5 4 5 0 q2.5 -4 5 0 q2.5 4 5 0" fill="none" stroke="'+sky+'" stroke-width="1.8" stroke-linecap="round"/>';
+        case "breaker": return '<circle cx="-6" cy="7" r="2.6" fill="'+ink+'"/><circle cx="7" cy="-7" r="2.6" fill="none" stroke="'+ink+'" stroke-width="1.8"/><g class="eq-toggle"><path d="M-6 7 L7 -7" stroke="'+amber+'" stroke-width="3" stroke-linecap="round"/></g>';
+        case "battery": return '<rect x="-11" y="-6.5" width="19" height="13" rx="2.5" fill="none" stroke="'+sky+'" stroke-width="1.9"/><path d="M10.5 -3 v6" stroke="'+sky+'" stroke-width="2.6" stroke-linecap="round"/><rect class="eq-charge" x="-9" y="-4.5" width="15" height="9" rx="1.4" fill="'+amber+'"/>';
+        case "water": return '<path d="M-9 -10 h18 M-9 -10 v19 a2 2 0 0 0 2 2 h14 a2 2 0 0 0 2 -2 v-19" fill="none" stroke="'+sky+'" stroke-width="1.9"/><g class="eq-rise"><path d="M-7.5 2 q3.8 -3.4 7.5 0 q3.8 3.4 7.5 0 V9 h-15 Z" fill="'+sky+'" opacity=".75"/></g>';
+        case "sun": return '<g class="eq-spin-slow" stroke="'+amber+'" stroke-width="2.2" stroke-linecap="round"><path d="M0 -12 v4 M0 8 v4 M-12 0 h4 M8 0 h4 M-8.5 -8.5 l2.8 2.8 M5.7 5.7 l2.8 2.8 M8.5 -8.5 l-2.8 2.8 M-5.7 5.7 l-2.8 2.8"/></g><circle r="5.2" fill="'+amber+'"/>';
+        case "transformer": return '<circle class="eq-pulse" cx="-4.5" r="7.5" fill="none" stroke="'+amber+'" stroke-width="2"/><circle cx="-4.5" r="7.5" fill="none" stroke="'+amber+'" stroke-width="2"/><circle cx="5.5" r="7.5" fill="none" stroke="'+sky+'" stroke-width="2"/>';
+        case "capacitor": return '<path d="M-3 -10 v20 M3 -10 v20" stroke="'+sky+'" stroke-width="2.6" stroke-linecap="round"/><rect class="eq-charge" x="-10" y="6" width="20" height="4.6" rx="2" fill="'+amber+'"/><circle class="eq-blink" cx="0" cy="-1" r="2.4" fill="'+amber+'"/>';
+        case "gauge": return '<path d="M-10 6 A11 11 0 0 1 10 6" fill="none" stroke="'+sky+'" stroke-width="2" stroke-linecap="round"/><g class="eq-needle"><path d="M0 6 L0 -6.5" stroke="'+amber+'" stroke-width="2.6" stroke-linecap="round"/></g><circle cy="6" r="2.4" fill="'+ink+'"/>';
+        case "lightning": return '<path class="eq-flash" d="M2.5 -12 L-6 2 h5.5 L-2.5 12 L7 -3 H1.5 Z" fill="'+amber+'"/>';
+        case "sensor": return '<circle class="eq-pulse" r="9" fill="none" stroke="'+sky+'" stroke-width="1.8"/><circle class="eq-blink" r="3.2" fill="'+amber+'"/>';
+        case "inverter": return '<path class="eq-wave" d="M-13 0 q3.2 -8 6.5 0 q3.2 8 6.5 0 q3.2 -8 6.5 0 q3.2 8 6.5 0" fill="none" stroke="'+amber+'" stroke-width="2.4" stroke-linecap="round"/>';
+        case "led": return '<circle class="eq-blink" r="4.6" fill="'+amber+'"/><circle r="9.5" fill="none" stroke="'+sky+'" stroke-width="1.7" opacity=".75"/>';
+        case "drone": return '<ellipse class="eq-spin-fast" rx="12" ry="3.4" fill="'+amber+'" opacity=".85"/><circle r="2.6" fill="'+ink+'"/>';
+        default: return '<circle class="eq-blink" r="4" fill="'+amber+'"/>';
+      }
+    }
+    function typeFor(key, label){
+      var t = (key + " " + label).toLowerCase();
+      if(/pump/.test(t)) return "pump";
+      if(/generator|generation/.test(t)) return "generator";
+      if(/battery/.test(t)) return "battery";
+      if(/tank|water|breather|oil/.test(t)) return "water";
+      if(/solar|panel/.test(t) && !/control panel/.test(t)) return "sun";
+      if(/transformer|stepup|disttx|gridsub|distsub|transmission|secondary/.test(t)) return "transformer";
+      if(/capacitor|pf\b|pfi/.test(t)) return "capacitor";
+      if(/arrester|lightning|earth|conductor|supply|grid/.test(t)) return "lightning";
+      if(/sensor|sensing|ct\b|buchholz/.test(t)) return "sensor";
+      if(/inverter|controller|stabilizer|ats|timer|buttons|overload|trip/.test(t)) return "gauge";
+      if(/breaker|switchgear|contactor|mccb|mcb|feeders|incomer|busbar|main|delta|star|db\b|panel|essential|general/.test(t)) return "breaker";
+      if(/motor|faulty|winding|testing|strip|insulation/.test(t)) return "motor";
+      if(/load|home|meter|equipment/.test(t)) return "fan";
+      return "led";
+    }
+    function addGlyph(svg, x, y, type){
+      var g = document.createElementNS(NS, "g");
+      g.setAttribute("class", "eq-live");
+      g.setAttribute("aria-hidden", "true");
+      g.setAttribute("transform", "translate(" + x + " " + y + ")");
+      g.innerHTML = '<circle r="14.5" fill="rgba(6,24,38,.85)" stroke="rgba(148,197,227,.45)" stroke-width="1"/>' + glyph(type);
+      svg.appendChild(g);
+    }
+    Array.prototype.forEach.call(
+      document.querySelectorAll(".schematic .node, .diagram-card .d-node"),
+      function(node){
+        try{
+          var bb = node.getBBox();
+          if(!bb.width || !bb.height) return;
+          var key = node.getAttribute("data-key") || node.getAttribute("data-node") || "";
+          var label = node.getAttribute("aria-label") || "";
+          addGlyph(node.ownerSVGElement, bb.x + bb.width - 13, bb.y + 13, typeFor(key, label));
+        }catch(e){}
+      }
+    );
+    Array.prototype.forEach.call(document.querySelectorAll(".project"), function(card){
+      var svg = card.querySelector(".project-visual svg");
+      var h = card.querySelector("h3");
+      if(!svg || !h) return;
+      var title = h.textContent.toLowerCase();
+      var type = /drone/.test(title) ? "drone"
+        : /solar|ips/.test(title) ? "battery"
+        : /switchgear/.test(title) ? "breaker"
+        : /arduino|esp32/.test(title) ? "led" : "motor";
+      var vb = (svg.getAttribute("viewBox") || "0 0 480 150").split(/\s+/).map(Number);
+      addGlyph(svg, vb[2] - 30, 30, type);
+      if(type === "battery") addGlyph(svg, 42, 30, "sun");
+      if(type === "motor") addGlyph(svg, 42, 30, "breaker");
+    });
+  })();
 
   /* ---- scroll reveal ---- */
   var revealEls = document.querySelectorAll(".reveal");
