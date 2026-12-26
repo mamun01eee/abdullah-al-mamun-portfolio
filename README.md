@@ -20,7 +20,7 @@
 
 The professional portfolio of **Abdullah Al Mamun**, based in Meherpur, Bangladesh, focused on power sector and industrial electrical work: motor control, panel wiring, switchgear and protection, maintenance and troubleshooting, and IPS and solar systems.
 
-The site presents **30 interactive electrical diagrams**. Each project opens with the topic and the design first, and the full details, step by step sequence and safety checks are available on click. Every diagram includes a tap a block view so each component can be identified in place.
+The site presents **interactive electrical diagrams**. Each project opens with the topic and the design first, and the full details, step by step sequence and safety checks are available on click. Every diagram includes a tap a block view so each component can be identified in place.
 
 ## Featured diagram topics
 
