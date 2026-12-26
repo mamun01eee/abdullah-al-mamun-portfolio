@@ -43,5 +43,5 @@ The site presents **interactive electrical diagrams**. Each project opens with t
 - Live portfolio: https://mamun01eee.github.io/abdullah-al-mamun-portfolio/
 - GitHub profile: https://github.com/mamun01eee
 - Electrical projects: https://github.com/mamun01eee/electrical-projects
-- LinkedIn: https://www.linkedin.com/in/abdullah-al-mamun-842561458
+- LinkedIn: https://www.linkedin.com/in/mamun01eee/
 - Email: mamun01eee@gmail.com
