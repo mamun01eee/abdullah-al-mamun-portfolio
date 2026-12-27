@@ -962,7 +962,12 @@ body.tab-page footer{display:none}
 body.tab-page section.block{padding-top:28px}
 .nav-links a[aria-current="page"]{background:#ffb020;border-color:#ffb020;color:#231600;text-decoration:none}
 .nav .brand{cursor:pointer;padding:4px 0}
-.nav-links a:focus:not(:focus-visible){outline:none}
+/* Tab mark fix: no focus outline on a tab in any state; the orange
+   active colour is the only tab indicator. Touch devices also keep the
+   hover border after a tap, so hover styling is off where hover is absent. */
+.nav-links a{-webkit-tap-highlight-color:transparent}
+.nav-links a:focus,.nav-links a:focus-visible{outline:none!important;box-shadow:none!important}
+@media (hover:none){.nav-links a:hover{background:#132a3f;border-color:#35607f;color:#eef6fb}}
 @media (max-width:760px){.nav{padding-top:14px}.nav .brand{padding:4px 0}}
 .nav .brand:focus-visible{outline:2px solid #4cc3ff;outline-offset:3px;border-radius:6px}
 @media (prefers-reduced-motion:no-preference){
@@ -1018,9 +1023,9 @@ body.tab-page section.block{padding-top:28px}
       if(!links[t]) return;
       if(t === id) links[t].setAttribute('aria-current','page');
       else links[t].removeAttribute('aria-current');
-      // Home view: no tab keeps the mark, including the focus ring left
-      // on the last tapped tab after back or a brand tap.
-      if(!id && document.activeElement === links[t]) links[t].blur();
+      // No tab keeps a focus mark: blur after every render, tab tap and
+      // home alike, so mobile Chrome leaves no outline on the last tab.
+      if(document.activeElement === links[t]) links[t].blur();
     });
   }
   // Back behaviour: tab changes replace the current history entry instead of
@@ -1082,6 +1087,7 @@ body.tab-page section.block{padding-top:28px}
     links[id].addEventListener('click', function(e){
       e.preventDefault();
       openTab(id);
+      links[id].blur();
     });
   });
   if(brand){
