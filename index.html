@@ -967,6 +967,11 @@ body.tab-page section.block{padding-top:28px}
   body.tab-page main > *{animation:tabPageIn .18s ease-out}
   @keyframes tabPageIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 }
+/* --- back behaviour: press back again to exit toast --- */
+.exit-toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,16px);z-index:70;background:#132a3f;color:#eef6fb;border:1px solid #35607f;border-radius:999px;padding:10px 18px;font-size:.92rem;font-weight:700;opacity:0;pointer-events:none;transition:opacity .18s ease,transform .18s ease;white-space:nowrap;max-width:calc(100vw - 32px);box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.exit-toast.show{opacity:1;transform:translate(-50%,0)}
+@media (max-width:760px){.exit-toast{bottom:calc(96px + env(safe-area-inset-bottom))}}
+@media (prefers-reduced-motion:reduce){.exit-toast{transition:none}}
 </style>
 <script>
 (function(){
@@ -1013,20 +1018,56 @@ body.tab-page section.block{padding-top:28px}
       else links[t].removeAttribute('aria-current');
     });
   }
-  function push(state, url){
-    try{ history.pushState(state,'',url); }catch(e){}
+  // Back behaviour: tab changes replace the current history entry instead of
+  // stacking one entry per tab, so back from any tab lands on the home base
+  // entry below. A guard entry sits above the base on the home view: the
+  // first back press there only shows a toast, a second press within two
+  // seconds leaves the portfolio.
+  var lastState = null;
+  var exitArmedUntil = 0;
+  var toast = null;
+  var toastTimer = null;
+  function showToast(){
+    if(!toast){
+      toast = document.createElement('div');
+      toast.className = 'exit-toast';
+      toast.setAttribute('role','status');
+      toast.setAttribute('aria-live','polite');
+      toast.textContent = 'Press back again to exit';
+      document.body.appendChild(toast);
+    }
+    // Force a reflow so the show transition runs from the hidden state.
+    void toast.offsetWidth;
+    toast.classList.add('show');
+    if(toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(hideToast, 2000);
   }
+  function hideToast(){
+    if(toastTimer){ clearTimeout(toastTimer); toastTimer = null; }
+    if(toast) toast.classList.remove('show');
+  }
+  function replaceEntry(state, url){
+    try{ history.replaceState(state,'',url); lastState = state; }catch(e){}
+  }
+  function pushEntry(state, url){
+    try{ history.pushState(state,'',url); lastState = state; }catch(e){}
+  }
+  function homeUrl(){ return location.pathname + location.search; }
   function openTab(id){
     if(TABS.indexOf(id) < 0) return;
     if(id === current){ jumpTop(); return; }
+    exitArmedUntil = 0;
+    hideToast();
     render(id);
-    push({tabPage:id}, '#'+id);
+    replaceEntry({tabPage:id}, '#'+id);
     jumpTop();
   }
   function openFull(focusBrand){
     if(!current){ jumpTop(); return; }
+    exitArmedUntil = 0;
+    hideToast();
     render(null);
-    push({tabPage:null}, location.pathname + location.search);
+    replaceEntry({tabPage:null, guard:true}, homeUrl());
     jumpTop();
     if(focusBrand && brand) brand.focus();
   }
@@ -1047,23 +1088,80 @@ body.tab-page section.block{padding-top:28px}
   // "Skip to projects" opens the Projects page view instead of jumping into a hidden section.
   var skip = document.querySelector('a.skip[href="#projects"]');
   if(skip) skip.addEventListener('click', function(e){ e.preventDefault(); openTab('projects'); });
+  document.querySelectorAll('a.btn[href="#projects"]').forEach(function(a){
+    a.addEventListener('click', function(e){
+      if(current) return;
+      e.preventDefault();
+      var sec = document.getElementById('projects');
+      if(sec) sec.scrollIntoView();
+      replaceEntry({tabPage:null, guard:true}, '#projects');
+    });
+  });
 
   window.addEventListener('popstate', function(e){
     var st = e.state;
     // Project-details page entries are handled by the details script; the tab
     // view underneath (full page or Projects page) stays exactly as it was.
-    if(st && st.projPage) return;
-    var target = (st && ('tabPage' in st)) ? st.tabPage : null;
-    if(target === current) return;
-    render(target);
-    jumpTop();
+    if(st && st.projPage){ lastState = st; return; }
+    if(st && st.base){
+      if(current){
+        // Back from any tab: straight to the home view, guard restored.
+        exitArmedUntil = 0;
+        hideToast();
+        render(null);
+        jumpTop();
+        pushEntry({tabPage:null, guard:true}, homeUrl());
+      } else if(Date.now() < exitArmedUntil){
+        // Second back press on home within two seconds: really leave.
+        exitArmedUntil = 0;
+        hideToast();
+        lastState = st;
+        try{ history.back(); }catch(err){}
+      } else {
+        // First back press on home: stay, show the toast, re-arm the guard.
+        exitArmedUntil = Date.now() + 2000;
+        showToast();
+        pushEntry({tabPage:null, guard:true}, homeUrl());
+      }
+      return;
+    }
+    if(st && st.guard){
+      // Back from a tab or details page onto the home guard entry.
+      if(current){ render(null); jumpTop(); }
+      lastState = st;
+      return;
+    }
+    if(st && st.tabPage){
+      // Back from the details page onto its tab, or forward onto a tab.
+      if(st.tabPage !== current){ render(st.tabPage); jumpTop(); }
+      lastState = st;
+      return;
+    }
+    lastState = st;
   });
 
   // Normal load: full page. A shared #section link opens that section as a page.
+  // The stack is built as: home base entry, then one entry above it (the tab
+  // view, or the home guard). Back from a tab reaches the base and shows
+  // home; back on home reaches the base and only shows the exit toast.
   var hashId = (location.hash || '').slice(1);
   var initial = TABS.indexOf(hashId) >= 0 ? hashId : (hashId === 'skills' ? 'about' : null);
-  try{ history.replaceState({tabPage:initial},'',location.href); }catch(e){}
-  if(initial){ render(initial); jumpTop(); }
+  var existing = null;
+  try{ existing = history.state; }catch(e){}
+  if(existing && ('tabPage' in existing) && (existing.base || existing.guard || existing.tabPage)){
+    // Reload on an entry this script already made: keep the stack as it is.
+    lastState = existing;
+    if(existing.tabPage){ render(existing.tabPage); jumpTop(); }
+    else if(existing.base){ pushEntry({tabPage:null, guard:true}, homeUrl()); }
+  } else if(initial){
+    replaceEntry({tabPage:null, base:true}, homeUrl());
+    pushEntry({tabPage:initial}, '#'+initial);
+    render(initial);
+    jumpTop();
+  } else {
+    replaceEntry({tabPage:null, base:true}, location.href);
+    pushEntry({tabPage:null, guard:true}, location.href);
+  }
 })();
 </script>
 <nav class="bottom-bar" aria-label="Quick contact"><a href="tel:+8801319943707" target="_top">📞 Call</a><a href="https://wa.me/8801319943707" target="_top" rel="noopener">WhatsApp</a><a href="mailto:mamun01eee@gmail.com" target="_top">✉ Send email</a></nav>
